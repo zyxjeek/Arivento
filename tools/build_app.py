@@ -1,11 +1,13 @@
 from pathlib import Path
 import json,xml.etree.ElementTree as ET
+import struct,zlib
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'native'/json.loads((ROOT/'tools/current_release.json').read_text(encoding='utf-8'))['name']
 SRC=next(SOURCE.rglob('Screen1.scm')).parent
 TYPES={}
 RATINGS=('Clear','FC','AP')
+LANE_BACKGROUND='arivento_lane.png'
 
 def el(kind,fields=(),values=(),statements=(),mutation=None):
     b=ET.Element('block',type=kind)
@@ -298,30 +300,36 @@ def play():
     c['重开']['Width']=c['返回']['Width']='-2'
     hit=c.get('打击音一') or c['打击音'];hit['$Name']='打击音';hit['Source']='arivento_hit.wav'
     TYPES.clear();TYPES.update({k:v['$Type'] for k,v in components(design).items()})
-    PROCS.clear();declare({'开局':[],'清空按压':[],'准备游玩键':[],'取游玩键':['键号'],'纵坐标':['时刻'],'走时':[],'推进下一键':[],'适配轨道':[],'绘图':[],'绘制音符':['键号'],'记录判定':['键号','结果'],
+    PROCS.clear();declare({'开局':[],'清空按压':[],'准备游玩键':[],'取游玩键':['键号'],'纵坐标':['时刻'],'走时':[],'推进下一键':[],'适配轨道':[],'绘图':[],'绘制音符':['键号'],
+        '轨道绘制':['文字'],'批量绘制':['文字'],'矩形':['路径','左','上','右','下'],'汇集音符':['键','头纵','色号'],'记录判定':['键号','结果'],
         '长条到期':[],'击中':['键号','等级'],'轨道按下':['轨道'],'轨道松开':['轨道'],'拖动':['轨道','横','纵'],'启动音乐':[],'停止游玩':[],'统计':[],'完成游玩':[],'保存成绩':['评级'],'返回首页':[]})
     K=lambda n,i:item(callr('取游玩键',n),i)
     key=lambda i:item(L('键'),i)
     lanes=['轨道一','轨道二','轨道三','轨道四']
     zeros=lambda:mklist(0,0,0,0)
+    pending_shapes=lambda:mklist(*(mklist(*(mklist() for _ in range(7))) for _ in lanes))
     judged=lambda:add(G('完美'),G('良好'),G('漏击'))
     tops=[*[glob(n,v) for n,v in [('当前谱',mklist()),('状态',0),('起点',0),('用时',-3000),('下一键',1),('完美',0),('良好',0),('漏击',0),('连击',0),('最大连击',0),('准确率',100),
         ('判定',1),('提示截止',-3000),('边长',0),('轨宽',0),('画高',0),('判定线',0),('物量',0),('过屏时间',500),('音乐名',''),('结束时间',0),('谱面延迟',0),('打击音开启',True),
         ('已播放',False),('播放请求',False),('播放起始',0),('游玩分段',mklist()),('缓存段号',0),('缓存分段',mklist()),('轨道画布',mklist()),
-        ('按住轨道',zeros()),('持续长条',zeros()),('显示长条',zeros()),('上一头时',0),('上一游玩键',mklist()),('起始',0),('跳转',False),('自动',False),('谱面地址','')]],
+        ('按住轨道',zeros()),('持续长条',zeros()),('显示长条',zeros()),('上一头时',0),('上一游玩键',mklist()),('起始',0),('跳转',False),('自动',False),('谱面地址',''),
+        ('合并绘图',False),('下次绘图',0),('轨道路径',mklist()),('轨道已画',zeros())]],
     on('Play','Initialize',[setg('轨道画布',mklist(*[comp(n) for n in lanes])),setg('当前谱',el('controls_getStartValue')),
+        setg('合并绘图',NOT(eq(get('Play','Platform'),'Android'))),
+        IF(G('合并绘图'),[EACH('画布',G('轨道画布'),[gput(L('画布'),'Canvas','BackgroundImage',LANE_BACKGROUND),gput(L('画布'),'Canvas','LineWidth',0)])]),
         IF(cmp('GTE',length(G('当前谱')),15),[setg('谱面地址',item(G('当前谱'),15))]),call('开局')]),
     on('重开','Click',[call('开局')]),
     proc('开局',[call('清空按压'),setg('音乐名',item(G('当前谱'),2)),setg('谱面延迟',item(G('当前谱'),9)),
         setg('过屏时间',item(G('当前谱'),10)),setg('自动',item(G('当前谱'),14)),setg('打击音开启',item(G('当前谱'),11)),
         setg('起始',single('ROUND',mx(0,add(item(G('当前谱'),12),mn(0,G('谱面延迟')))))),setg('跳转',cmp('GT',G('起始'),0)),
         setg('结束时间',add(mn(item(G('当前谱'),7),item(G('当前谱'),13)),mx(0,G('谱面延迟')))),call('准备游玩键'),
-        put('游玩区','Visible',True),put('信息','Height',-1),setg('播放请求',False),meth('音乐','Stop'),meth('练习音乐','Pause'),
+        put('游玩区','Visible',True),put('信息','Height',choose(G('合并绘图'),32,-1)),setg('播放请求',False),meth('音乐','Stop'),meth('练习音乐','Pause'),
         IF(G('跳转'),[IF(AND(eq(get('练习音乐','Source'),''),meth('练习文件','CopyFile',scope('Shared'),G('音乐名'),scope('Private'),'practice_music')),[
             put('练习音乐','Source',meth('练习文件','MakeFullPath',scope('Private'),'practice_music'))]),meth('练习音乐','SeekTo',G('起始'))],
             else_=[put('音乐','Source',G('音乐名'))]),
         *[setg(n,v) for n,v in [('用时',sub(G('起始'),3000)),('下一键',1),('完美',0),('良好',0),('漏击',0),('连击',0),('最大连击',0),('提示截止',sub(G('起始'),3000)),('已播放',False),('状态',1)]],
-        setg('起点',add(meth('时钟','SystemTime'),sub(3000,G('起始')))),put('时钟','TimerEnabled',True),call('统计'),call('绘图')]),
+        setg('起点',add(meth('时钟','SystemTime'),sub(3000,G('起始')))),setg('下次绘图',add(meth('时钟','SystemTime'),32)),
+        put('时钟','TimerEnabled',True),call('统计'),call('绘图')]),
     proc('清空按压',[setg('按住轨道',zeros()),setg('持续长条',zeros()),setg('显示长条',zeros())]),
     proc('准备游玩键',[setg('缓存段号',0),setg('游玩分段',mklist()),setg('上一头时',-10**12),setg('物量',0),
         LET([('分段',mklist())],[EACH('音符',item(G('当前谱'),8),[IF(AND(cmp('GTE',item(L('音符'),2),item(G('当前谱'),12)),cmp('LTE',item(L('音符'),2),item(G('当前谱'),13))),[
@@ -336,7 +344,9 @@ def play():
         [IF(NOT(eq(G('缓存段号'),L('段号'))),[setg('缓存段号',L('段号')),setg('缓存分段',item(G('游玩分段'),L('段号')))])],
         item(G('缓存分段'),sub(L('键号'),mul(sub(L('段号'),1),64)))))),
     procr('纵坐标',['时刻'],sub(G('判定线'),div(mul(sub(L('时刻'),G('用时')),G('判定线')),G('过屏时间')))),
-    on('时钟','Timer',[call('走时'),IF(eq(G('状态'),1),[call('绘图')])]),
+    on('时钟','Timer',[call('走时'),IF(eq(G('状态'),1),[IF(NOT(G('合并绘图')),[call('绘图')],else_=[
+        LET([('现在',meth('时钟','SystemTime'))],[IF(cmp('GTE',L('现在'),sub(G('下次绘图'),1)),[
+            setg('下次绘图',add(L('现在'),32)),call('绘图')])])])])]),
     proc('走时',[IF(eq(G('状态'),1),[
         IF(G('已播放'),[setg('用时',mx(G('用时'),sub(meth('时钟','SystemTime'),G('起点'))))],
             else_=[setg('用时',mn(G('起始'),sub(meth('时钟','SystemTime'),G('起点')))),IF(cmp('GTE',G('用时'),G('起始')),[call('启动音乐')])]),
@@ -354,24 +364,45 @@ def play():
         setg('判定线',mul(G('画高'),0.85)),
         LET([('文字',choose(AND(G('播放请求'),NOT(G('已播放'))),'正在启动音乐',choose(cmp('LT',G('用时'),G('起始')),join('准备 ',single('CEILING',div(sub(G('用时'),G('起始')),-1000))),
             choose(cmp('LT',G('用时'),G('提示截止')),item(mklist('MISS','GOOD','PERFECT'),G('判定')),''))))],[
-            RANGE('轨号',1,4,[LET([('画布',item(G('轨道画布'),L('轨号')))],[gmeth(L('画布'),'Canvas','Clear'),
-                gput(L('画布'),'Canvas','PaintColor',-14077110),gput(L('画布'),'Canvas','LineWidth',1),gmeth(L('画布'),'Canvas','DrawLine',0,0,0,G('画高')),
-                gput(L('画布'),'Canvas','PaintColor',-1379585),gput(L('画布'),'Canvas','LineWidth',3),gmeth(L('画布'),'Canvas','DrawLine',0,G('判定线'),G('轨宽'),G('判定线')),
-                gmeth(L('画布'),'Canvas','DrawText',L('文字'),mul(sub(3,L('轨号')),G('轨宽')),mul(G('画高'),0.475))])])]),
-        LET([('键号',G('下一键'))],[WHILE(AND(cmp('LTE',L('键号'),G('物量')),cmp('LTE',K(L('键号'),2),add(G('用时'),G('过屏时间')))),[
-            IF(eq(K(L('键号'),3),0),[call('绘制音符',L('键号'))]),setl('键号',add(L('键号'),1))])]),
-        RANGE('轨号',1,4,[LET([('键号',item(G('显示长条'),L('轨号')))],[IF(cmp('GT',L('键号'),0),[
-            IF(AND(cmp('GTE',K(L('键号'),4),G('用时')),OR(eq(K(L('键号'),3),1),cmp('GTE',K(L('键号'),3),4))),[call('绘制音符',L('键号'))],
-                else_=[replace(G('显示长条'),L('轨号'),0)])])])])])]),
+            IF(G('合并绘图'),[setg('轨道路径',pending_shapes())],else_=[call('轨道绘制',L('文字'))]),
+            LET([('键号',G('下一键'))],[WHILE(AND(cmp('LTE',L('键号'),G('物量')),cmp('LTE',K(L('键号'),2),add(G('用时'),G('过屏时间')))),[
+                IF(eq(K(L('键号'),3),0),[call('绘制音符',L('键号'))]),setl('键号',add(L('键号'),1))])]),
+            RANGE('轨号',1,4,[LET([('键号',item(G('显示长条'),L('轨号')))],[IF(cmp('GT',L('键号'),0),[
+                IF(AND(cmp('GTE',K(L('键号'),4),G('用时')),OR(eq(K(L('键号'),3),1),cmp('GTE',K(L('键号'),3),4))),[call('绘制音符',L('键号'))],
+                    else_=[replace(G('显示长条'),L('轨号'),0)])])])]),
+            IF(G('合并绘图'),[call('批量绘制',L('文字'))])])])]),
+    proc('轨道绘制',['文字'],[RANGE('轨号',1,4,[LET([('画布',item(G('轨道画布'),L('轨号')))],[gmeth(L('画布'),'Canvas','Clear'),
+        gput(L('画布'),'Canvas','PaintColor',-14077110),gput(L('画布'),'Canvas','LineWidth',1),gmeth(L('画布'),'Canvas','DrawLine',0,0,0,G('画高')),
+        gput(L('画布'),'Canvas','PaintColor',-1379585),gput(L('画布'),'Canvas','LineWidth',3),gmeth(L('画布'),'Canvas','DrawLine',0,G('判定线'),G('轨宽'),G('判定线')),
+        gmeth(L('画布'),'Canvas','DrawText',L('文字'),mul(sub(3,L('轨号')),G('轨宽')),mul(G('画高'),0.475))])])]),
+    proc('批量绘制',['文字'],[LET([('颜色表',mklist(-11084049,-10066330,-1379585,-10929,-11084049,-10066330,-1379585))],[
+        RANGE('轨号',1,4,[LET([('画布',item(G('轨道画布'),L('轨号'))),('路径表',item(G('轨道路径'),L('轨号'))),
+            ('写字',AND(NOT(eq(L('文字'),'')),OR(eq(L('轨号'),2),eq(L('轨号'),3)))),
+            ('已画',False)],[
+            IF(eq(item(G('轨道已画'),L('轨号')),1),[gmeth(L('画布'),'Canvas','Clear')]),
+            RANGE('色号',1,7,[LET([('路径',item(L('路径表'),L('色号')))],[IF(cmp('GT',length(L('路径')),0),[
+                setl('已画',True),gput(L('画布'),'Canvas','PaintColor',item(L('颜色表'),L('色号'))),gmeth(L('画布'),'Canvas','DrawShape',L('路径'),True)])])]),
+            IF(L('写字'),[setl('已画',True),gput(L('画布'),'Canvas','PaintColor',-1379585),
+                gmeth(L('画布'),'Canvas','DrawText',L('文字'),mul(sub(3,L('轨号')),G('轨宽')),mul(G('画高'),0.475))]),
+            replace(G('轨道已画'),L('轨号'),choose(L('已画'),1,0))])])])]),
+    proc('矩形',['路径','左','上','右','下'],[LET([('顶',mx(0,L('上'))),('底',mn(G('画高'),L('下')))],[IF(cmp('GT',L('底'),L('顶')),[
+        append(L('路径'),mklist(0,0),mklist(L('左'),L('顶')),mklist(L('右'),L('顶')),mklist(L('右'),L('底')),mklist(L('左'),L('底')),mklist(L('左'),L('顶')),mklist(0,0))])])]),
+    proc('汇集音符',['键','头纵','色号'],[LET([('路径表',item(G('轨道路径'),key(1)))],[
+        IF(cmp('GT',key(4),key(2)),[LET([('尾纵',callr('纵坐标',key(4))),('边距',mn(16,sub(div(G('轨宽'),2),3)))],[
+            call('矩形',item(L('路径表'),L('色号')),L('边距'),L('尾纵'),sub(G('轨宽'),L('边距')),L('头纵')),
+            call('矩形',item(L('路径表'),L('色号')),9,sub(L('尾纵'),4),sub(G('轨宽'),9),add(L('尾纵'),4))])]),
+        IF(key(5),[call('矩形',item(L('路径表'),4),5,sub(L('头纵'),12),sub(G('轨宽'),5),add(L('头纵'),12))]),
+        call('矩形',item(L('路径表'),add(L('色号'),4)),9,sub(L('头纵'),8),sub(G('轨宽'),9),add(L('头纵'),8))])]),
     proc('绘制音符',['键号'],[LET([('键',callr('取游玩键',L('键号')))],[LET([('画布',item(G('轨道画布'),key(1))),
         ('头纵',choose(cmp('GTE',key(3),4),G('判定线'),callr('纵坐标',key(2)))),('颜色',choose(eq(key(3),1),-10066330,choose(cmp('GTE',key(3),4),-1379585,-11084049)))],[
+        IF(G('合并绘图'),[call('汇集音符',L('键'),L('头纵'),choose(eq(key(3),1),2,choose(cmp('GTE',key(3),4),3,1)))],else_=[
         gput(L('画布'),'Canvas','PaintColor',L('颜色')),
         IF(cmp('GT',key(4),key(2)),[LET([('尾纵',callr('纵坐标',key(4)))],[gput(L('画布'),'Canvas','LineWidth',mx(6,sub(G('轨宽'),32))),
             gmeth(L('画布'),'Canvas','DrawLine',div(G('轨宽'),2),L('头纵'),div(G('轨宽'),2),L('尾纵')),gput(L('画布'),'Canvas','LineWidth',8),
             gmeth(L('画布'),'Canvas','DrawLine',9,L('尾纵'),sub(G('轨宽'),9),L('尾纵'))])]),
         IF(key(5),[gput(L('画布'),'Canvas','PaintColor',-10929),gput(L('画布'),'Canvas','LineWidth',24),gmeth(L('画布'),'Canvas','DrawLine',5,L('头纵'),sub(G('轨宽'),5),L('头纵')),
             gput(L('画布'),'Canvas','PaintColor',L('颜色'))]),
-        gput(L('画布'),'Canvas','LineWidth',16),gmeth(L('画布'),'Canvas','DrawLine',9,L('头纵'),sub(G('轨宽'),9),L('头纵'))])])]),
+        gput(L('画布'),'Canvas','LineWidth',16),gmeth(L('画布'),'Canvas','DrawLine',9,L('头纵'),sub(G('轨宽'),9),L('头纵'))])])])]),
     proc('记录判定',['键号','结果'],[LET([('键',callr('取游玩键',L('键号')))],[IF(OR(eq(key(3),0),cmp('GTE',key(3),4)),[
         IF(cmp('GT',key(4),key(2)),[replace(G('显示长条'),key(1),L('键号'))]),replace(L('键'),3,L('结果')),
         IF(eq(L('结果'),1),[setg('漏击',add(G('漏击'),1)),setg('连击',0)],else_=[setg('连击',add(G('连击'),1)),
@@ -420,7 +451,16 @@ def assets():
     loud=folder/'arivento_hit_100.wav'
     if loud.exists():(folder/'arivento_hit.wav').write_bytes(loud.read_bytes())
     for p in folder.iterdir():
-        if p.name not in ('arivento_hit.wav','arivento_metronome.wav'):p.unlink()
+        if p.name not in ('arivento_hit.wav','arivento_metronome.wav',LANE_BACKGROUND):p.unlink()
+    width,height=128,512
+    background=bytes.fromhex('0B1020')
+    separator=(-14077110).to_bytes(4,'big',signed=True)[1:]
+    judgement=(-1379585).to_bytes(4,'big',signed=True)[1:]
+    rows=b''.join(b'\0'+(judgement*width if abs(y-0.85*height)<2 else separator+background*(width-1)) for y in range(height))
+    def chunk(kind,data):
+        return struct.pack('>I',len(data))+kind+data+struct.pack('>I',zlib.crc32(kind+data))
+    png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',width,height,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(rows,9))+chunk(b'IEND',b'')
+    (folder/LANE_BACKGROUND).write_bytes(png)
     for screen in ('EditorSettings','Recorder'):
         for suffix in ('.scm','.bky'):(SRC/(screen+suffix)).unlink(missing_ok=True)
 

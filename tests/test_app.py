@@ -143,8 +143,8 @@ class Calibration(unittest.TestCase):
         start=r.globals['校准起点'];r.now-=5000;r.tick(10);self.assertNotEqual(r.globals['校准起点'],start);self.assertEqual(r.globals['校准节拍号'],0)
 
 class Play(unittest.TestCase):
-    def play(self,notes,delay=0,approach=500,hit=True,end=4000,start=0,stop=None,auto=False):
-        r=Runtime('Play',chart(notes,end)+[delay,approach,hit,start,end if stop is None else stop,auto]).initialize();r.advance(3000);self.assertTrue(r.globals['已播放']);return r
+    def play(self,notes,delay=0,approach=500,hit=True,end=4000,start=0,stop=None,auto=False,platform='Android'):
+        r=Runtime('Play',chart(notes,end)+[delay,approach,hit,start,end if stop is None else stop,auto],platform=platform).initialize();r.advance(3000);self.assertTrue(r.globals['已播放']);return r
     def at(self,r,t):r.now=r.globals['起点']+t
     def down(self,r,lane,t=None):
         if t is not None:self.at(r,t)
@@ -201,6 +201,31 @@ class Play(unittest.TestCase):
             r.tick(0)
             self.assertEqual((r.components['轨道区']['Width'],r.components['轨道区']['Height']),(side,side))
             self.assertEqual([(r.components[n]['Width'],r.components[n]['Height']) for n in LANES],[(side//4,side)]*4)
+    def test_ipad_batches_dense_chords_and_keeps_judgment_between_frames(self):
+        notes=[[lane,time] for time in range(1000,1500,75) for lane in range(1,5)]
+        r=self.play(notes,platform='iPadOS')
+        self.at(r,1000);r.tick(0)
+        original={lane:r.draws[lane] for lane in LANES}
+        for lane,shapes in original.items():
+            self.assertEqual(r.components[lane]['BackgroundImage'],'arivento_lane.png')
+            self.assertEqual([s['color'] for s in shapes],[GOLD,-11084049])
+            self.assertTrue(all(s['fill'] and s['width']==0 and len(s['points'])==49 for s in shapes))
+        self.down(r,1,1016);r.tick(0)
+        self.assertEqual(r.globals['完美'],1)
+        self.assertIs(r.draws['轨道一'],original['轨道一'])
+        self.at(r,1032);r.tick(0)
+        self.assertEqual(len(r.draws['轨道一'][0]['points']),42)
+        self.assertEqual(len(r.draws['轨道二'][0]['points']),49)
+    def test_ipad_clips_hold_to_play_area_and_clears_old_shapes(self):
+        r=self.play([[1,1000,2000]],platform='iPadOS')
+        self.down(r,1,1000);r.tick(0)
+        body,head=r.draws['轨道一']
+        self.assertEqual([body['color'],head['color']],[-1379585,-1379585])
+        self.assertEqual(body['points'][1][1],0)
+        self.assertEqual(body['points'][3][1],r.globals['判定线'])
+        self.at(r,2000);r.tick(0)
+        self.assertEqual(r.globals['完美'],1)
+        self.assertEqual(r.draws['轨道一'],[])
     def test_personal_bests_merge_independently_and_refresh_on_return(self):
         notes=[[1,1000],[2,1000],[3,1000],[4,1000,2000]]
         records=[['测试','content://chart','music'],['测试','content://other','other-music',90,2]]

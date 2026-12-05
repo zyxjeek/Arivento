@@ -241,6 +241,9 @@ class Runtime:
             if name=='Clear':self.draws[n]=[];self.texts[n]=[]
             elif name=='DrawLine':
                 assert all(math.isfinite(number(x)) for x in a);self.draws.setdefault(n,[]).append(dict(args=[number(x) for x in a],color=c['PaintColor'],width=c['LineWidth']))
+            elif name=='DrawShape':
+                assert all(len(point)==2 and all(math.isfinite(number(x)) for x in point) for point in a[0])
+                self.draws.setdefault(n,[]).append(dict(points=copy.deepcopy(a[0]),fill=a[1],color=c['PaintColor'],width=c['LineWidth']))
             elif name=='DrawText':self.texts.setdefault(n,[]).append(a)
             return
         raise ValueError(t+'.'+name)
