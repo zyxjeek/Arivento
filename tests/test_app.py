@@ -39,29 +39,42 @@ class Home(unittest.TestCase):
         r.pick('选音乐','content://music');self.assertTrue(r.globals['音乐就绪'])
     def test_saved_chart_restores_and_reconnects_music(self):
         s={};self.ready(s);r=self.home(s)
-        self.assertEqual(r.components['保存谱面']['Elements'],['测试']);r.components['保存谱面']['SelectionIndex']=1;r.event('保存谱面','AfterPicking')
+        self.assertEqual(r.components['保存谱面']['Elements'],['测试']);r.pick('保存谱面','测试')
         self.assertEqual(r.reads,['content://chart']);r.event('谱面文件','GotText',json.dumps(chart([[1,1000]])))
         self.assertTrue(r.globals['音乐就绪']);self.assertEqual(r.globals['当前谱'][1],'content://music');self.assertEqual(len(s['保存的谱面']),1)
     def test_missing_saved_chart_keeps_record(self):
-        s={};self.ready(s);r=self.home(s);r.components['保存谱面']['SelectionIndex']=1;r.event('保存谱面','AfterPicking')
+        s={};self.ready(s);r=self.home(s);r.pick('保存谱面','测试')
         r.error('谱面文件','ReadFrom','missing');self.assertEqual(r.components['当前谱名']['Text'],'源谱面不可用');self.assertEqual(len(s['保存的谱面']),1)
         self.assertTrue(r.components['选谱']['Enabled'])
     def test_start_passes_chart_delay_approach_and_hit_switch(self):
         s={};r=self.ready(s);r.components['延迟输入']['Text']='-120';r.components['游玩过屏输入']['Text']='700';r.components['打击音设置']['Checked']=False
         r.click('开始');name,value=r.opened
-        self.assertEqual(name,'Play');self.assertEqual(value[:8],r.globals['当前谱']);self.assertEqual(value[8:],['-120','700',False,0,4000,False]);self.assertEqual(s['谱面延迟'],'-120')
+        self.assertEqual(name,'Play');self.assertEqual(value[:8],r.globals['当前谱']);self.assertEqual(value[8:],['-120','700',False,0,4000,False,'content://chart']);self.assertEqual(s['谱面延迟'],'-120')
         for delay,approach in [('401','500'),('abc','500'),('0','0'),('0','x')]:
             r=self.ready();r.components['延迟输入']['Text']=delay;r.components['游玩过屏输入']['Text']=approach;r.click('开始')
             self.assertIsNone(r.opened);self.assertEqual(len(r.alerts),1)
     def test_practice_range_and_autoplay(self):
         r=self.ready();r.components['练习设置']['Checked']=True;r.event('练习设置','Changed');self.assertTrue(r.components['练习区']['Visible'])
-        r.components['练习开始']['Text']='1.5';r.components['自动播放']['Checked']=True;r.click('开始');self.assertEqual(r.opened[1][11:],[1500,4000,True])
+        r.components['练习开始']['Text']='1.5';r.components['自动播放']['Checked']=True;r.click('开始');self.assertEqual(r.opened[1][11:],[1500,4000,True,''])
         r=self.ready();r.components['练习设置']['Checked']=True;r.components['练习开始']['Text']='';r.components['练习结束']['Text']='2';r.click('开始')
-        self.assertEqual(r.opened[1][11:],[0,2000,False])
+        self.assertEqual(r.opened[1][11:],[0,2000,False,''])
         for start,end in [('3','2'),('-1',''),('x',''),('1','1')]:
             r=self.ready();r.components['练习设置']['Checked']=True;r.components['练习开始']['Text']=start;r.components['练习结束']['Text']=end;r.click('开始')
             self.assertIsNone(r.opened);self.assertIn('练习',r.alerts[-1])
-        r=self.ready();r.components['练习开始']['Text']='x';r.click('开始');self.assertEqual(r.opened[1][11:],[0,4000,False])
+        r=self.ready();r.components['练习开始']['Text']='x';r.click('开始');self.assertEqual(r.opened[1][11:],[0,4000,False,'content://chart'])
+    def test_landscape_and_saved_score_picker(self):
+        self.assertEqual(Runtime().components['Screen1']['ScreenOrientation'],'landscape')
+        self.assertEqual(Runtime('Play').components['Play']['ScreenOrientation'],'landscape')
+        s={'保存的谱面':[['测试','content://other','music1',75,2],['测试','content://chart','music2',75,2]]}
+        r=self.home(s)
+        first,second=r.components['保存谱面']['Elements']
+        self.assertIn('Acc 75.00%   评级 FC',first);self.assertNotEqual(first,second)
+        r.components['保存谱面']['SelectionIndex']=1
+        r.pick('保存谱面',second);self.assertEqual(r.reads,['content://chart'])
+        r.event('谱面文件','GotText',json.dumps(chart([[1,1000]])))
+        self.assertEqual(r.globals['当前谱'][1],'music2')
+        r.pick('选音乐','new-music')
+        self.assertEqual(s['保存的谱面'],[['测试','content://other','music1',75,2],['测试','content://chart','new-music',75,2]])
     def test_settings_persist(self):
         s={'谱面延迟':900,'打击音效':False};r=self.home(s)
         self.assertEqual(r.components['延迟输入']['Text'],0);self.assertFalse(r.components['打击音设置']['Checked'])
@@ -142,6 +155,48 @@ class Play(unittest.TestCase):
         self.assertEqual(r.globals['状态'],3);self.assertIn('游玩完成',r.components['信息']['Text']);self.assertFalse(r.components['轨道区']['Visible'])
         r.click('重开');self.assertEqual(r.globals['状态'],1);self.assertEqual(self.states(r),[0]);self.assertEqual(r.globals['完美'],0);self.assertTrue(r.components['轨道区']['Visible'])
         r.click('返回');self.assertTrue(r.closed);self.assertFalse(r.components['时钟']['TimerEnabled'])
+    def test_personal_bests_merge_independently_and_refresh_on_return(self):
+        notes=[[1,1000],[2,1000],[3,1000],[4,1000,2000]]
+        records=[['测试','content://chart','music'],['测试','content://other','other-music',90,2]]
+        s={'保存的谱面':records}
+        home=Runtime(storage=s).initialize()
+        home.pick('保存谱面','测试');home.event('谱面文件','GotText',json.dumps(chart(notes)))
+        home.click('开始')
+        r=Runtime(*home.opened,storage=s).initialize()
+
+        for hits,time,acc,rank,best in [(3,1000,75,'Clear',[75,1]),(4,1100,65,'FC',[75,2]),
+                                       (3,1100,48.75,'Clear',[75,2]),(4,1000,100,'AP',[100,3])]:
+            with self.subTest(rank=rank,acc=acc):
+                r.advance(3000)
+                for lane in range(1,hits+1):self.down(r,lane,time)
+                self.at(r,4000);r.tick(0)
+                self.assertIn(f'Acc {acc:.2f}%   评级 {rank}',r.components['信息']['Text'])
+                self.assertEqual(s['保存的谱面'][0],records[0]+best)
+                self.assertEqual(s['保存的谱面'][1],records[1])
+                if rank=='FC':
+                    reopened=Runtime(storage=s).initialize()
+                    self.assertIn('Acc 75.00%   评级 FC',reopened.components['保存谱面']['Elements'][0])
+                if rank!='AP':r.click('重开')
+
+        r.click('返回');home.event('Screen1','OtherScreenClosed','Play','')
+        self.assertIn('Acc 100.00%   评级 AP',home.components['保存谱面']['Elements'][0])
+    def test_practice_autoplay_and_early_exit_do_not_store_bests(self):
+        records=[['测试','content://chart','music',75,2]]
+        s={'保存的谱面':records}
+        for practice,auto in [(True,False),(True,True),(False,False)]:
+            home=Runtime(storage=s).initialize()
+            home.pick('保存谱面',home.components['保存谱面']['Elements'][0])
+            home.event('谱面文件','GotText',json.dumps(chart([[1,1000]])))
+            home.components['练习设置']['Checked']=practice
+            home.components['自动播放']['Checked']=auto
+            home.click('开始')
+            r=Runtime(*home.opened,storage=s).initialize();r.advance(3000)
+            if not auto:self.down(r,1,1000)
+            if practice:
+                self.at(r,4000);r.tick(0)
+                self.assertIn('Acc 100.00%',r.components['信息']['Text'])
+            r.click('返回')
+            self.assertEqual(s['保存的谱面'],records)
     def test_music_that_never_plays_fails_cleanly(self):
         r=Runtime('Play',chart([[1,1000]])+[0,500,True,0,4000,False]).initialize();r.music_fail=True;r.advance(3000);r.advance(1600)
         self.assertEqual(r.globals['状态'],3);self.assertIn('无法播放',r.alerts[-1]);self.assertFalse(r.components['时钟']['TimerEnabled'])

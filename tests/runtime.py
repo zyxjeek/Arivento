@@ -157,6 +157,8 @@ class Runtime:
         if t=='lists_is_list':return isinstance(v('ITEM'),list)
         if t=='lists_is_in':
             item=v('ITEM');return any(same(item,x) for x in v('LIST'))
+        if t=='lists_position_in':
+            item=v('ITEM');return next((i for i,x in enumerate(v('LIST'),1) if same(item,x)),0)
         if t=='lists_copy':return copy.deepcopy(v('LIST'))
         if t=='text_is_string':return isinstance(v('ITEM'),str)
         if t=='text_join':return ''.join(self.text(x) for x in self.args(b,env,'ADD'))
