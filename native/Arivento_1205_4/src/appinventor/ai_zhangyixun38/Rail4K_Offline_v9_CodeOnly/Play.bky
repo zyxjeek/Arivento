@@ -1,0 +1,1082 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block type="global_declaration" x="40" y="40" id="P0"><field name="NAME">当前谱</field><value name="VALUE">
+<block type="lists_create_with" id="P1"><mutation items="0" /></block></value></block>
+<block type="global_declaration" x="40" y="100" id="P2"><field name="NAME">起点</field><value name="VALUE">
+<block type="math_number" id="P3"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="160" id="P4"><field name="NAME">用时</field><value name="VALUE">
+<block type="math_number" id="P5"><field name="NUM">-3000</field></block></value></block>
+<block type="global_declaration" x="40" y="220" id="P6"><field name="NAME">下一键</field><value name="VALUE">
+<block type="math_number" id="P7"><field name="NUM">1</field></block></value></block>
+<block type="global_declaration" x="40" y="280" id="P8"><field name="NAME">完美</field><value name="VALUE">
+<block type="math_number" id="P9"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="340" id="P10"><field name="NAME">良好</field><value name="VALUE">
+<block type="math_number" id="P11"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="400" id="P12"><field name="NAME">漏击</field><value name="VALUE">
+<block type="math_number" id="P13"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="460" id="P14"><field name="NAME">连击</field><value name="VALUE">
+<block type="math_number" id="P15"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="520" id="P16"><field name="NAME">最大连击</field><value name="VALUE">
+<block type="math_number" id="P17"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="580" id="P18"><field name="NAME">准确率</field><value name="VALUE">
+<block type="math_number" id="P19"><field name="NUM">100</field></block></value></block>
+<block type="global_declaration" x="40" y="640" id="P20"><field name="NAME">判定</field><value name="VALUE">
+<block type="math_number" id="P21"><field name="NUM">1</field></block></value></block>
+<block type="global_declaration" x="40" y="700" id="P22"><field name="NAME">提示截止</field><value name="VALUE">
+<block type="math_number" id="P23"><field name="NUM">-3000</field></block></value></block>
+<block type="global_declaration" x="40" y="760" id="P24"><field name="NAME">轨宽</field><value name="VALUE">
+<block type="math_number" id="P25"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="820" id="P26"><field name="NAME">画高</field><value name="VALUE">
+<block type="math_number" id="P27"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="520" y="40" id="P28"><field name="NAME">判定线</field><value name="VALUE">
+<block type="math_number" id="P29"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="520" y="100" id="P30"><field name="NAME">物量</field><value name="VALUE">
+<block type="math_number" id="P31"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="520" y="160" id="P32"><field name="NAME">过屏时间</field><value name="VALUE">
+<block type="math_number" id="P33"><field name="NUM">500</field></block></value></block>
+<block type="global_declaration" x="520" y="220" id="P34"><field name="NAME">音乐名</field><value name="VALUE">
+<block type="text" id="P35"><field name="TEXT" /></block></value></block>
+<block type="global_declaration" x="520" y="280" id="P36"><field name="NAME">结束时间</field><value name="VALUE">
+<block type="math_number" id="P37"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="520" y="340" id="P38"><field name="NAME">谱面延迟</field><value name="VALUE">
+<block type="math_number" id="P39"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="520" y="400" id="P40"><field name="NAME">打击音开启</field><value name="VALUE">
+<block type="logic_boolean" id="P41"><field name="BOOL">TRUE</field></block></value></block>
+<block type="global_declaration" x="520" y="460" id="P42"><field name="NAME">已播放</field><value name="VALUE">
+<block type="logic_boolean" id="P43"><field name="BOOL">FALSE</field></block></value></block>
+<block type="global_declaration" x="520" y="520" id="P44"><field name="NAME">播放起始</field><value name="VALUE">
+<block type="math_number" id="P45"><field name="NUM">-1</field></block></value></block>
+<block type="global_declaration" x="520" y="580" id="P46"><field name="NAME">音符表</field><value name="VALUE">
+<block type="dictionaries_create_with" id="P47"><mutation items="0" /></block></value></block>
+<block type="global_declaration" x="520" y="640" id="P48"><field name="NAME">轨道画布</field><value name="VALUE">
+<block type="lists_create_with" id="P49"><mutation items="0" /></block></value></block>
+<block type="global_declaration" x="520" y="700" id="P50"><field name="NAME">按住轨道</field><value name="VALUE">
+<block type="lists_create_with" id="P51"><mutation items="0" /></block></value></block>
+<block type="global_declaration" x="520" y="760" id="P52"><field name="NAME">显示长条</field><value name="VALUE">
+<block type="lists_create_with" id="P53"><mutation items="0" /></block></value></block>
+<block type="global_declaration" x="520" y="820" id="P54"><field name="NAME">起始</field><value name="VALUE">
+<block type="math_number" id="P55"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="1000" y="40" id="P56"><field name="NAME">跳转</field><value name="VALUE">
+<block type="logic_boolean" id="P57"><field name="BOOL">FALSE</field></block></value></block>
+<block type="global_declaration" x="1000" y="100" id="P58"><field name="NAME">自动</field><value name="VALUE">
+<block type="logic_boolean" id="P59"><field name="BOOL">FALSE</field></block></value></block>
+<block type="global_declaration" x="1000" y="160" id="P60"><field name="NAME">谱面地址</field><value name="VALUE">
+<block type="text" id="P61"><field name="TEXT" /></block></value></block>
+<block type="component_event" x="1000" y="220" collapsed="true" id="P62"><mutation component_type="Form" is_generic="false" instance_name="Play" event_name="Initialize" /><field name="COMPONENT_SELECTOR">Play</field><statement name="DO">
+<block type="lexical_variable_set" id="P63"><field name="VAR">global 轨道画布</field><value name="VALUE">
+<block type="lists_create_with" id="P64"><mutation items="4" /><value name="ADD0">
+<block type="component_component_block" id="P65"><mutation component_type="Canvas" instance_name="轨道一" /><field name="COMPONENT_SELECTOR">轨道一</field></block></value><value name="ADD1">
+<block type="component_component_block" id="P66"><mutation component_type="Canvas" instance_name="轨道二" /><field name="COMPONENT_SELECTOR">轨道二</field></block></value><value name="ADD2">
+<block type="component_component_block" id="P67"><mutation component_type="Canvas" instance_name="轨道三" /><field name="COMPONENT_SELECTOR">轨道三</field></block></value><value name="ADD3">
+<block type="component_component_block" id="P68"><mutation component_type="Canvas" instance_name="轨道四" /><field name="COMPONENT_SELECTOR">轨道四</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P69"><field name="VAR">global 当前谱</field><value name="VALUE">
+<block type="controls_getStartValue" id="P70" /></value><next>
+<block type="controls_if" id="P71"><value name="IF0">
+<block type="math_compare" id="P72"><field name="OP">GTE</field><value name="A">
+<block type="lists_length" id="P73"><value name="LIST">
+<block type="lexical_variable_get" id="P74"><field name="VAR">global 当前谱</field></block></value></block></value><value name="B">
+<block type="math_number" id="P75"><field name="NUM">15</field></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="P76"><field name="VAR">global 谱面地址</field><value name="VALUE">
+<block type="lists_select_item" id="P77"><value name="LIST">
+<block type="lexical_variable_get" id="P78"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P79"><field name="NUM">15</field></block></value></block></value></block></statement><next>
+<block type="procedures_callnoreturn" id="P80"><mutation name="开局" /><field name="PROCNAME">开局</field></block></next></block></next></block></next></block></statement></block>
+<block type="component_event" x="1000" y="280" collapsed="true" id="P81"><mutation component_type="Button" is_generic="false" instance_name="重开" event_name="Click" /><field name="COMPONENT_SELECTOR">重开</field><statement name="DO">
+<block type="procedures_callnoreturn" id="P82"><mutation name="开局" /><field name="PROCNAME">开局</field></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="340" collapsed="true" id="P83"><mutation /><field name="NAME">开局</field><statement name="STACK">
+<block type="lexical_variable_set" id="P84"><field name="VAR">global 按住轨道</field><value name="VALUE">
+<block type="lists_create_with" id="P85"><mutation items="4" /><value name="ADD0">
+<block type="math_number" id="P86"><field name="NUM">0</field></block></value><value name="ADD1">
+<block type="math_number" id="P87"><field name="NUM">0</field></block></value><value name="ADD2">
+<block type="math_number" id="P88"><field name="NUM">0</field></block></value><value name="ADD3">
+<block type="math_number" id="P89"><field name="NUM">0</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P90"><field name="VAR">global 显示长条</field><value name="VALUE">
+<block type="lists_create_with" id="P91"><mutation items="4" /><value name="ADD0">
+<block type="math_number" id="P92"><field name="NUM">0</field></block></value><value name="ADD1">
+<block type="math_number" id="P93"><field name="NUM">0</field></block></value><value name="ADD2">
+<block type="math_number" id="P94"><field name="NUM">0</field></block></value><value name="ADD3">
+<block type="math_number" id="P95"><field name="NUM">0</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P96"><field name="VAR">global 音乐名</field><value name="VALUE">
+<block type="lists_select_item" id="P97"><value name="LIST">
+<block type="lexical_variable_get" id="P98"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P99"><field name="NUM">2</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P100"><field name="VAR">global 谱面延迟</field><value name="VALUE">
+<block type="lists_select_item" id="P101"><value name="LIST">
+<block type="lexical_variable_get" id="P102"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P103"><field name="NUM">9</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P104"><field name="VAR">global 过屏时间</field><value name="VALUE">
+<block type="lists_select_item" id="P105"><value name="LIST">
+<block type="lexical_variable_get" id="P106"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P107"><field name="NUM">10</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P108"><field name="VAR">global 自动</field><value name="VALUE">
+<block type="lists_select_item" id="P109"><value name="LIST">
+<block type="lexical_variable_get" id="P110"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P111"><field name="NUM">14</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P112"><field name="VAR">global 打击音开启</field><value name="VALUE">
+<block type="lists_select_item" id="P113"><value name="LIST">
+<block type="lexical_variable_get" id="P114"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P115"><field name="NUM">11</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P116"><field name="VAR">global 起始</field><value name="VALUE">
+<block type="math_single" id="P117"><field name="OP">ROUND</field><value name="NUM">
+<block type="math_on_list" id="P118"><mutation items="2" /><field name="OP">MAX</field><value name="NUM0">
+<block type="math_number" id="P119"><field name="NUM">0</field></block></value><value name="NUM1">
+<block type="math_add" id="P120"><mutation items="2" /><value name="NUM0">
+<block type="lists_select_item" id="P121"><value name="LIST">
+<block type="lexical_variable_get" id="P122"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P123"><field name="NUM">12</field></block></value></block></value><value name="NUM1">
+<block type="math_on_list" id="P124"><mutation items="2" /><field name="OP">MIN</field><value name="NUM0">
+<block type="math_number" id="P125"><field name="NUM">0</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P126"><field name="VAR">global 谱面延迟</field></block></value></block></value></block></value></block></value></block></value><next>
+<block type="lexical_variable_set" id="P127"><field name="VAR">global 跳转</field><value name="VALUE">
+<block type="math_compare" id="P128"><field name="OP">GT</field><value name="A">
+<block type="lexical_variable_get" id="P129"><field name="VAR">global 起始</field></block></value><value name="B">
+<block type="math_number" id="P130"><field name="NUM">0</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P131"><field name="VAR">global 结束时间</field><value name="VALUE">
+<block type="math_add" id="P132"><mutation items="2" /><value name="NUM0">
+<block type="math_on_list" id="P133"><mutation items="2" /><field name="OP">MIN</field><value name="NUM0">
+<block type="lists_select_item" id="P134"><value name="LIST">
+<block type="lexical_variable_get" id="P135"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P136"><field name="NUM">7</field></block></value></block></value><value name="NUM1">
+<block type="lists_select_item" id="P137"><value name="LIST">
+<block type="lexical_variable_get" id="P138"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P139"><field name="NUM">13</field></block></value></block></value></block></value><value name="NUM1">
+<block type="math_on_list" id="P140"><mutation items="2" /><field name="OP">MAX</field><value name="NUM0">
+<block type="math_number" id="P141"><field name="NUM">0</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P142"><field name="VAR">global 谱面延迟</field></block></value></block></value></block></value><next>
+<block type="procedures_callnoreturn" id="P143"><mutation name="准备游玩键" /><field name="PROCNAME">准备游玩键</field><next>
+<block type="component_set_get" id="P144"><mutation component_type="VerticalArrangement" set_or_get="set" property_name="Visible" is_generic="false" instance_name="游玩区" /><field name="COMPONENT_SELECTOR">游玩区</field><field name="PROP">Visible</field><value name="VALUE">
+<block type="logic_boolean" id="P145"><field name="BOOL">TRUE</field></block></value><next>
+<block type="component_set_get" id="P146"><mutation component_type="Label" set_or_get="set" property_name="Height" is_generic="false" instance_name="信息" /><field name="COMPONENT_SELECTOR">信息</field><field name="PROP">Height</field><value name="VALUE">
+<block type="math_number" id="P147"><field name="NUM">-1</field></block></value><next>
+<block type="lexical_variable_set" id="P148"><field name="VAR">global 播放起始</field><value name="VALUE">
+<block type="math_number" id="P149"><field name="NUM">-1</field></block></value><next>
+<block type="component_method" id="P150"><mutation component_type="Player" method_name="Stop" is_generic="false" instance_name="音乐" /><field name="COMPONENT_SELECTOR">音乐</field><next>
+<block type="component_method" id="P151"><mutation component_type="VideoPlayer" method_name="Pause" is_generic="false" instance_name="练习音乐" /><field name="COMPONENT_SELECTOR">练习音乐</field><next>
+<block type="controls_if" id="P152"><mutation else="1" /><value name="IF0">
+<block type="lexical_variable_get" id="P153"><field name="VAR">global 跳转</field></block></value><statement name="DO0">
+<block type="controls_if" id="P154"><value name="IF0">
+<block type="logic_operation" id="P155"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="P156"><field name="OP">EQ</field><value name="A">
+<block type="component_set_get" id="P157"><mutation component_type="VideoPlayer" set_or_get="get" property_name="Source" is_generic="false" instance_name="练习音乐" /><field name="COMPONENT_SELECTOR">练习音乐</field><field name="PROP">Source</field></block></value><value name="B">
+<block type="text" id="P158"><field name="TEXT" /></block></value></block></value><value name="B">
+<block type="component_method" id="P159"><mutation component_type="File" method_name="CopyFile" is_generic="false" instance_name="练习文件" /><field name="COMPONENT_SELECTOR">练习文件</field><value name="ARG0">
+<block type="helpers_dropdown" id="P160"><mutation key="FileScope" /><field name="OPTION">Shared</field></block></value><value name="ARG1">
+<block type="lexical_variable_get" id="P161"><field name="VAR">global 音乐名</field></block></value><value name="ARG2">
+<block type="helpers_dropdown" id="P162"><mutation key="FileScope" /><field name="OPTION">Private</field></block></value><value name="ARG3">
+<block type="text" id="P163"><field name="TEXT">practice_music</field></block></value></block></value></block></value><statement name="DO0">
+<block type="component_set_get" id="P164"><mutation component_type="VideoPlayer" set_or_get="set" property_name="Source" is_generic="false" instance_name="练习音乐" /><field name="COMPONENT_SELECTOR">练习音乐</field><field name="PROP">Source</field><value name="VALUE">
+<block type="component_method" id="P165"><mutation component_type="File" method_name="MakeFullPath" is_generic="false" instance_name="练习文件" /><field name="COMPONENT_SELECTOR">练习文件</field><value name="ARG0">
+<block type="helpers_dropdown" id="P166"><mutation key="FileScope" /><field name="OPTION">Private</field></block></value><value name="ARG1">
+<block type="text" id="P167"><field name="TEXT">practice_music</field></block></value></block></value></block></statement><next>
+<block type="component_method" id="P168"><mutation component_type="VideoPlayer" method_name="SeekTo" is_generic="false" instance_name="练习音乐" /><field name="COMPONENT_SELECTOR">练习音乐</field><value name="ARG0">
+<block type="lexical_variable_get" id="P169"><field name="VAR">global 起始</field></block></value></block></next></block></statement><statement name="ELSE">
+<block type="component_set_get" id="P170"><mutation component_type="Player" set_or_get="set" property_name="Source" is_generic="false" instance_name="音乐" /><field name="COMPONENT_SELECTOR">音乐</field><field name="PROP">Source</field><value name="VALUE">
+<block type="lexical_variable_get" id="P171"><field name="VAR">global 音乐名</field></block></value></block></statement><next>
+<block type="lexical_variable_set" id="P172"><field name="VAR">global 用时</field><value name="VALUE">
+<block type="math_subtract" id="P173"><value name="A">
+<block type="lexical_variable_get" id="P174"><field name="VAR">global 起始</field></block></value><value name="B">
+<block type="math_number" id="P175"><field name="NUM">3000</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P176"><field name="VAR">global 下一键</field><value name="VALUE">
+<block type="math_number" id="P177"><field name="NUM">1</field></block></value><next>
+<block type="lexical_variable_set" id="P178"><field name="VAR">global 完美</field><value name="VALUE">
+<block type="math_number" id="P179"><field name="NUM">0</field></block></value><next>
+<block type="lexical_variable_set" id="P180"><field name="VAR">global 良好</field><value name="VALUE">
+<block type="math_number" id="P181"><field name="NUM">0</field></block></value><next>
+<block type="lexical_variable_set" id="P182"><field name="VAR">global 漏击</field><value name="VALUE">
+<block type="math_number" id="P183"><field name="NUM">0</field></block></value><next>
+<block type="lexical_variable_set" id="P184"><field name="VAR">global 连击</field><value name="VALUE">
+<block type="math_number" id="P185"><field name="NUM">0</field></block></value><next>
+<block type="lexical_variable_set" id="P186"><field name="VAR">global 最大连击</field><value name="VALUE">
+<block type="math_number" id="P187"><field name="NUM">0</field></block></value><next>
+<block type="lexical_variable_set" id="P188"><field name="VAR">global 提示截止</field><value name="VALUE">
+<block type="lexical_variable_get" id="P189"><field name="VAR">global 用时</field></block></value><next>
+<block type="lexical_variable_set" id="P190"><field name="VAR">global 已播放</field><value name="VALUE">
+<block type="logic_boolean" id="P191"><field name="BOOL">FALSE</field></block></value><next>
+<block type="lexical_variable_set" id="P192"><field name="VAR">global 起点</field><value name="VALUE">
+<block type="math_add" id="P193"><mutation items="2" /><value name="NUM0">
+<block type="component_method" id="P194"><mutation component_type="Clock" method_name="SystemTime" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field></block></value><value name="NUM1">
+<block type="math_subtract" id="P195"><value name="A">
+<block type="math_number" id="P196"><field name="NUM">3000</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P197"><field name="VAR">global 起始</field></block></value></block></value></block></value><next>
+<block type="component_set_get" id="P198"><mutation component_type="Clock" set_or_get="set" property_name="TimerEnabled" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field><field name="PROP">TimerEnabled</field><value name="VALUE">
+<block type="logic_boolean" id="P199"><field name="BOOL">TRUE</field></block></value><next>
+<block type="procedures_callnoreturn" id="P200"><mutation name="统计" /><field name="PROCNAME">统计</field><next>
+<block type="procedures_callnoreturn" id="P201"><mutation name="绘图" /><field name="PROCNAME">绘图</field></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="400" collapsed="true" id="P202"><mutation /><field name="NAME">准备游玩键</field><statement name="STACK">
+<block type="lexical_variable_set" id="P203"><field name="VAR">global 音符表</field><value name="VALUE">
+<block type="dictionaries_create_with" id="P204"><mutation items="0" /></block></value><next>
+<block type="lexical_variable_set" id="P205"><field name="VAR">global 物量</field><value name="VALUE">
+<block type="math_number" id="P206"><field name="NUM">0</field></block></value><next>
+<block type="local_declaration_statement" id="P207"><mutation><localname name="上个键" /><localname name="开始" /><localname name="结束" /></mutation><field name="VAR0">上个键</field><field name="VAR1">开始</field><field name="VAR2">结束</field><value name="DECL0">
+<block type="logic_boolean" id="P208"><field name="BOOL">FALSE</field></block></value><value name="DECL1">
+<block type="lists_select_item" id="P209"><value name="LIST">
+<block type="lexical_variable_get" id="P210"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P211"><field name="NUM">12</field></block></value></block></value><value name="DECL2">
+<block type="lists_select_item" id="P212"><value name="LIST">
+<block type="lexical_variable_get" id="P213"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P214"><field name="NUM">13</field></block></value></block></value><statement name="STACK">
+<block type="controls_forEach" id="P215"><field name="VAR">音符</field><value name="LIST">
+<block type="lists_select_item" id="P216"><value name="LIST">
+<block type="lexical_variable_get" id="P217"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P218"><field name="NUM">8</field></block></value></block></value><statement name="DO">
+<block type="local_declaration_statement" id="P219"><mutation><localname name="原头" /></mutation><field name="VAR0">原头</field><value name="DECL0">
+<block type="lists_select_item" id="P220"><value name="LIST">
+<block type="lexical_variable_get" id="P221"><field name="VAR">音符</field></block></value><value name="NUM">
+<block type="math_number" id="P222"><field name="NUM">2</field></block></value></block></value><statement name="STACK">
+<block type="controls_if" id="P223"><value name="IF0">
+<block type="logic_operation" id="P224"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="P225"><field name="OP">GTE</field><value name="A">
+<block type="lexical_variable_get" id="P226"><field name="VAR">原头</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P227"><field name="VAR">开始</field></block></value></block></value><value name="B">
+<block type="math_compare" id="P228"><field name="OP">LTE</field><value name="A">
+<block type="lexical_variable_get" id="P229"><field name="VAR">原头</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P230"><field name="VAR">结束</field></block></value></block></value></block></value><statement name="DO0">
+<block type="local_declaration_statement" id="P231"><mutation><localname name="头" /><localname name="尾" /></mutation><field name="VAR0">头</field><field name="VAR1">尾</field><value name="DECL0">
+<block type="math_add" id="P232"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P233"><field name="VAR">原头</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P234"><field name="VAR">global 谱面延迟</field></block></value></block></value><value name="DECL1">
+<block type="math_add" id="P235"><mutation items="2" /><value name="NUM0">
+<block type="lists_select_item" id="P236"><value name="LIST">
+<block type="lexical_variable_get" id="P237"><field name="VAR">音符</field></block></value><value name="NUM">
+<block type="lists_length" id="P238"><value name="LIST">
+<block type="lexical_variable_get" id="P239"><field name="VAR">音符</field></block></value></block></value></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P240"><field name="VAR">global 谱面延迟</field></block></value></block></value><statement name="STACK">
+<block type="local_declaration_statement" id="P241"><mutation><localname name="多押" /></mutation><field name="VAR0">多押</field><value name="DECL0">
+<block type="logic_operation" id="P242"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="lists_is_list" id="P243"><value name="ITEM">
+<block type="lexical_variable_get" id="P244"><field name="VAR">上个键</field></block></value></block></value><value name="B">
+<block type="math_compare" id="P245"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P246"><field name="VAR">头</field></block></value><value name="B">
+<block type="lists_select_item" id="P247"><value name="LIST">
+<block type="lexical_variable_get" id="P248"><field name="VAR">上个键</field></block></value><value name="NUM">
+<block type="math_number" id="P249"><field name="NUM">2</field></block></value></block></value></block></value></block></value><statement name="STACK">
+<block type="controls_if" id="P250"><value name="IF0">
+<block type="lexical_variable_get" id="P251"><field name="VAR">多押</field></block></value><statement name="DO0">
+<block type="lists_replace_item" id="P252"><value name="LIST">
+<block type="lexical_variable_get" id="P253"><field name="VAR">上个键</field></block></value><value name="NUM">
+<block type="math_number" id="P254"><field name="NUM">5</field></block></value><value name="ITEM">
+<block type="logic_boolean" id="P255"><field name="BOOL">TRUE</field></block></value></block></statement><next>
+<block type="lexical_variable_set" id="P256"><field name="VAR">上个键</field><value name="VALUE">
+<block type="lists_create_with" id="P257"><mutation items="5" /><value name="ADD0">
+<block type="lists_select_item" id="P258"><value name="LIST">
+<block type="lexical_variable_get" id="P259"><field name="VAR">音符</field></block></value><value name="NUM">
+<block type="math_number" id="P260"><field name="NUM">1</field></block></value></block></value><value name="ADD1">
+<block type="lexical_variable_get" id="P261"><field name="VAR">头</field></block></value><value name="ADD2">
+<block type="math_number" id="P262"><field name="NUM">0</field></block></value><value name="ADD3">
+<block type="lexical_variable_get" id="P263"><field name="VAR">尾</field></block></value><value name="ADD4">
+<block type="lexical_variable_get" id="P264"><field name="VAR">多押</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P265"><field name="VAR">global 结束时间</field><value name="VALUE">
+<block type="math_on_list" id="P266"><mutation items="2" /><field name="OP">MAX</field><value name="NUM0">
+<block type="lexical_variable_get" id="P267"><field name="VAR">global 结束时间</field></block></value><value name="NUM1">
+<block type="math_add" id="P268"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P269"><field name="VAR">尾</field></block></value><value name="NUM1">
+<block type="math_number" id="P270"><field name="NUM">500</field></block></value></block></value></block></value><next>
+<block type="lexical_variable_set" id="P271"><field name="VAR">global 物量</field><value name="VALUE">
+<block type="math_add" id="P272"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P273"><field name="VAR">global 物量</field></block></value><value name="NUM1">
+<block type="math_number" id="P274"><field name="NUM">1</field></block></value></block></value><next>
+<block type="dictionaries_set_pair" id="P275"><value name="DICT">
+<block type="lexical_variable_get" id="P276"><field name="VAR">global 音符表</field></block></value><value name="KEY">
+<block type="lexical_variable_get" id="P277"><field name="VAR">global 物量</field></block></value><value name="VALUE">
+<block type="lexical_variable_get" id="P278"><field name="VAR">上个键</field></block></value></block></next></block></next></block></next></block></next></block></statement></block></statement></block></statement></block></statement></block></statement></block></statement></block></next></block></next></block></statement></block>
+<block type="procedures_defreturn" x="1000" y="460" collapsed="true" id="P279"><mutation><arg name="时刻" /></mutation><field name="NAME">纵坐标</field><field name="VAR0">时刻</field><value name="RETURN">
+<block type="math_subtract" id="P280"><value name="A">
+<block type="lexical_variable_get" id="P281"><field name="VAR">global 判定线</field></block></value><value name="B">
+<block type="math_division" id="P282"><value name="A">
+<block type="math_multiply" id="P283"><mutation items="2" /><value name="NUM0">
+<block type="math_subtract" id="P284"><value name="A">
+<block type="lexical_variable_get" id="P285"><field name="VAR">时刻</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P286"><field name="VAR">global 用时</field></block></value></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P287"><field name="VAR">global 判定线</field></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="P288"><field name="VAR">global 过屏时间</field></block></value></block></value></block></value></block>
+<block type="component_event" x="1000" y="520" collapsed="true" id="P289"><mutation component_type="Clock" is_generic="false" instance_name="时钟" event_name="Timer" /><field name="COMPONENT_SELECTOR">时钟</field><statement name="DO">
+<block type="procedures_callnoreturn" id="P290"><mutation name="走时" /><field name="PROCNAME">走时</field><next>
+<block type="controls_if" id="P291"><value name="IF0">
+<block type="component_set_get" id="P292"><mutation component_type="Clock" set_or_get="get" property_name="TimerEnabled" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field><field name="PROP">TimerEnabled</field></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P293"><mutation name="绘图" /><field name="PROCNAME">绘图</field></block></statement></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="580" collapsed="true" id="P294"><mutation /><field name="NAME">走时</field><statement name="STACK">
+<block type="controls_if" id="P295"><value name="IF0">
+<block type="component_set_get" id="P296"><mutation component_type="Clock" set_or_get="get" property_name="TimerEnabled" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field><field name="PROP">TimerEnabled</field></block></value><statement name="DO0">
+<block type="controls_if" id="P297"><mutation else="1" /><value name="IF0">
+<block type="lexical_variable_get" id="P298"><field name="VAR">global 已播放</field></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="P299"><field name="VAR">global 用时</field><value name="VALUE">
+<block type="math_on_list" id="P300"><mutation items="2" /><field name="OP">MAX</field><value name="NUM0">
+<block type="lexical_variable_get" id="P301"><field name="VAR">global 用时</field></block></value><value name="NUM1">
+<block type="math_subtract" id="P302"><value name="A">
+<block type="component_method" id="P303"><mutation component_type="Clock" method_name="SystemTime" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P304"><field name="VAR">global 起点</field></block></value></block></value></block></value></block></statement><statement name="ELSE">
+<block type="lexical_variable_set" id="P305"><field name="VAR">global 用时</field><value name="VALUE">
+<block type="math_on_list" id="P306"><mutation items="2" /><field name="OP">MIN</field><value name="NUM0">
+<block type="lexical_variable_get" id="P307"><field name="VAR">global 起始</field></block></value><value name="NUM1">
+<block type="math_subtract" id="P308"><value name="A">
+<block type="component_method" id="P309"><mutation component_type="Clock" method_name="SystemTime" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P310"><field name="VAR">global 起点</field></block></value></block></value></block></value><next>
+<block type="controls_if" id="P311"><value name="IF0">
+<block type="math_compare" id="P312"><field name="OP">GTE</field><value name="A">
+<block type="lexical_variable_get" id="P313"><field name="VAR">global 用时</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P314"><field name="VAR">global 起始</field></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P315"><mutation name="启动音乐" /><field name="PROCNAME">启动音乐</field></block></statement></block></next></block></statement><next>
+<block type="controls_forEach" id="P316"><field name="VAR">键</field><value name="LIST">
+<block type="lexical_variable_get" id="P317"><field name="VAR">global 显示长条</field></block></value><statement name="DO">
+<block type="controls_if" id="P318"><value name="IF0">
+<block type="logic_operation" id="P319"><mutation items="3" /><field name="OP">AND</field><value name="A">
+<block type="lists_is_list" id="P320"><value name="ITEM">
+<block type="lexical_variable_get" id="P321"><field name="VAR">键</field></block></value></block></value><value name="B">
+<block type="math_compare" id="P322"><field name="OP">GTE</field><value name="A">
+<block type="lists_select_item" id="P323"><value name="LIST">
+<block type="lexical_variable_get" id="P324"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P325"><field name="NUM">3</field></block></value></block></value><value name="B">
+<block type="math_number" id="P326"><field name="NUM">4</field></block></value></block></value><value name="BOOL2">
+<block type="math_compare" id="P327"><field name="OP">LTE</field><value name="A">
+<block type="lists_select_item" id="P328"><value name="LIST">
+<block type="lexical_variable_get" id="P329"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P330"><field name="NUM">4</field></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="P331"><field name="VAR">global 用时</field></block></value></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P332"><mutation name="记录判定"><arg name="键" /><arg name="结果" /></mutation><field name="PROCNAME">记录判定</field><value name="ARG0">
+<block type="lexical_variable_get" id="P333"><field name="VAR">键</field></block></value><value name="ARG1">
+<block type="math_subtract" id="P334"><value name="A">
+<block type="lists_select_item" id="P335"><value name="LIST">
+<block type="lexical_variable_get" id="P336"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P337"><field name="NUM">3</field></block></value></block></value><value name="B">
+<block type="math_number" id="P338"><field name="NUM">2</field></block></value></block></value></block></statement></block></statement><next>
+<block type="procedures_callnoreturn" id="P339"><mutation name="扫描音符"><arg name="截止" /><arg name="用途" /><arg name="轨道" /></mutation><field name="PROCNAME">扫描音符</field><value name="ARG0">
+<block type="lexical_variable_get" id="P340"><field name="VAR">global 用时</field></block></value><value name="ARG1">
+<block type="text" id="P341"><field name="TEXT">计时</field></block></value><value name="ARG2">
+<block type="math_number" id="P342"><field name="NUM">0</field></block></value><next>
+<block type="controls_if" id="P343"><value name="IF0">
+<block type="logic_operation" id="P344"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="component_set_get" id="P345"><mutation component_type="Clock" set_or_get="get" property_name="TimerEnabled" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field><field name="PROP">TimerEnabled</field></block></value><value name="B">
+<block type="math_compare" id="P346"><field name="OP">GTE</field><value name="A">
+<block type="lexical_variable_get" id="P347"><field name="VAR">global 用时</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P348"><field name="VAR">global 结束时间</field></block></value></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P349"><mutation name="完成游玩" /><field name="PROCNAME">完成游玩</field></block></statement></block></next></block></next></block></next></block></statement></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="640" collapsed="true" id="P350"><mutation><arg name="截止" /><arg name="用途" /><arg name="轨道" /></mutation><field name="NAME">扫描音符</field><field name="VAR0">截止</field><field name="VAR1">用途</field><field name="VAR2">轨道</field><statement name="STACK">
+<block type="controls_forRange" id="P351"><field name="VAR">序号</field><value name="START">
+<block type="lexical_variable_get" id="P352"><field name="VAR">global 下一键</field></block></value><value name="END">
+<block type="lexical_variable_get" id="P353"><field name="VAR">global 物量</field></block></value><value name="STEP">
+<block type="math_number" id="P354"><field name="NUM">1</field></block></value><statement name="DO">
+<block type="local_declaration_statement" id="P355"><mutation><localname name="键" /></mutation><field name="VAR0">键</field><value name="DECL0">
+<block type="dictionaries_lookup" id="P356"><value name="DICT">
+<block type="lexical_variable_get" id="P357"><field name="VAR">global 音符表</field></block></value><value name="KEY">
+<block type="lexical_variable_get" id="P358"><field name="VAR">序号</field></block></value><value name="NOTFOUND">
+<block type="math_number" id="P359"><field name="NUM">0</field></block></value></block></value><statement name="STACK">
+<block type="controls_if" id="P360"><value name="IF0">
+<block type="math_compare" id="P361"><field name="OP">GT</field><value name="A">
+<block type="lists_select_item" id="P362"><value name="LIST">
+<block type="lexical_variable_get" id="P363"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P364"><field name="NUM">2</field></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="P365"><field name="VAR">截止</field></block></value></block></value><statement name="DO0">
+<block type="controls_break" id="P366" /></statement><next>
+<block type="controls_if" id="P367"><value name="IF0">
+<block type="math_compare" id="P368"><field name="OP">EQ</field><value name="A">
+<block type="lists_select_item" id="P369"><value name="LIST">
+<block type="lexical_variable_get" id="P370"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P371"><field name="NUM">3</field></block></value></block></value><value name="B">
+<block type="math_number" id="P372"><field name="NUM">0</field></block></value></block></value><statement name="DO0">
+<block type="controls_if" id="P373"><mutation elseif="2" /><value name="IF0">
+<block type="math_compare" id="P374"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P375"><field name="VAR">用途</field></block></value><value name="B">
+<block type="text" id="P376"><field name="TEXT">绘图</field></block></value></block></value><value name="IF1">
+<block type="math_compare" id="P377"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P378"><field name="VAR">用途</field></block></value><value name="B">
+<block type="text" id="P379"><field name="TEXT">计时</field></block></value></block></value><value name="IF2">
+<block type="math_compare" id="P380"><field name="OP">EQ</field><value name="A">
+<block type="lists_select_item" id="P381"><value name="LIST">
+<block type="lexical_variable_get" id="P382"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P383"><field name="NUM">1</field></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="P384"><field name="VAR">轨道</field></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P385"><mutation name="绘制音符"><arg name="键" /></mutation><field name="PROCNAME">绘制音符</field><value name="ARG0">
+<block type="lexical_variable_get" id="P386"><field name="VAR">键</field></block></value></block></statement><statement name="DO1">
+<block type="controls_if" id="P387"><mutation elseif="1" /><value name="IF0">
+<block type="lexical_variable_get" id="P388"><field name="VAR">global 自动</field></block></value><value name="IF1">
+<block type="logic_operation" id="P389"><mutation items="2" /><field name="OP">OR</field><value name="A">
+<block type="math_compare" id="P390"><field name="OP">GT</field><value name="A">
+<block type="lexical_variable_get" id="P391"><field name="VAR">global 用时</field></block></value><value name="B">
+<block type="math_add" id="P392"><mutation items="2" /><value name="NUM0">
+<block type="lists_select_item" id="P393"><value name="LIST">
+<block type="lexical_variable_get" id="P394"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P395"><field name="NUM">2</field></block></value></block></value><value name="NUM1">
+<block type="math_number" id="P396"><field name="NUM">160</field></block></value></block></value></block></value><value name="B">
+<block type="logic_operation" id="P397"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="P398"><field name="OP">GT</field><value name="A">
+<block type="lists_select_item" id="P399"><value name="LIST">
+<block type="lexical_variable_get" id="P400"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P401"><field name="NUM">4</field></block></value></block></value><value name="B">
+<block type="lists_select_item" id="P402"><value name="LIST">
+<block type="lexical_variable_get" id="P403"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P404"><field name="NUM">2</field></block></value></block></value></block></value><value name="B">
+<block type="math_compare" id="P405"><field name="OP">GTE</field><value name="A">
+<block type="lexical_variable_get" id="P406"><field name="VAR">global 用时</field></block></value><value name="B">
+<block type="lists_select_item" id="P407"><value name="LIST">
+<block type="lexical_variable_get" id="P408"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P409"><field name="NUM">4</field></block></value></block></value></block></value></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P410"><mutation name="击中"><arg name="键" /><arg name="等级" /></mutation><field name="PROCNAME">击中</field><value name="ARG0">
+<block type="lexical_variable_get" id="P411"><field name="VAR">键</field></block></value><value name="ARG1">
+<block type="math_number" id="P412"><field name="NUM">3</field></block></value></block></statement><statement name="DO1">
+<block type="procedures_callnoreturn" id="P413"><mutation name="记录判定"><arg name="键" /><arg name="结果" /></mutation><field name="PROCNAME">记录判定</field><value name="ARG0">
+<block type="lexical_variable_get" id="P414"><field name="VAR">键</field></block></value><value name="ARG1">
+<block type="math_number" id="P415"><field name="NUM">1</field></block></value></block></statement></block></statement><statement name="DO2">
+<block type="procedures_callnoreturn" id="P416"><mutation name="击中"><arg name="键" /><arg name="等级" /></mutation><field name="PROCNAME">击中</field><value name="ARG0">
+<block type="lexical_variable_get" id="P417"><field name="VAR">键</field></block></value><value name="ARG1">
+<block type="controls_choose" id="P418"><value name="TEST">
+<block type="math_compare" id="P419"><field name="OP">LTE</field><value name="A">
+<block type="math_single" id="P420"><field name="OP">ABS</field><value name="NUM">
+<block type="math_subtract" id="P421"><value name="A">
+<block type="lexical_variable_get" id="P422"><field name="VAR">global 用时</field></block></value><value name="B">
+<block type="lists_select_item" id="P423"><value name="LIST">
+<block type="lexical_variable_get" id="P424"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P425"><field name="NUM">2</field></block></value></block></value></block></value></block></value><value name="B">
+<block type="math_number" id="P426"><field name="NUM">80</field></block></value></block></value><value name="THENRETURN">
+<block type="math_number" id="P427"><field name="NUM">3</field></block></value><value name="ELSERETURN">
+<block type="math_number" id="P428"><field name="NUM">2</field></block></value></block></value><next>
+<block type="controls_break" id="P429" /></next></block></statement></block></statement><next>
+<block type="controls_if" id="P430"><value name="IF0">
+<block type="logic_operation" id="P431"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="P432"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P433"><field name="VAR">序号</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P434"><field name="VAR">global 下一键</field></block></value></block></value><value name="B">
+<block type="math_compare" id="P435"><field name="OP">NEQ</field><value name="A">
+<block type="lists_select_item" id="P436"><value name="LIST">
+<block type="lexical_variable_get" id="P437"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P438"><field name="NUM">3</field></block></value></block></value><value name="B">
+<block type="math_number" id="P439"><field name="NUM">0</field></block></value></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="P440"><field name="VAR">global 下一键</field><value name="VALUE">
+<block type="math_add" id="P441"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P442"><field name="VAR">序号</field></block></value><value name="NUM1">
+<block type="math_number" id="P443"><field name="NUM">1</field></block></value></block></value></block></statement></block></next></block></next></block></statement></block></statement></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="700" collapsed="true" id="P444"><mutation /><field name="NAME">绘图</field><statement name="STACK">
+<block type="local_declaration_statement" id="P445"><mutation><localname name="宽" /></mutation><field name="VAR0">宽</field><value name="DECL0">
+<block type="math_single" id="P446"><field name="OP">FLOOR</field><value name="NUM">
+<block type="math_division" id="P447"><value name="A">
+<block type="math_on_list" id="P448"><mutation items="2" /><field name="OP">MIN</field><value name="NUM0">
+<block type="component_set_get" id="P449"><mutation component_type="VerticalArrangement" set_or_get="get" property_name="Width" is_generic="false" instance_name="游玩区" /><field name="COMPONENT_SELECTOR">游玩区</field><field name="PROP">Width</field></block></value><value name="NUM1">
+<block type="component_set_get" id="P450"><mutation component_type="VerticalArrangement" set_or_get="get" property_name="Height" is_generic="false" instance_name="游玩区" /><field name="COMPONENT_SELECTOR">游玩区</field><field name="PROP">Height</field></block></value></block></value><value name="B">
+<block type="math_number" id="P451"><field name="NUM">4</field></block></value></block></value></block></value><statement name="STACK">
+<block type="controls_if" id="P452"><value name="IF0">
+<block type="logic_operation" id="P453"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="P454"><field name="OP">GT</field><value name="A">
+<block type="lexical_variable_get" id="P455"><field name="VAR">宽</field></block></value><value name="B">
+<block type="math_number" id="P456"><field name="NUM">0</field></block></value></block></value><value name="B">
+<block type="math_compare" id="P457"><field name="OP">NEQ</field><value name="A">
+<block type="lexical_variable_get" id="P458"><field name="VAR">宽</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P459"><field name="VAR">global 轨宽</field></block></value></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="P460"><field name="VAR">global 轨宽</field><value name="VALUE">
+<block type="lexical_variable_get" id="P461"><field name="VAR">宽</field></block></value><next>
+<block type="lexical_variable_set" id="P462"><field name="VAR">global 画高</field><value name="VALUE">
+<block type="math_multiply" id="P463"><mutation items="2" /><value name="NUM0">
+<block type="math_number" id="P464"><field name="NUM">4</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P465"><field name="VAR">宽</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P466"><field name="VAR">global 判定线</field><value name="VALUE">
+<block type="math_multiply" id="P467"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P468"><field name="VAR">global 画高</field></block></value><value name="NUM1">
+<block type="math_number" id="P469"><field name="NUM">0.85</field></block></value></block></value><next>
+<block type="component_set_get" id="P470"><mutation component_type="HorizontalArrangement" set_or_get="set" property_name="Width" is_generic="false" instance_name="轨道区" /><field name="COMPONENT_SELECTOR">轨道区</field><field name="PROP">Width</field><value name="VALUE">
+<block type="lexical_variable_get" id="P471"><field name="VAR">global 画高</field></block></value><next>
+<block type="component_set_get" id="P472"><mutation component_type="HorizontalArrangement" set_or_get="set" property_name="Height" is_generic="false" instance_name="轨道区" /><field name="COMPONENT_SELECTOR">轨道区</field><field name="PROP">Height</field><value name="VALUE">
+<block type="lexical_variable_get" id="P473"><field name="VAR">global 画高</field></block></value><next>
+<block type="controls_forEach" id="P474"><field name="VAR">画布</field><value name="LIST">
+<block type="lexical_variable_get" id="P475"><field name="VAR">global 轨道画布</field></block></value><statement name="DO">
+<block type="component_set_get" id="P476"><mutation component_type="Canvas" property_name="Width" set_or_get="set" is_generic="true" /><field name="PROP">Width</field><value name="COMPONENT">
+<block type="lexical_variable_get" id="P477"><field name="VAR">画布</field></block></value><value name="VALUE">
+<block type="lexical_variable_get" id="P478"><field name="VAR">宽</field></block></value><next>
+<block type="component_set_get" id="P479"><mutation component_type="Canvas" property_name="Height" set_or_get="set" is_generic="true" /><field name="PROP">Height</field><value name="COMPONENT">
+<block type="lexical_variable_get" id="P480"><field name="VAR">画布</field></block></value><value name="VALUE">
+<block type="lexical_variable_get" id="P481"><field name="VAR">global 画高</field></block></value></block></next></block></statement></block></next></block></next></block></next></block></next></block></next></block></statement></block></statement><next>
+<block type="controls_if" id="P482"><value name="IF0">
+<block type="math_compare" id="P483"><field name="OP">GT</field><value name="A">
+<block type="lexical_variable_get" id="P484"><field name="VAR">global 轨宽</field></block></value><value name="B">
+<block type="math_number" id="P485"><field name="NUM">18</field></block></value></block></value><statement name="DO0">
+<block type="local_declaration_statement" id="P486"><mutation><localname name="文字" /></mutation><field name="VAR0">文字</field><value name="DECL0">
+<block type="controls_choose" id="P487"><value name="TEST">
+<block type="logic_operation" id="P488"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="P489"><field name="OP">GTE</field><value name="A">
+<block type="lexical_variable_get" id="P490"><field name="VAR">global 播放起始</field></block></value><value name="B">
+<block type="math_number" id="P491"><field name="NUM">0</field></block></value></block></value><value name="B">
+<block type="logic_negate" id="P492"><value name="BOOL">
+<block type="lexical_variable_get" id="P493"><field name="VAR">global 已播放</field></block></value></block></value></block></value><value name="THENRETURN">
+<block type="text" id="P494"><field name="TEXT">正在启动音乐</field></block></value><value name="ELSERETURN">
+<block type="controls_choose" id="P495"><value name="TEST">
+<block type="math_compare" id="P496"><field name="OP">LT</field><value name="A">
+<block type="lexical_variable_get" id="P497"><field name="VAR">global 用时</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P498"><field name="VAR">global 起始</field></block></value></block></value><value name="THENRETURN">
+<block type="text_join" id="P499"><mutation items="2" /><value name="ADD0">
+<block type="text" id="P500"><field name="TEXT">准备 </field></block></value><value name="ADD1">
+<block type="math_single" id="P501"><field name="OP">CEILING</field><value name="NUM">
+<block type="math_division" id="P502"><value name="A">
+<block type="math_subtract" id="P503"><value name="A">
+<block type="lexical_variable_get" id="P504"><field name="VAR">global 用时</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P505"><field name="VAR">global 起始</field></block></value></block></value><value name="B">
+<block type="math_number" id="P506"><field name="NUM">-1000</field></block></value></block></value></block></value></block></value><value name="ELSERETURN">
+<block type="controls_choose" id="P507"><value name="TEST">
+<block type="math_compare" id="P508"><field name="OP">LT</field><value name="A">
+<block type="lexical_variable_get" id="P509"><field name="VAR">global 用时</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P510"><field name="VAR">global 提示截止</field></block></value></block></value><value name="THENRETURN">
+<block type="lists_select_item" id="P511"><value name="LIST">
+<block type="lists_create_with" id="P512"><mutation items="3" /><value name="ADD0">
+<block type="text" id="P513"><field name="TEXT">MISS</field></block></value><value name="ADD1">
+<block type="text" id="P514"><field name="TEXT">GOOD</field></block></value><value name="ADD2">
+<block type="text" id="P515"><field name="TEXT">PERFECT</field></block></value></block></value><value name="NUM">
+<block type="lexical_variable_get" id="P516"><field name="VAR">global 判定</field></block></value></block></value><value name="ELSERETURN">
+<block type="text" id="P517"><field name="TEXT" /></block></value></block></value></block></value></block></value><statement name="STACK">
+<block type="controls_forRange" id="P518"><field name="VAR">轨号</field><value name="START">
+<block type="math_number" id="P519"><field name="NUM">1</field></block></value><value name="END">
+<block type="math_number" id="P520"><field name="NUM">4</field></block></value><value name="STEP">
+<block type="math_number" id="P521"><field name="NUM">1</field></block></value><statement name="DO">
+<block type="local_declaration_statement" id="P522"><mutation><localname name="画布" /></mutation><field name="VAR0">画布</field><value name="DECL0">
+<block type="lists_select_item" id="P523"><value name="LIST">
+<block type="lexical_variable_get" id="P524"><field name="VAR">global 轨道画布</field></block></value><value name="NUM">
+<block type="lexical_variable_get" id="P525"><field name="VAR">轨号</field></block></value></block></value><statement name="STACK">
+<block type="component_method" id="P526"><mutation component_type="Canvas" method_name="Clear" is_generic="true" /><value name="COMPONENT">
+<block type="lexical_variable_get" id="P527"><field name="VAR">画布</field></block></value><next>
+<block type="component_set_get" id="P528"><mutation component_type="Canvas" property_name="PaintColor" set_or_get="set" is_generic="true" /><field name="PROP">PaintColor</field><value name="COMPONENT">
+<block type="lexical_variable_get" id="P529"><field name="VAR">画布</field></block></value><value name="VALUE">
+<block type="math_number" id="P530"><field name="NUM">-14077110</field></block></value><next>
+<block type="component_set_get" id="P531"><mutation component_type="Canvas" property_name="LineWidth" set_or_get="set" is_generic="true" /><field name="PROP">LineWidth</field><value name="COMPONENT">
+<block type="lexical_variable_get" id="P532"><field name="VAR">画布</field></block></value><value name="VALUE">
+<block type="math_number" id="P533"><field name="NUM">1</field></block></value><next>
+<block type="component_method" id="P534"><mutation component_type="Canvas" method_name="DrawLine" is_generic="true" /><value name="COMPONENT">
+<block type="lexical_variable_get" id="P535"><field name="VAR">画布</field></block></value><value name="ARG0">
+<block type="math_number" id="P536"><field name="NUM">0</field></block></value><value name="ARG1">
+<block type="math_number" id="P537"><field name="NUM">0</field></block></value><value name="ARG2">
+<block type="math_number" id="P538"><field name="NUM">0</field></block></value><value name="ARG3">
+<block type="lexical_variable_get" id="P539"><field name="VAR">global 画高</field></block></value><next>
+<block type="component_set_get" id="P540"><mutation component_type="Canvas" property_name="PaintColor" set_or_get="set" is_generic="true" /><field name="PROP">PaintColor</field><value name="COMPONENT">
+<block type="lexical_variable_get" id="P541"><field name="VAR">画布</field></block></value><value name="VALUE">
+<block type="math_number" id="P542"><field name="NUM">-1379585</field></block></value><next>
+<block type="procedures_callnoreturn" id="P543"><mutation name="画横线"><arg name="画布" /><arg name="边距" /><arg name="纵" /><arg name="线宽" /></mutation><field name="PROCNAME">画横线</field><value name="ARG0">
+<block type="lexical_variable_get" id="P544"><field name="VAR">画布</field></block></value><value name="ARG1">
+<block type="math_number" id="P545"><field name="NUM">0</field></block></value><value name="ARG2">
+<block type="lexical_variable_get" id="P546"><field name="VAR">global 判定线</field></block></value><value name="ARG3">
+<block type="math_number" id="P547"><field name="NUM">3</field></block></value><next>
+<block type="component_method" id="P548"><mutation component_type="Canvas" method_name="DrawText" is_generic="true" /><value name="COMPONENT">
+<block type="lexical_variable_get" id="P549"><field name="VAR">画布</field></block></value><value name="ARG0">
+<block type="lexical_variable_get" id="P550"><field name="VAR">文字</field></block></value><value name="ARG1">
+<block type="math_multiply" id="P551"><mutation items="2" /><value name="NUM0">
+<block type="math_subtract" id="P552"><value name="A">
+<block type="math_number" id="P553"><field name="NUM">3</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P554"><field name="VAR">轨号</field></block></value></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P555"><field name="VAR">global 轨宽</field></block></value></block></value><value name="ARG2">
+<block type="math_multiply" id="P556"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P557"><field name="VAR">global 画高</field></block></value><value name="NUM1">
+<block type="math_number" id="P558"><field name="NUM">0.475</field></block></value></block></value></block></next></block></next></block></next></block></next></block></next></block></next></block></statement></block></statement></block></statement><next>
+<block type="procedures_callnoreturn" id="P559"><mutation name="扫描音符"><arg name="截止" /><arg name="用途" /><arg name="轨道" /></mutation><field name="PROCNAME">扫描音符</field><value name="ARG0">
+<block type="math_add" id="P560"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P561"><field name="VAR">global 用时</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P562"><field name="VAR">global 过屏时间</field></block></value></block></value><value name="ARG1">
+<block type="text" id="P563"><field name="TEXT">绘图</field></block></value><value name="ARG2">
+<block type="math_number" id="P564"><field name="NUM">0</field></block></value><next>
+<block type="controls_forEach" id="P565"><field name="VAR">键</field><value name="LIST">
+<block type="lexical_variable_get" id="P566"><field name="VAR">global 显示长条</field></block></value><statement name="DO">
+<block type="controls_if" id="P567"><value name="IF0">
+<block type="lists_is_list" id="P568"><value name="ITEM">
+<block type="lexical_variable_get" id="P569"><field name="VAR">键</field></block></value></block></value><statement name="DO0">
+<block type="controls_if" id="P570"><mutation else="1" /><value name="IF0">
+<block type="math_compare" id="P571"><field name="OP">GTE</field><value name="A">
+<block type="lists_select_item" id="P572"><value name="LIST">
+<block type="lexical_variable_get" id="P573"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P574"><field name="NUM">4</field></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="P575"><field name="VAR">global 用时</field></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P576"><mutation name="绘制音符"><arg name="键" /></mutation><field name="PROCNAME">绘制音符</field><value name="ARG0">
+<block type="lexical_variable_get" id="P577"><field name="VAR">键</field></block></value></block></statement><statement name="ELSE">
+<block type="lists_replace_item" id="P578"><value name="LIST">
+<block type="lexical_variable_get" id="P579"><field name="VAR">global 显示长条</field></block></value><value name="NUM">
+<block type="lists_select_item" id="P580"><value name="LIST">
+<block type="lexical_variable_get" id="P581"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P582"><field name="NUM">1</field></block></value></block></value><value name="ITEM">
+<block type="math_number" id="P583"><field name="NUM">0</field></block></value></block></statement></block></statement></block></statement></block></next></block></next></block></statement></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="760" collapsed="true" id="P584"><mutation><arg name="画布" /><arg name="边距" /><arg name="纵" /><arg name="线宽" /></mutation><field name="NAME">画横线</field><field name="VAR0">画布</field><field name="VAR1">边距</field><field name="VAR2">纵</field><field name="VAR3">线宽</field><statement name="STACK">
+<block type="component_set_get" id="P585"><mutation component_type="Canvas" property_name="LineWidth" set_or_get="set" is_generic="true" /><field name="PROP">LineWidth</field><value name="COMPONENT">
+<block type="lexical_variable_get" id="P586"><field name="VAR">画布</field></block></value><value name="VALUE">
+<block type="lexical_variable_get" id="P587"><field name="VAR">线宽</field></block></value><next>
+<block type="component_method" id="P588"><mutation component_type="Canvas" method_name="DrawLine" is_generic="true" /><value name="COMPONENT">
+<block type="lexical_variable_get" id="P589"><field name="VAR">画布</field></block></value><value name="ARG0">
+<block type="lexical_variable_get" id="P590"><field name="VAR">边距</field></block></value><value name="ARG1">
+<block type="lexical_variable_get" id="P591"><field name="VAR">纵</field></block></value><value name="ARG2">
+<block type="math_subtract" id="P592"><value name="A">
+<block type="lexical_variable_get" id="P593"><field name="VAR">global 轨宽</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P594"><field name="VAR">边距</field></block></value></block></value><value name="ARG3">
+<block type="lexical_variable_get" id="P595"><field name="VAR">纵</field></block></value></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="820" collapsed="true" id="P596"><mutation><arg name="键" /></mutation><field name="NAME">绘制音符</field><field name="VAR0">键</field><statement name="STACK">
+<block type="local_declaration_statement" id="P597"><mutation><localname name="画布" /><localname name="头纵" /><localname name="颜色" /></mutation><field name="VAR0">画布</field><field name="VAR1">头纵</field><field name="VAR2">颜色</field><value name="DECL0">
+<block type="lists_select_item" id="P598"><value name="LIST">
+<block type="lexical_variable_get" id="P599"><field name="VAR">global 轨道画布</field></block></value><value name="NUM">
+<block type="lists_select_item" id="P600"><value name="LIST">
+<block type="lexical_variable_get" id="P601"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P602"><field name="NUM">1</field></block></value></block></value></block></value><value name="DECL1">
+<block type="controls_choose" id="P603"><value name="TEST">
+<block type="math_compare" id="P604"><field name="OP">GTE</field><value name="A">
+<block type="lists_select_item" id="P605"><value name="LIST">
+<block type="lexical_variable_get" id="P606"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P607"><field name="NUM">3</field></block></value></block></value><value name="B">
+<block type="math_number" id="P608"><field name="NUM">4</field></block></value></block></value><value name="THENRETURN">
+<block type="lexical_variable_get" id="P609"><field name="VAR">global 判定线</field></block></value><value name="ELSERETURN">
+<block type="procedures_callreturn" id="P610"><mutation name="纵坐标"><arg name="时刻" /></mutation><field name="PROCNAME">纵坐标</field><value name="ARG0">
+<block type="lists_select_item" id="P611"><value name="LIST">
+<block type="lexical_variable_get" id="P612"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P613"><field name="NUM">2</field></block></value></block></value></block></value></block></value><value name="DECL2">
+<block type="controls_choose" id="P614"><value name="TEST">
+<block type="math_compare" id="P615"><field name="OP">EQ</field><value name="A">
+<block type="lists_select_item" id="P616"><value name="LIST">
+<block type="lexical_variable_get" id="P617"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P618"><field name="NUM">3</field></block></value></block></value><value name="B">
+<block type="math_number" id="P619"><field name="NUM">1</field></block></value></block></value><value name="THENRETURN">
+<block type="math_number" id="P620"><field name="NUM">-10066330</field></block></value><value name="ELSERETURN">
+<block type="controls_choose" id="P621"><value name="TEST">
+<block type="math_compare" id="P622"><field name="OP">GTE</field><value name="A">
+<block type="lists_select_item" id="P623"><value name="LIST">
+<block type="lexical_variable_get" id="P624"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P625"><field name="NUM">3</field></block></value></block></value><value name="B">
+<block type="math_number" id="P626"><field name="NUM">4</field></block></value></block></value><value name="THENRETURN">
+<block type="math_number" id="P627"><field name="NUM">-1379585</field></block></value><value name="ELSERETURN">
+<block type="math_number" id="P628"><field name="NUM">-11084049</field></block></value></block></value></block></value><statement name="STACK">
+<block type="component_set_get" id="P629"><mutation component_type="Canvas" property_name="PaintColor" set_or_get="set" is_generic="true" /><field name="PROP">PaintColor</field><value name="COMPONENT">
+<block type="lexical_variable_get" id="P630"><field name="VAR">画布</field></block></value><value name="VALUE">
+<block type="lexical_variable_get" id="P631"><field name="VAR">颜色</field></block></value><next>
+<block type="controls_if" id="P632"><value name="IF0">
+<block type="math_compare" id="P633"><field name="OP">GT</field><value name="A">
+<block type="lists_select_item" id="P634"><value name="LIST">
+<block type="lexical_variable_get" id="P635"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P636"><field name="NUM">4</field></block></value></block></value><value name="B">
+<block type="lists_select_item" id="P637"><value name="LIST">
+<block type="lexical_variable_get" id="P638"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P639"><field name="NUM">2</field></block></value></block></value></block></value><statement name="DO0">
+<block type="local_declaration_statement" id="P640"><mutation><localname name="尾纵" /></mutation><field name="VAR0">尾纵</field><value name="DECL0">
+<block type="procedures_callreturn" id="P641"><mutation name="纵坐标"><arg name="时刻" /></mutation><field name="PROCNAME">纵坐标</field><value name="ARG0">
+<block type="lists_select_item" id="P642"><value name="LIST">
+<block type="lexical_variable_get" id="P643"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P644"><field name="NUM">4</field></block></value></block></value></block></value><statement name="STACK">
+<block type="component_set_get" id="P645"><mutation component_type="Canvas" property_name="LineWidth" set_or_get="set" is_generic="true" /><field name="PROP">LineWidth</field><value name="COMPONENT">
+<block type="lexical_variable_get" id="P646"><field name="VAR">画布</field></block></value><value name="VALUE">
+<block type="math_on_list" id="P647"><mutation items="2" /><field name="OP">MAX</field><value name="NUM0">
+<block type="math_number" id="P648"><field name="NUM">6</field></block></value><value name="NUM1">
+<block type="math_subtract" id="P649"><value name="A">
+<block type="lexical_variable_get" id="P650"><field name="VAR">global 轨宽</field></block></value><value name="B">
+<block type="math_number" id="P651"><field name="NUM">32</field></block></value></block></value></block></value><next>
+<block type="component_method" id="P652"><mutation component_type="Canvas" method_name="DrawLine" is_generic="true" /><value name="COMPONENT">
+<block type="lexical_variable_get" id="P653"><field name="VAR">画布</field></block></value><value name="ARG0">
+<block type="math_division" id="P654"><value name="A">
+<block type="lexical_variable_get" id="P655"><field name="VAR">global 轨宽</field></block></value><value name="B">
+<block type="math_number" id="P656"><field name="NUM">2</field></block></value></block></value><value name="ARG1">
+<block type="lexical_variable_get" id="P657"><field name="VAR">头纵</field></block></value><value name="ARG2">
+<block type="math_division" id="P658"><value name="A">
+<block type="lexical_variable_get" id="P659"><field name="VAR">global 轨宽</field></block></value><value name="B">
+<block type="math_number" id="P660"><field name="NUM">2</field></block></value></block></value><value name="ARG3">
+<block type="lexical_variable_get" id="P661"><field name="VAR">尾纵</field></block></value><next>
+<block type="procedures_callnoreturn" id="P662"><mutation name="画横线"><arg name="画布" /><arg name="边距" /><arg name="纵" /><arg name="线宽" /></mutation><field name="PROCNAME">画横线</field><value name="ARG0">
+<block type="lexical_variable_get" id="P663"><field name="VAR">画布</field></block></value><value name="ARG1">
+<block type="math_number" id="P664"><field name="NUM">9</field></block></value><value name="ARG2">
+<block type="lexical_variable_get" id="P665"><field name="VAR">尾纵</field></block></value><value name="ARG3">
+<block type="math_number" id="P666"><field name="NUM">8</field></block></value></block></next></block></next></block></statement></block></statement><next>
+<block type="controls_if" id="P667"><value name="IF0">
+<block type="lists_select_item" id="P668"><value name="LIST">
+<block type="lexical_variable_get" id="P669"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P670"><field name="NUM">5</field></block></value></block></value><statement name="DO0">
+<block type="component_set_get" id="P671"><mutation component_type="Canvas" property_name="PaintColor" set_or_get="set" is_generic="true" /><field name="PROP">PaintColor</field><value name="COMPONENT">
+<block type="lexical_variable_get" id="P672"><field name="VAR">画布</field></block></value><value name="VALUE">
+<block type="math_number" id="P673"><field name="NUM">-10929</field></block></value><next>
+<block type="procedures_callnoreturn" id="P674"><mutation name="画横线"><arg name="画布" /><arg name="边距" /><arg name="纵" /><arg name="线宽" /></mutation><field name="PROCNAME">画横线</field><value name="ARG0">
+<block type="lexical_variable_get" id="P675"><field name="VAR">画布</field></block></value><value name="ARG1">
+<block type="math_number" id="P676"><field name="NUM">5</field></block></value><value name="ARG2">
+<block type="lexical_variable_get" id="P677"><field name="VAR">头纵</field></block></value><value name="ARG3">
+<block type="math_number" id="P678"><field name="NUM">24</field></block></value><next>
+<block type="component_set_get" id="P679"><mutation component_type="Canvas" property_name="PaintColor" set_or_get="set" is_generic="true" /><field name="PROP">PaintColor</field><value name="COMPONENT">
+<block type="lexical_variable_get" id="P680"><field name="VAR">画布</field></block></value><value name="VALUE">
+<block type="lexical_variable_get" id="P681"><field name="VAR">颜色</field></block></value></block></next></block></next></block></statement><next>
+<block type="procedures_callnoreturn" id="P682"><mutation name="画横线"><arg name="画布" /><arg name="边距" /><arg name="纵" /><arg name="线宽" /></mutation><field name="PROCNAME">画横线</field><value name="ARG0">
+<block type="lexical_variable_get" id="P683"><field name="VAR">画布</field></block></value><value name="ARG1">
+<block type="math_number" id="P684"><field name="NUM">9</field></block></value><value name="ARG2">
+<block type="lexical_variable_get" id="P685"><field name="VAR">头纵</field></block></value><value name="ARG3">
+<block type="math_number" id="P686"><field name="NUM">16</field></block></value></block></next></block></next></block></next></block></statement></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="40" collapsed="true" id="P687"><mutation><arg name="键" /><arg name="结果" /></mutation><field name="NAME">记录判定</field><field name="VAR0">键</field><field name="VAR1">结果</field><statement name="STACK">
+<block type="lists_replace_item" id="P688"><value name="LIST">
+<block type="lexical_variable_get" id="P689"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P690"><field name="NUM">3</field></block></value><value name="ITEM">
+<block type="lexical_variable_get" id="P691"><field name="VAR">结果</field></block></value><next>
+<block type="controls_if" id="P692"><value name="IF0">
+<block type="math_compare" id="P693"><field name="OP">GT</field><value name="A">
+<block type="lists_select_item" id="P694"><value name="LIST">
+<block type="lexical_variable_get" id="P695"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P696"><field name="NUM">4</field></block></value></block></value><value name="B">
+<block type="lists_select_item" id="P697"><value name="LIST">
+<block type="lexical_variable_get" id="P698"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P699"><field name="NUM">2</field></block></value></block></value></block></value><statement name="DO0">
+<block type="lists_replace_item" id="P700"><value name="LIST">
+<block type="lexical_variable_get" id="P701"><field name="VAR">global 显示长条</field></block></value><value name="NUM">
+<block type="lists_select_item" id="P702"><value name="LIST">
+<block type="lexical_variable_get" id="P703"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P704"><field name="NUM">1</field></block></value></block></value><value name="ITEM">
+<block type="controls_choose" id="P705"><value name="TEST">
+<block type="math_compare" id="P706"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P707"><field name="VAR">结果</field></block></value><value name="B">
+<block type="math_number" id="P708"><field name="NUM">1</field></block></value></block></value><value name="THENRETURN">
+<block type="lexical_variable_get" id="P709"><field name="VAR">键</field></block></value><value name="ELSERETURN">
+<block type="math_number" id="P710"><field name="NUM">0</field></block></value></block></value></block></statement><next>
+<block type="controls_if" id="P711"><mutation else="1" /><value name="IF0">
+<block type="math_compare" id="P712"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P713"><field name="VAR">结果</field></block></value><value name="B">
+<block type="math_number" id="P714"><field name="NUM">1</field></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="P715"><field name="VAR">global 漏击</field><value name="VALUE">
+<block type="math_add" id="P716"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P717"><field name="VAR">global 漏击</field></block></value><value name="NUM1">
+<block type="math_number" id="P718"><field name="NUM">1</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P719"><field name="VAR">global 连击</field><value name="VALUE">
+<block type="math_number" id="P720"><field name="NUM">0</field></block></value></block></next></block></statement><statement name="ELSE">
+<block type="lexical_variable_set" id="P721"><field name="VAR">global 连击</field><value name="VALUE">
+<block type="math_add" id="P722"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P723"><field name="VAR">global 连击</field></block></value><value name="NUM1">
+<block type="math_number" id="P724"><field name="NUM">1</field></block></value></block></value><next>
+<block type="controls_if" id="P725"><mutation else="1" /><value name="IF0">
+<block type="math_compare" id="P726"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P727"><field name="VAR">结果</field></block></value><value name="B">
+<block type="math_number" id="P728"><field name="NUM">3</field></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="P729"><field name="VAR">global 完美</field><value name="VALUE">
+<block type="math_add" id="P730"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P731"><field name="VAR">global 完美</field></block></value><value name="NUM1">
+<block type="math_number" id="P732"><field name="NUM">1</field></block></value></block></value></block></statement><statement name="ELSE">
+<block type="lexical_variable_set" id="P733"><field name="VAR">global 良好</field><value name="VALUE">
+<block type="math_add" id="P734"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P735"><field name="VAR">global 良好</field></block></value><value name="NUM1">
+<block type="math_number" id="P736"><field name="NUM">1</field></block></value></block></value></block></statement></block></next></block></statement><next>
+<block type="lexical_variable_set" id="P737"><field name="VAR">global 最大连击</field><value name="VALUE">
+<block type="math_on_list" id="P738"><mutation items="2" /><field name="OP">MAX</field><value name="NUM0">
+<block type="lexical_variable_get" id="P739"><field name="VAR">global 最大连击</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P740"><field name="VAR">global 连击</field></block></value></block></value><next>
+<block type="procedures_callnoreturn" id="P741"><mutation name="显示判定"><arg name="等级" /></mutation><field name="PROCNAME">显示判定</field><value name="ARG0">
+<block type="lexical_variable_get" id="P742"><field name="VAR">结果</field></block></value><next>
+<block type="procedures_callnoreturn" id="P743"><mutation name="统计" /><field name="PROCNAME">统计</field></block></next></block></next></block></next></block></next></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="100" collapsed="true" id="P744"><mutation><arg name="等级" /></mutation><field name="NAME">显示判定</field><field name="VAR0">等级</field><statement name="STACK">
+<block type="lexical_variable_set" id="P745"><field name="VAR">global 判定</field><value name="VALUE">
+<block type="lexical_variable_get" id="P746"><field name="VAR">等级</field></block></value><next>
+<block type="lexical_variable_set" id="P747"><field name="VAR">global 提示截止</field><value name="VALUE">
+<block type="math_add" id="P748"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P749"><field name="VAR">global 用时</field></block></value><value name="NUM1">
+<block type="math_number" id="P750"><field name="NUM">550</field></block></value></block></value></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="160" collapsed="true" id="P751"><mutation><arg name="键" /><arg name="等级" /></mutation><field name="NAME">击中</field><field name="VAR0">键</field><field name="VAR1">等级</field><statement name="STACK">
+<block type="controls_if" id="P752"><value name="IF0">
+<block type="lexical_variable_get" id="P753"><field name="VAR">global 打击音开启</field></block></value><statement name="DO0">
+<block type="component_method" id="P754"><mutation component_type="Sound" method_name="Play" is_generic="false" instance_name="打击音" /><field name="COMPONENT_SELECTOR">打击音</field></block></statement><next>
+<block type="controls_if" id="P755"><mutation else="1" /><value name="IF0">
+<block type="logic_operation" id="P756"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="P757"><field name="OP">GT</field><value name="A">
+<block type="lists_select_item" id="P758"><value name="LIST">
+<block type="lexical_variable_get" id="P759"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P760"><field name="NUM">4</field></block></value></block></value><value name="B">
+<block type="lists_select_item" id="P761"><value name="LIST">
+<block type="lexical_variable_get" id="P762"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P763"><field name="NUM">2</field></block></value></block></value></block></value><value name="B">
+<block type="math_compare" id="P764"><field name="OP">GT</field><value name="A">
+<block type="lists_select_item" id="P765"><value name="LIST">
+<block type="lexical_variable_get" id="P766"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P767"><field name="NUM">4</field></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="P768"><field name="VAR">global 用时</field></block></value></block></value></block></value><statement name="DO0">
+<block type="lists_replace_item" id="P769"><value name="LIST">
+<block type="lexical_variable_get" id="P770"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P771"><field name="NUM">3</field></block></value><value name="ITEM">
+<block type="math_add" id="P772"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P773"><field name="VAR">等级</field></block></value><value name="NUM1">
+<block type="math_number" id="P774"><field name="NUM">2</field></block></value></block></value><next>
+<block type="lists_replace_item" id="P775"><value name="LIST">
+<block type="lexical_variable_get" id="P776"><field name="VAR">global 显示长条</field></block></value><value name="NUM">
+<block type="lists_select_item" id="P777"><value name="LIST">
+<block type="lexical_variable_get" id="P778"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P779"><field name="NUM">1</field></block></value></block></value><value name="ITEM">
+<block type="lexical_variable_get" id="P780"><field name="VAR">键</field></block></value><next>
+<block type="procedures_callnoreturn" id="P781"><mutation name="显示判定"><arg name="等级" /></mutation><field name="PROCNAME">显示判定</field><value name="ARG0">
+<block type="lexical_variable_get" id="P782"><field name="VAR">等级</field></block></value></block></next></block></next></block></statement><statement name="ELSE">
+<block type="procedures_callnoreturn" id="P783"><mutation name="记录判定"><arg name="键" /><arg name="结果" /></mutation><field name="PROCNAME">记录判定</field><value name="ARG0">
+<block type="lexical_variable_get" id="P784"><field name="VAR">键</field></block></value><value name="ARG1">
+<block type="lexical_variable_get" id="P785"><field name="VAR">等级</field></block></value></block></statement></block></next></block></statement></block>
+<block type="component_event" x="1480" y="220" collapsed="true" id="P786"><mutation component_type="Canvas" is_generic="true" event_name="TouchDown" param_name0="画布" param_name1="未处理" param_name2="横" param_name3="纵" /><statement name="DO">
+<block type="local_declaration_statement" id="P787"><mutation><localname name="轨道" /></mutation><field name="VAR0">轨道</field><value name="DECL0">
+<block type="lists_position_in" id="P788"><value name="ITEM">
+<block type="lexical_variable_get" id="P789"><field name="VAR">画布</field></block></value><value name="LIST">
+<block type="lexical_variable_get" id="P790"><field name="VAR">global 轨道画布</field></block></value></block></value><statement name="STACK">
+<block type="controls_if" id="P791"><value name="IF0">
+<block type="logic_operation" id="P792"><mutation items="3" /><field name="OP">AND</field><value name="A">
+<block type="component_set_get" id="P793"><mutation component_type="Clock" set_or_get="get" property_name="TimerEnabled" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field><field name="PROP">TimerEnabled</field></block></value><value name="B">
+<block type="logic_negate" id="P794"><value name="BOOL">
+<block type="lexical_variable_get" id="P795"><field name="VAR">global 自动</field></block></value></block></value><value name="BOOL2">
+<block type="math_compare" id="P796"><field name="OP">EQ</field><value name="A">
+<block type="lists_select_item" id="P797"><value name="LIST">
+<block type="lexical_variable_get" id="P798"><field name="VAR">global 按住轨道</field></block></value><value name="NUM">
+<block type="lexical_variable_get" id="P799"><field name="VAR">轨道</field></block></value></block></value><value name="B">
+<block type="math_number" id="P800"><field name="NUM">0</field></block></value></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P801"><mutation name="走时" /><field name="PROCNAME">走时</field><next>
+<block type="controls_if" id="P802"><value name="IF0">
+<block type="component_set_get" id="P803"><mutation component_type="Clock" set_or_get="get" property_name="TimerEnabled" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field><field name="PROP">TimerEnabled</field></block></value><statement name="DO0">
+<block type="lists_replace_item" id="P804"><value name="LIST">
+<block type="lexical_variable_get" id="P805"><field name="VAR">global 按住轨道</field></block></value><value name="NUM">
+<block type="lexical_variable_get" id="P806"><field name="VAR">轨道</field></block></value><value name="ITEM">
+<block type="math_number" id="P807"><field name="NUM">1</field></block></value><next>
+<block type="procedures_callnoreturn" id="P808"><mutation name="扫描音符"><arg name="截止" /><arg name="用途" /><arg name="轨道" /></mutation><field name="PROCNAME">扫描音符</field><value name="ARG0">
+<block type="math_add" id="P809"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="P810"><field name="VAR">global 用时</field></block></value><value name="NUM1">
+<block type="math_number" id="P811"><field name="NUM">160</field></block></value></block></value><value name="ARG1">
+<block type="text" id="P812"><field name="TEXT">按下</field></block></value><value name="ARG2">
+<block type="lexical_variable_get" id="P813"><field name="VAR">轨道</field></block></value></block></next></block></statement></block></next></block></statement></block></statement></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="280" collapsed="true" id="P814"><mutation><arg name="轨道" /></mutation><field name="NAME">轨道松开</field><field name="VAR0">轨道</field><statement name="STACK">
+<block type="controls_if" id="P815"><value name="IF0">
+<block type="logic_operation" id="P816"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="component_set_get" id="P817"><mutation component_type="Clock" set_or_get="get" property_name="TimerEnabled" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field><field name="PROP">TimerEnabled</field></block></value><value name="B">
+<block type="logic_negate" id="P818"><value name="BOOL">
+<block type="lexical_variable_get" id="P819"><field name="VAR">global 自动</field></block></value></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P820"><mutation name="走时" /><field name="PROCNAME">走时</field><next>
+<block type="lists_replace_item" id="P821"><value name="LIST">
+<block type="lexical_variable_get" id="P822"><field name="VAR">global 按住轨道</field></block></value><value name="NUM">
+<block type="lexical_variable_get" id="P823"><field name="VAR">轨道</field></block></value><value name="ITEM">
+<block type="math_number" id="P824"><field name="NUM">0</field></block></value><next>
+<block type="local_declaration_statement" id="P825"><mutation><localname name="键" /></mutation><field name="VAR0">键</field><value name="DECL0">
+<block type="lists_select_item" id="P826"><value name="LIST">
+<block type="lexical_variable_get" id="P827"><field name="VAR">global 显示长条</field></block></value><value name="NUM">
+<block type="lexical_variable_get" id="P828"><field name="VAR">轨道</field></block></value></block></value><statement name="STACK">
+<block type="controls_if" id="P829"><value name="IF0">
+<block type="logic_operation" id="P830"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="lists_is_list" id="P831"><value name="ITEM">
+<block type="lexical_variable_get" id="P832"><field name="VAR">键</field></block></value></block></value><value name="B">
+<block type="math_compare" id="P833"><field name="OP">GTE</field><value name="A">
+<block type="lists_select_item" id="P834"><value name="LIST">
+<block type="lexical_variable_get" id="P835"><field name="VAR">键</field></block></value><value name="NUM">
+<block type="math_number" id="P836"><field name="NUM">3</field></block></value></block></value><value name="B">
+<block type="math_number" id="P837"><field name="NUM">4</field></block></value></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P838"><mutation name="记录判定"><arg name="键" /><arg name="结果" /></mutation><field name="PROCNAME">记录判定</field><value name="ARG0">
+<block type="lexical_variable_get" id="P839"><field name="VAR">键</field></block></value><value name="ARG1">
+<block type="math_number" id="P840"><field name="NUM">1</field></block></value></block></statement></block></statement></block></next></block></next></block></statement></block></statement></block>
+<block type="component_event" x="1480" y="340" collapsed="true" id="P841"><mutation component_type="Canvas" is_generic="true" event_name="TouchUp" param_name0="画布" param_name1="未处理" param_name2="横" param_name3="纵" /><statement name="DO">
+<block type="procedures_callnoreturn" id="P842"><mutation name="轨道松开"><arg name="轨道" /></mutation><field name="PROCNAME">轨道松开</field><value name="ARG0">
+<block type="lists_position_in" id="P843"><value name="ITEM">
+<block type="lexical_variable_get" id="P844"><field name="VAR">画布</field></block></value><value name="LIST">
+<block type="lexical_variable_get" id="P845"><field name="VAR">global 轨道画布</field></block></value></block></value></block></statement></block>
+<block type="component_event" x="1480" y="400" collapsed="true" id="P846"><mutation component_type="Canvas" is_generic="true" event_name="Dragged" param_name0="画布" param_name1="未处理" param_name2="起横" param_name3="起纵" param_name4="前横" param_name5="前纵" param_name6="横" param_name7="纵" param_name8="精灵" /><statement name="DO">
+<block type="controls_if" id="P847"><value name="IF0">
+<block type="logic_operation" id="P848"><mutation items="4" /><field name="OP">OR</field><value name="A">
+<block type="math_compare" id="P849"><field name="OP">LTE</field><value name="A">
+<block type="lexical_variable_get" id="P850"><field name="VAR">横</field></block></value><value name="B">
+<block type="math_number" id="P851"><field name="NUM">0</field></block></value></block></value><value name="B">
+<block type="math_compare" id="P852"><field name="OP">GTE</field><value name="A">
+<block type="lexical_variable_get" id="P853"><field name="VAR">横</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P854"><field name="VAR">global 轨宽</field></block></value></block></value><value name="BOOL2">
+<block type="math_compare" id="P855"><field name="OP">LTE</field><value name="A">
+<block type="lexical_variable_get" id="P856"><field name="VAR">纵</field></block></value><value name="B">
+<block type="math_number" id="P857"><field name="NUM">0</field></block></value></block></value><value name="BOOL3">
+<block type="math_compare" id="P858"><field name="OP">GTE</field><value name="A">
+<block type="lexical_variable_get" id="P859"><field name="VAR">纵</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P860"><field name="VAR">global 画高</field></block></value></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P861"><mutation name="轨道松开"><arg name="轨道" /></mutation><field name="PROCNAME">轨道松开</field><value name="ARG0">
+<block type="lists_position_in" id="P862"><value name="ITEM">
+<block type="lexical_variable_get" id="P863"><field name="VAR">画布</field></block></value><value name="LIST">
+<block type="lexical_variable_get" id="P864"><field name="VAR">global 轨道画布</field></block></value></block></value></block></statement></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="460" collapsed="true" id="P865"><mutation /><field name="NAME">启动音乐</field><statement name="STACK">
+<block type="controls_if" id="P866"><value name="IF0">
+<block type="math_compare" id="P867"><field name="OP">LT</field><value name="A">
+<block type="lexical_variable_get" id="P868"><field name="VAR">global 播放起始</field></block></value><value name="B">
+<block type="math_number" id="P869"><field name="NUM">0</field></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="P870"><field name="VAR">global 播放起始</field><value name="VALUE">
+<block type="component_method" id="P871"><mutation component_type="Clock" method_name="SystemTime" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field></block></value><next>
+<block type="controls_if" id="P872"><mutation else="1" /><value name="IF0">
+<block type="lexical_variable_get" id="P873"><field name="VAR">global 跳转</field></block></value><statement name="DO0">
+<block type="component_method" id="P874"><mutation component_type="VideoPlayer" method_name="Start" is_generic="false" instance_name="练习音乐" /><field name="COMPONENT_SELECTOR">练习音乐</field></block></statement><statement name="ELSE">
+<block type="component_method" id="P875"><mutation component_type="Player" method_name="Start" is_generic="false" instance_name="音乐" /><field name="COMPONENT_SELECTOR">音乐</field></block></statement></block></next></block></statement><next>
+<block type="controls_if" id="P876"><mutation elseif="1" /><value name="IF0">
+<block type="logic_operation" id="P877"><mutation items="2" /><field name="OP">OR</field><value name="A">
+<block type="lexical_variable_get" id="P878"><field name="VAR">global 跳转</field></block></value><value name="B">
+<block type="component_set_get" id="P879"><mutation component_type="Player" set_or_get="get" property_name="IsPlaying" is_generic="false" instance_name="音乐" /><field name="COMPONENT_SELECTOR">音乐</field><field name="PROP">IsPlaying</field></block></value></block></value><value name="IF1">
+<block type="math_compare" id="P880"><field name="OP">GTE</field><value name="A">
+<block type="math_subtract" id="P881"><value name="A">
+<block type="component_method" id="P882"><mutation component_type="Clock" method_name="SystemTime" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P883"><field name="VAR">global 播放起始</field></block></value></block></value><value name="B">
+<block type="math_number" id="P884"><field name="NUM">1500</field></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="P885"><field name="VAR">global 已播放</field><value name="VALUE">
+<block type="logic_boolean" id="P886"><field name="BOOL">TRUE</field></block></value><next>
+<block type="lexical_variable_set" id="P887"><field name="VAR">global 起点</field><value name="VALUE">
+<block type="math_subtract" id="P888"><value name="A">
+<block type="component_method" id="P889"><mutation component_type="Clock" method_name="SystemTime" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P890"><field name="VAR">global 起始</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="P891"><field name="VAR">global 用时</field><value name="VALUE">
+<block type="lexical_variable_get" id="P892"><field name="VAR">global 起始</field></block></value></block></next></block></next></block></statement><statement name="DO1">
+<block type="procedures_callnoreturn" id="P893"><mutation name="停止游玩" /><field name="PROCNAME">停止游玩</field><next>
+<block type="component_set_get" id="P894"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="信息" /><field name="COMPONENT_SELECTOR">信息</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text_join" id="P895"><mutation items="2" /><value name="ADD0">
+<block type="text" id="P896"><field name="TEXT">音乐未能播放：</field></block></value><value name="ADD1">
+<block type="lexical_variable_get" id="P897"><field name="VAR">global 音乐名</field></block></value></block></value><next>
+<block type="component_method" id="P898"><mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="提示" /><field name="COMPONENT_SELECTOR">提示</field><value name="ARG0">
+<block type="text_join" id="P899"><mutation items="3" /><value name="ADD0">
+<block type="text" id="P900"><field name="TEXT">无法播放 </field></block></value><value name="ADD1">
+<block type="lexical_variable_get" id="P901"><field name="VAR">global 音乐名</field></block></value><value name="ADD2">
+<block type="text" id="P902"><field name="TEXT">。请重新选择可播放的本地音频，确认文件未移动或删除。</field></block></value></block></value></block></next></block></next></block></statement></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="520" collapsed="true" id="P903"><mutation /><field name="NAME">停止游玩</field><statement name="STACK">
+<block type="component_set_get" id="P904"><mutation component_type="Clock" set_or_get="set" property_name="TimerEnabled" is_generic="false" instance_name="时钟" /><field name="COMPONENT_SELECTOR">时钟</field><field name="PROP">TimerEnabled</field><value name="VALUE">
+<block type="logic_boolean" id="P905"><field name="BOOL">FALSE</field></block></value><next>
+<block type="component_method" id="P906"><mutation component_type="Player" method_name="Stop" is_generic="false" instance_name="音乐" /><field name="COMPONENT_SELECTOR">音乐</field><next>
+<block type="component_method" id="P907"><mutation component_type="VideoPlayer" method_name="Pause" is_generic="false" instance_name="练习音乐" /><field name="COMPONENT_SELECTOR">练习音乐</field></block></next></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="580" collapsed="true" id="P908"><mutation /><field name="NAME">统计</field><statement name="STACK">
+<block type="local_declaration_statement" id="P909"><mutation><localname name="总" /></mutation><field name="VAR0">总</field><value name="DECL0">
+<block type="math_add" id="P910"><mutation items="3" /><value name="NUM0">
+<block type="lexical_variable_get" id="P911"><field name="VAR">global 完美</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P912"><field name="VAR">global 良好</field></block></value><value name="NUM2">
+<block type="lexical_variable_get" id="P913"><field name="VAR">global 漏击</field></block></value></block></value><statement name="STACK">
+<block type="lexical_variable_set" id="P914"><field name="VAR">global 准确率</field><value name="VALUE">
+<block type="controls_choose" id="P915"><value name="TEST">
+<block type="math_compare" id="P916"><field name="OP">GT</field><value name="A">
+<block type="lexical_variable_get" id="P917"><field name="VAR">总</field></block></value><value name="B">
+<block type="math_number" id="P918"><field name="NUM">0</field></block></value></block></value><value name="THENRETURN">
+<block type="math_division" id="P919"><value name="A">
+<block type="math_add" id="P920"><mutation items="2" /><value name="NUM0">
+<block type="math_multiply" id="P921"><mutation items="2" /><value name="NUM0">
+<block type="math_number" id="P922"><field name="NUM">100</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P923"><field name="VAR">global 完美</field></block></value></block></value><value name="NUM1">
+<block type="math_multiply" id="P924"><mutation items="2" /><value name="NUM0">
+<block type="math_number" id="P925"><field name="NUM">65</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P926"><field name="VAR">global 良好</field></block></value></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="P927"><field name="VAR">总</field></block></value></block></value><value name="ELSERETURN">
+<block type="math_number" id="P928"><field name="NUM">100</field></block></value></block></value></block></statement><next>
+<block type="component_set_get" id="P929"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="信息" /><field name="COMPONENT_SELECTOR">信息</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text_join" id="P930"><mutation items="6" /><value name="ADD0">
+<block type="text" id="P931"><field name="TEXT">准确率 </field></block></value><value name="ADD1">
+<block type="math_format_as_decimal" id="P932"><value name="NUM">
+<block type="lexical_variable_get" id="P933"><field name="VAR">global 准确率</field></block></value><value name="PLACES">
+<block type="math_number" id="P934"><field name="NUM">2</field></block></value></block></value><value name="ADD2">
+<block type="text" id="P935"><field name="TEXT">%   连击 </field></block></value><value name="ADD3">
+<block type="lexical_variable_get" id="P936"><field name="VAR">global 连击</field></block></value><value name="ADD4">
+<block type="text" id="P937"><field name="TEXT">   最高 </field></block></value><value name="ADD5">
+<block type="lexical_variable_get" id="P938"><field name="VAR">global 最大连击</field></block></value></block></value></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="640" collapsed="true" id="P939"><mutation /><field name="NAME">完成游玩</field><statement name="STACK">
+<block type="procedures_callnoreturn" id="P940"><mutation name="停止游玩" /><field name="PROCNAME">停止游玩</field><next>
+<block type="component_set_get" id="P941"><mutation component_type="VerticalArrangement" set_or_get="set" property_name="Visible" is_generic="false" instance_name="游玩区" /><field name="COMPONENT_SELECTOR">游玩区</field><field name="PROP">Visible</field><value name="VALUE">
+<block type="logic_boolean" id="P942"><field name="BOOL">FALSE</field></block></value><next>
+<block type="component_set_get" id="P943"><mutation component_type="Label" set_or_get="set" property_name="Height" is_generic="false" instance_name="信息" /><field name="COMPONENT_SELECTOR">信息</field><field name="PROP">Height</field><value name="VALUE">
+<block type="math_number" id="P944"><field name="NUM">-2</field></block></value><next>
+<block type="local_declaration_statement" id="P945"><mutation><localname name="已结算" /></mutation><field name="VAR0">已结算</field><value name="DECL0">
+<block type="math_add" id="P946"><mutation items="3" /><value name="NUM0">
+<block type="lexical_variable_get" id="P947"><field name="VAR">global 完美</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P948"><field name="VAR">global 良好</field></block></value><value name="NUM2">
+<block type="lexical_variable_get" id="P949"><field name="VAR">global 漏击</field></block></value></block></value><statement name="STACK">
+<block type="local_declaration_statement" id="P950"><mutation><localname name="评级" /></mutation><field name="VAR0">评级</field><value name="DECL0">
+<block type="controls_choose" id="P951"><value name="TEST">
+<block type="logic_operation" id="P952"><mutation items="3" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="P953"><field name="OP">GT</field><value name="A">
+<block type="lexical_variable_get" id="P954"><field name="VAR">已结算</field></block></value><value name="B">
+<block type="math_number" id="P955"><field name="NUM">0</field></block></value></block></value><value name="B">
+<block type="math_compare" id="P956"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P957"><field name="VAR">已结算</field></block></value><value name="B">
+<block type="lexical_variable_get" id="P958"><field name="VAR">global 物量</field></block></value></block></value><value name="BOOL2">
+<block type="math_compare" id="P959"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P960"><field name="VAR">global 漏击</field></block></value><value name="B">
+<block type="math_number" id="P961"><field name="NUM">0</field></block></value></block></value></block></value><value name="THENRETURN">
+<block type="controls_choose" id="P962"><value name="TEST">
+<block type="math_compare" id="P963"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P964"><field name="VAR">global 良好</field></block></value><value name="B">
+<block type="math_number" id="P965"><field name="NUM">0</field></block></value></block></value><value name="THENRETURN">
+<block type="math_number" id="P966"><field name="NUM">3</field></block></value><value name="ELSERETURN">
+<block type="math_number" id="P967"><field name="NUM">2</field></block></value></block></value><value name="ELSERETURN">
+<block type="math_number" id="P968"><field name="NUM">1</field></block></value></block></value><statement name="STACK">
+<block type="controls_if" id="P969"><value name="IF0">
+<block type="logic_operation" id="P970"><mutation items="4" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="P971"><field name="OP">NEQ</field><value name="A">
+<block type="lexical_variable_get" id="P972"><field name="VAR">global 谱面地址</field></block></value><value name="B">
+<block type="text" id="P973"><field name="TEXT" /></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="P974"><field name="VAR">global 已播放</field></block></value><value name="BOOL2">
+<block type="logic_negate" id="P975"><value name="BOOL">
+<block type="lexical_variable_get" id="P976"><field name="VAR">global 自动</field></block></value></block></value><value name="BOOL3">
+<block type="math_compare" id="P977"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P978"><field name="VAR">已结算</field></block></value><value name="B">
+<block type="lists_length" id="P979"><value name="LIST">
+<block type="lists_select_item" id="P980"><value name="LIST">
+<block type="lexical_variable_get" id="P981"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P982"><field name="NUM">8</field></block></value></block></value></block></value></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="P983"><mutation name="保存成绩"><arg name="评级" /></mutation><field name="PROCNAME">保存成绩</field><value name="ARG0">
+<block type="lexical_variable_get" id="P984"><field name="VAR">评级</field></block></value></block></statement><next>
+<block type="component_set_get" id="P985"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="信息" /><field name="COMPONENT_SELECTOR">信息</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text_join" id="P986"><mutation items="12" /><value name="ADD0">
+<block type="lists_select_item" id="P987"><value name="LIST">
+<block type="lexical_variable_get" id="P988"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="P989"><field name="NUM">1</field></block></value></block></value><value name="ADD1">
+<block type="controls_choose" id="P990"><value name="TEST">
+<block type="lexical_variable_get" id="P991"><field name="VAR">global 自动</field></block></value><value name="THENRETURN">
+<block type="text" id="P992"><field name="TEXT">
+AutoPlay 完成</field></block></value><value name="ELSERETURN">
+<block type="text" id="P993"><field name="TEXT">
+游玩完成</field></block></value></block></value><value name="ADD2">
+<block type="text" id="P994"><field name="TEXT">
+</field></block></value><value name="ADD3">
+<block type="text_join" id="P995"><mutation items="4" /><value name="ADD0">
+<block type="text" id="P996"><field name="TEXT">Acc </field></block></value><value name="ADD1">
+<block type="math_format_as_decimal" id="P997"><value name="NUM">
+<block type="lexical_variable_get" id="P998"><field name="VAR">global 准确率</field></block></value><value name="PLACES">
+<block type="math_number" id="P999"><field name="NUM">2</field></block></value></block></value><value name="ADD2">
+<block type="text" id="P1000"><field name="TEXT">%   评级 </field></block></value><value name="ADD3">
+<block type="lists_select_item" id="P1001"><value name="LIST">
+<block type="lists_create_with" id="P1002"><mutation items="3" /><value name="ADD0">
+<block type="text" id="P1003"><field name="TEXT">Clear</field></block></value><value name="ADD1">
+<block type="text" id="P1004"><field name="TEXT">FC</field></block></value><value name="ADD2">
+<block type="text" id="P1005"><field name="TEXT">AP</field></block></value></block></value><value name="NUM">
+<block type="lexical_variable_get" id="P1006"><field name="VAR">评级</field></block></value></block></value></block></value><value name="ADD4">
+<block type="text" id="P1007"><field name="TEXT">
+Perfect </field></block></value><value name="ADD5">
+<block type="lexical_variable_get" id="P1008"><field name="VAR">global 完美</field></block></value><value name="ADD6">
+<block type="text" id="P1009"><field name="TEXT">   Good </field></block></value><value name="ADD7">
+<block type="lexical_variable_get" id="P1010"><field name="VAR">global 良好</field></block></value><value name="ADD8">
+<block type="text" id="P1011"><field name="TEXT">   Miss </field></block></value><value name="ADD9">
+<block type="lexical_variable_get" id="P1012"><field name="VAR">global 漏击</field></block></value><value name="ADD10">
+<block type="text" id="P1013"><field name="TEXT">
+最高连击 </field></block></value><value name="ADD11">
+<block type="lexical_variable_get" id="P1014"><field name="VAR">global 最大连击</field></block></value></block></value></block></next></block></statement></block></statement></block></next></block></next></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="700" collapsed="true" id="P1015"><mutation><arg name="评级" /></mutation><field name="NAME">保存成绩</field><field name="VAR0">评级</field><statement name="STACK">
+<block type="local_declaration_statement" id="P1016"><mutation><localname name="记录表" /></mutation><field name="VAR0">记录表</field><value name="DECL0">
+<block type="component_method" id="P1017"><mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="本地记录" /><field name="COMPONENT_SELECTOR">本地记录</field><value name="ARG0">
+<block type="text" id="P1018"><field name="TEXT">保存的谱面</field></block></value><value name="ARG1">
+<block type="lists_create_with" id="P1019"><mutation items="0" /></block></value></block></value><statement name="STACK">
+<block type="controls_forEach" id="P1020"><field name="VAR">记录</field><value name="LIST">
+<block type="lexical_variable_get" id="P1021"><field name="VAR">记录表</field></block></value><statement name="DO">
+<block type="controls_if" id="P1022"><value name="IF0">
+<block type="math_compare" id="P1023"><field name="OP">EQ</field><value name="A">
+<block type="lists_select_item" id="P1024"><value name="LIST">
+<block type="lexical_variable_get" id="P1025"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="P1026"><field name="NUM">2</field></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="P1027"><field name="VAR">global 谱面地址</field></block></value></block></value><statement name="DO0">
+<block type="controls_if" id="P1028"><mutation else="1" /><value name="IF0">
+<block type="math_compare" id="P1029"><field name="OP">EQ</field><value name="A">
+<block type="lists_length" id="P1030"><value name="LIST">
+<block type="lexical_variable_get" id="P1031"><field name="VAR">记录</field></block></value></block></value><value name="B">
+<block type="math_number" id="P1032"><field name="NUM">3</field></block></value></block></value><statement name="DO0">
+<block type="lists_add_items" id="P1033"><mutation items="2" /><value name="LIST">
+<block type="lexical_variable_get" id="P1034"><field name="VAR">记录</field></block></value><value name="ITEM0">
+<block type="lexical_variable_get" id="P1035"><field name="VAR">global 准确率</field></block></value><value name="ITEM1">
+<block type="lexical_variable_get" id="P1036"><field name="VAR">评级</field></block></value></block></statement><statement name="ELSE">
+<block type="lists_replace_item" id="P1037"><value name="LIST">
+<block type="lexical_variable_get" id="P1038"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="P1039"><field name="NUM">4</field></block></value><value name="ITEM">
+<block type="math_on_list" id="P1040"><mutation items="2" /><field name="OP">MAX</field><value name="NUM0">
+<block type="lists_select_item" id="P1041"><value name="LIST">
+<block type="lexical_variable_get" id="P1042"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="P1043"><field name="NUM">4</field></block></value></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P1044"><field name="VAR">global 准确率</field></block></value></block></value><next>
+<block type="lists_replace_item" id="P1045"><value name="LIST">
+<block type="lexical_variable_get" id="P1046"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="P1047"><field name="NUM">5</field></block></value><value name="ITEM">
+<block type="math_on_list" id="P1048"><mutation items="2" /><field name="OP">MAX</field><value name="NUM0">
+<block type="lists_select_item" id="P1049"><value name="LIST">
+<block type="lexical_variable_get" id="P1050"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="P1051"><field name="NUM">5</field></block></value></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="P1052"><field name="VAR">评级</field></block></value></block></value></block></next></block></statement><next>
+<block type="component_method" id="P1053"><mutation component_type="TinyDB" method_name="StoreValue" is_generic="false" instance_name="本地记录" /><field name="COMPONENT_SELECTOR">本地记录</field><value name="ARG0">
+<block type="text" id="P1054"><field name="TEXT">保存的谱面</field></block></value><value name="ARG1">
+<block type="lexical_variable_get" id="P1055"><field name="VAR">记录表</field></block></value></block></next></block></statement></block></statement></block></statement></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="760" collapsed="true" id="P1056"><mutation /><field name="NAME">返回首页</field><statement name="STACK">
+<block type="procedures_callnoreturn" id="P1057"><mutation name="停止游玩" /><field name="PROCNAME">停止游玩</field><next>
+<block type="controls_closeScreenWithValue" id="P1058"><value name="SCREEN">
+<block type="text" id="P1059"><field name="TEXT" /></block></value></block></next></block></statement></block>
+<block type="component_event" x="1480" y="820" collapsed="true" id="P1060"><mutation component_type="Button" is_generic="false" instance_name="返回" event_name="Click" /><field name="COMPONENT_SELECTOR">返回</field><statement name="DO">
+<block type="procedures_callnoreturn" id="P1061"><mutation name="返回首页" /><field name="PROCNAME">返回首页</field></block></statement></block>
+<block type="component_event" x="1960" y="40" collapsed="true" id="P1062"><mutation component_type="Form" is_generic="false" instance_name="Play" event_name="BackPressed" /><field name="COMPONENT_SELECTOR">Play</field><statement name="DO">
+<block type="procedures_callnoreturn" id="P1063"><mutation name="返回首页" /><field name="PROCNAME">返回首页</field></block></statement></block>
+<block type="component_event" x="1960" y="100" collapsed="true" id="P1064"><mutation component_type="Form" is_generic="false" instance_name="Play" event_name="ErrorOccurred" param_name0="组件" param_name1="函数" param_name2="编号" param_name3="消息" /><field name="COMPONENT_SELECTOR">Play</field><statement name="DO">
+<block type="controls_if" id="P1065"><mutation else="1" /><value name="IF0">
+<block type="math_compare" id="P1066"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="P1067"><field name="VAR">组件</field></block></value><value name="B">
+<block type="component_component_block" id="P1068"><mutation component_type="Sound" instance_name="打击音" /><field name="COMPONENT_SELECTOR">打击音</field></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="P1069"><field name="VAR">global 打击音开启</field><value name="VALUE">
+<block type="logic_boolean" id="P1070"><field name="BOOL">FALSE</field></block></value></block></statement><statement name="ELSE">
+<block type="procedures_callnoreturn" id="P1071"><mutation name="停止游玩" /><field name="PROCNAME">停止游玩</field><next>
+<block type="component_method" id="P1072"><mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="提示" /><field name="COMPONENT_SELECTOR">提示</field><value name="ARG0">
+<block type="text_join" id="P1073"><mutation items="2" /><value name="ADD0">
+<block type="text" id="P1074"><field name="TEXT">播放或运行失败：</field></block></value><value name="ADD1">
+<block type="lexical_variable_get" id="P1075"><field name="VAR">消息</field></block></value></block></value></block></next></block></statement></block></statement></block><yacodeblocks ya-version="224" language-version="34" /></xml>

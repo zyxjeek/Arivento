@@ -11,6 +11,7 @@ class Comp:
     def __repr__(self):return '<'+self.name+'>'
 
 class Stop(Exception):pass
+class BreakLoop(Exception):pass
 
 def number(v):
     if isinstance(v,bool):raise TypeError(v)
@@ -24,14 +25,13 @@ def same(a,b):
     return a==b
 
 class Runtime:
-    def __init__(self,screen='Screen1',start='',storage=None,aia=None,platform='Android'):
+    def __init__(self,screen='Screen1',start='',storage=None,aia=None):
         with zipfile.ZipFile(aia or AIA) as z:
             name=lambda suffix:next(n for n in z.namelist() if n.endswith('/'+screen+suffix))
             design=json.loads(z.read(name('.scm')).decode().split('$JSON')[1].rsplit('|#',1)[0])
             self.root=ET.fromstring(z.read(name('.bky')))
         for e in self.root.iter():e.tag=e.tag.split('}')[-1]
         self.screen=screen;self.start=start;self.storage={} if storage is None else storage
-        self.platform=platform
         self.now=1_000_000;self.alerts=[];self.reads=[];self.opened=None;self.closed=False
         self.plays=[];self.draws={};self.texts={};self.needs_permission=False;self.pending=None
         self.missing=set();self.music_delay=0;self.music_fail=False;self.music_started=None;self.copies=[]
@@ -45,7 +45,6 @@ class Runtime:
             for k,v in list(c.items()):
                 if v in('True','False'):c[k]=v=='True'
             if t=='Canvas':c.update(Width=90,Height=430,PaintColor=0,LineWidth=1)
-            if t=='Form':c['Platform']=platform
             if n=='游玩区':c.update(Width=800,Height=360)
             if t=='ListPicker':c.update(Elements=[],SelectionIndex=0)
             if t=='Player':c.setdefault('Source','');c['IsPlaying']=False
@@ -60,7 +59,7 @@ class Runtime:
             if t=='global_declaration':self.globals[self.f(b,'NAME')]=self.value(b,'VALUE',{})
             elif t.startswith('procedures_def'):self.procs[self.f(b,'NAME')]=b
             elif t=='component_event':
-                m=b.find('mutation');self.events[m.get('instance_name'),m.get('event_name')]=b
+                m=b.find('mutation');self.events[m.get('instance_name') or m.get('component_type'),m.get('event_name')]=b
 
     def f(self,b,n):return b.find(f"field[@name='{n}']").text or ''
     def slot(self,b,tag,n):return b.find(f"{tag}[@name='{n}']/block")
@@ -73,9 +72,12 @@ class Runtime:
 
     def event(self,name,ev,*params):
         b=self.events.get((name,ev))
-        if b is None:return
-        m=b.find('mutation');env={m.get('param_name'+str(i)):p for i,p in enumerate(params)}
-        try:self.run(self.slot(b,'statement','DO'),env)
+        generic=self.events.get((self.types[name],ev))
+        try:
+            for block,args in [(b,params),(generic,(Comp(name),b is None,*params))]:
+                if block is None:continue
+                m=block.find('mutation');env={m.get('param_name'+str(i)):p for i,p in enumerate(args)}
+                self.run(self.slot(block,'statement','DO'),env)
         except Stop:pass
     def error(self,comp,fn,msg):self.event(self.screen,'ErrorOccurred',Comp(comp),fn,0,msg)
 
@@ -102,20 +104,28 @@ class Runtime:
         elif t=='local_declaration_statement':
             scope=dict(env);i=0
             while b.find(f"field[@name='VAR{i}']") is not None:scope[self.f(b,'VAR'+str(i))]=self.value(b,'DECL'+str(i),env);i+=1
-            self.run(self.slot(b,'statement','STACK'),scope)
-            for k in env:env[k]=scope[k]
+            try:self.run(self.slot(b,'statement','STACK'),scope)
+            finally:
+                for k in env:env[k]=scope[k]
         elif t=='controls_forEach':
-            for item in list(v('LIST')):
-                env[self.f(b,'VAR')]=item;self.run(self.slot(b,'statement','DO'),env)
+            try:
+                for item in list(v('LIST')):
+                    env[self.f(b,'VAR')]=item;self.run(self.slot(b,'statement','DO'),env)
+            except BreakLoop:pass
         elif t=='controls_forRange':
-            i=number(v('START'))
-            while i<=number(v('END')):
-                env[self.f(b,'VAR')]=i;self.run(self.slot(b,'statement','DO'),env);i+=number(v('STEP'))
+            i,end,step=map(number,[v('START'),v('END'),v('STEP')])
+            try:
+                while i<=end:
+                    env[self.f(b,'VAR')]=i;self.run(self.slot(b,'statement','DO'),env);i+=step
+            except BreakLoop:pass
         elif t=='controls_while':
             n=0
             while v('TEST'):
                 self.run(self.slot(b,'statement','DO'),env);n+=1;assert n<1_000_000
         elif t=='lists_add_items':v('LIST').extend(self.args(b,env,'ITEM'))
+        elif t=='controls_break':raise BreakLoop
+        elif t=='lists_append_list':v('LIST0').extend(v('LIST1'))
+        elif t=='dictionaries_set_pair':v('DICT')[v('KEY')]=v('VALUE')
         elif t=='lists_replace_item':v('LIST')[int(number(v('NUM')))-1]=v('ITEM')
         elif t=='procedures_callnoreturn':self.call(self.f(b,'PROCNAME'),self.args(b,env))
         elif t=='component_set_get':self.set(self.target(b,env),self.f(b,'PROP'),v('VALUE'))
@@ -142,8 +152,8 @@ class Runtime:
             a,c=number(a),number(c)
             return {'LT':a<c,'LTE':a<=c,'GT':a>c,'GTE':a>=c}[op]
         if t=='logic_operation':
-            if self.f(b,'OP')=='AND':return bool(v('A')) and bool(v('B'))
-            return bool(v('A')) or bool(v('B'))
+            names=['A','B']+['BOOL'+str(i) for i in range(2,int(m.get('items')))]
+            return (all if self.f(b,'OP')=='AND' else any)(v(n) for n in names)
         if t=='logic_negate':return not v('BOOL')
         if t=='math_add':return sum(number(x) for x in self.args(b,env,'NUM'))
         if t=='math_multiply':return math.prod(number(x) for x in self.args(b,env,'NUM'))
@@ -157,6 +167,8 @@ class Runtime:
         if t=='lists_select_item':return v('LIST')[int(number(v('NUM')))-1]
         if t=='lists_length':return len(v('LIST'))
         if t=='lists_create_with':return self.args(b,env,'ADD')
+        if t=='dictionaries_create_with':return {}
+        if t=='dictionaries_lookup':return v('DICT').get(v('KEY'),v('NOTFOUND'))
         if t=='lists_is_list':return isinstance(v('ITEM'),list)
         if t=='lists_is_in':
             item=v('ITEM');return any(same(item,x) for x in v('LIST'))
@@ -170,11 +182,6 @@ class Runtime:
         if t=='text_split':
             assert self.f(b,'OP')=='SPLITATFIRST'
             return v('TEXT').split(v('AT'),1)
-        if t=='text_starts_at':return v('TEXT').find(v('PIECE'))+1
-        if t=='text_length':return len(v('VALUE'))
-        if t=='text_segment':
-            offset=v('START')-1
-            return v('TEXT')[offset:offset+v('LENGTH')]
         if t=='controls_choose':return v('THENRETURN') if v('TEST') else v('ELSERETURN')
         if t=='local_declaration_expression':
             scope=dict(env);i=0
@@ -213,12 +220,7 @@ class Runtime:
             self.storage[a[0]]=copy.deepcopy(a[1]);return
         if t=='Notifier':self.alerts.append(a[0]);return
         if t=='Web':
-            try:
-                if self.platform=='Android':return json.JSONDecoder().raw_decode(a[0])[0]
-                def ios_number(n):
-                    value=int(n)
-                    return bool(value) if value in (0,1) else value
-                return json.loads(a[0],parse_int=ios_number)
+            try:return json.JSONDecoder().raw_decode(a[0])[0]
             except ValueError:self.error(n,'JsonTextDecode','JSON 格式错误');return ''
         if t=='File':
             if name=='CopyFile':self.copies.append(a);return True
@@ -241,9 +243,6 @@ class Runtime:
             if name=='Clear':self.draws[n]=[];self.texts[n]=[]
             elif name=='DrawLine':
                 assert all(math.isfinite(number(x)) for x in a);self.draws.setdefault(n,[]).append(dict(args=[number(x) for x in a],color=c['PaintColor'],width=c['LineWidth']))
-            elif name=='DrawShape':
-                assert all(len(point)==2 and all(math.isfinite(number(x)) for x in point) for point in a[0])
-                self.draws.setdefault(n,[]).append(dict(points=copy.deepcopy(a[0]),fill=a[1],color=c['PaintColor'],width=c['LineWidth']))
             elif name=='DrawText':self.texts.setdefault(n,[]).append(a)
             return
         raise ValueError(t+'.'+name)

@@ -16,37 +16,6 @@ class Home(unittest.TestCase):
         r=self.home();self.load(r,'﻿'+json.dumps(chart([[1,1000],[2,1500,2500]]),ensure_ascii=False)+'\r\n//tags:[["副歌",1000]]\r\n')
         self.assertEqual(len(r.globals['当前谱']),8);self.assertEqual(r.components['当前谱名']['Text'],'测试')
         self.assertTrue(r.components['选音乐']['Enabled']);self.assertFalse(r.components['开始']['Enabled']);self.assertEqual(r.alerts,[])
-    def test_ipad_file_picker_imports_tagged_chart_and_music(self):
-        s={}
-        chart_uri='extfile:///private/谱面%20测试.txt'
-        music_uri='extfile:///private/音乐%20测试.m4a'
-        file_uri='file:///private/音乐%20测试.m4a'
-        data=chart([[1,0],[2,1,500]],name='测试 //tags: 名称')
-        home=Runtime(storage=s,platform='iPadOS').initialize()
-        home.pick('选谱',chart_uri)
-        self.assertEqual(home.reads,['//file:///private/谱面%20测试.txt'])
-        home.event('谱面文件','GotText','﻿'+json.dumps(data,ensure_ascii=False,indent=2)+'\r\n//tags:[["副歌",0]]\r\n')
-        self.assertEqual(home.globals['当前谱'],data)
-        self.assertIs(type(home.globals['当前谱'][7][0][0]),int)
-        self.assertIs(type(home.globals['当前谱'][7][0][1]),int)
-        self.assertTrue(home.components['选音乐']['Enabled'])
-        home.missing.add(music_uri)
-        home.pick('选音乐',music_uri)
-        self.assertEqual(s['保存的谱面'],[[data[0],chart_uri,file_uri]])
-        home.pick('保存谱面',data[0])
-        self.assertEqual(home.reads[-1],'//file:///private/谱面%20测试.txt')
-        home.event('谱面文件','GotText',json.dumps(data,ensure_ascii=False))
-        self.assertTrue(home.components['开始']['Enabled'])
-        home.click('开始')
-        play=Runtime(*home.opened,storage=s,platform='iPadOS').initialize()
-        play.advance(3000)
-        self.assertEqual(play.components['音乐']['Source'],file_uri)
-        self.assertTrue(play.globals['已播放'])
-        self.assertEqual(home.alerts,[])
-        home.components['练习设置']['Checked']=True
-        home.components['练习开始']['Text']='1'
-        home.click('开始')
-        self.assertIn('从 0 秒开始',home.alerts[-1])
     def test_cancel_empty_file_selection_keeps_existing_import(self):
         r=self.ready()
         r.pick('选谱','');r.pick('选音乐','')
@@ -64,7 +33,7 @@ class Home(unittest.TestCase):
     def test_music_check_waits_for_async_permission(self):
         s={};r=self.home(s);self.load(r,json.dumps(chart([[1,1000]])));r.needs_permission=True;r.pick('选音乐','content://music')
         for _ in range(30):r.tick(100)
-        self.assertTrue(r.globals['正在检查']);self.assertEqual(r.alerts,[]);self.assertFalse(r.components['选音乐']['Enabled'])
+        self.assertTrue(r.components['音乐检查时钟']['TimerEnabled']);self.assertEqual(r.alerts,[]);self.assertFalse(r.components['选音乐']['Enabled'])
         r.grant();r.tick(100)
         self.assertTrue(r.globals['音乐就绪']);self.assertTrue(r.components['开始']['Enabled']);self.assertEqual(r.components['音乐检查']['Source'],'')
         self.assertEqual(s['保存的谱面'],[['测试','content://chart','content://music']]);self.assertEqual(r.components['保存谱面']['Text'],'保存的谱面（1）')
@@ -143,8 +112,8 @@ class Calibration(unittest.TestCase):
         start=r.globals['校准起点'];r.now-=5000;r.tick(10);self.assertNotEqual(r.globals['校准起点'],start);self.assertEqual(r.globals['校准节拍号'],0)
 
 class Play(unittest.TestCase):
-    def play(self,notes,delay=0,approach=500,hit=True,end=4000,start=0,stop=None,auto=False,platform='Android'):
-        r=Runtime('Play',chart(notes,end)+[delay,approach,hit,start,end if stop is None else stop,auto],platform=platform).initialize();r.advance(3000);self.assertTrue(r.globals['已播放']);return r
+    def play(self,notes,delay=0,approach=500,hit=True,end=4000,start=0,stop=None,auto=False):
+        r=Runtime('Play',chart(notes,end)+[delay,approach,hit,start,end if stop is None else stop,auto]).initialize();r.advance(3000);self.assertTrue(r.globals['已播放']);return r
     def at(self,r,t):r.now=r.globals['起点']+t
     def down(self,r,lane,t=None):
         if t is not None:self.at(r,t)
@@ -152,7 +121,7 @@ class Play(unittest.TestCase):
     def up(self,r,lane,t=None):
         if t is not None:self.at(r,t)
         r.event(LANES[lane-1],'TouchUp',45,100)
-    def states(self,r):return [n[2] for g in r.globals['游玩分段'] for n in g]
+    def states(self,r):return [n[2] for n in r.globals['音符表'].values()]
     def test_head_windows_and_accuracy(self):
         for d,grade in [(-161,None),(-160,2),(-81,2),(-80,3),(0,3),(80,3),(81,2),(160,2),(161,1)]:
             with self.subTest(d=d):
@@ -164,6 +133,16 @@ class Play(unittest.TestCase):
         r=self.play([[1,1000,2000]]);self.down(r,1,1000);self.assertEqual(r.globals['连击'],0);self.assertEqual(self.states(r),[5])
         self.at(r,1999);r.tick(0);self.assertEqual(r.globals['连击'],0);self.at(r,2000);r.tick(0);self.assertEqual(self.states(r),[3]);self.assertEqual(r.globals['完美'],1)
         self.up(r,1,2010);self.assertEqual(r.globals['漏击'],0)
+    def test_multitouch_missed_hold_and_next_chord(self):
+        r=self.play([[1,1000,1800],[2,1000,1800],[3,1000],[1,1850],[2,1850]])
+        for lane in (1,2,3):self.down(r,lane,1000)
+        self.at(r,1200);r.event('轨道一','Dragged',45,100,45,100,0,100,False);r.tick(0)
+        self.assertTrue(any(line['color']==-10066330 for line in r.draws['轨道一']))
+        self.assertTrue(any(line['width']==16 and line['color']==-1379585 for line in r.draws['轨道二']))
+        self.up(r,2,1800)
+        for lane in (1,2):self.down(r,lane,1850)
+        self.assertEqual(self.states(r),[1,3,3,3,3])
+        self.assertEqual(r.globals['准确率'],80)
     def test_hold_release_or_slide_out_is_unrecoverable_miss(self):
         r=self.play([[1,1000,2000]]);self.down(r,1,1000);self.up(r,1,1500);self.down(r,1,1600);self.at(r,2100);r.tick(0);self.assertEqual(self.states(r),[1])
         for x,y in [(0,100),(90,100),(45,0),(45,430)]:
@@ -175,21 +154,28 @@ class Play(unittest.TestCase):
         r=self.play([[1,1000],[2,1000,1500]]);self.down(r,3,1000);self.down(r,1,1000);self.down(r,2,1000);self.up(r,2,1600);self.down(r,1,2000)
         self.assertEqual(len(r.plays),2)
         r=self.play([[1,1000]],hit=False);self.down(r,1,1000);self.assertEqual(r.plays,[]);self.assertEqual(r.globals['完美'],1)
-        r=self.play([[1,1000],[1,2000]]);r.event('Play','ErrorOccurred',Comp('打击音'),'Play',0,'x');self.down(r,1,1000);self.assertEqual(r.plays,[]);self.assertEqual(r.globals['状态'],1)
+        r=self.play([[1,1000],[1,2000]]);r.event('Play','ErrorOccurred',Comp('打击音'),'Play',0,'x');self.down(r,1,1000);self.assertEqual(r.plays,[]);self.assertTrue(r.components['时钟']['TimerEnabled'])
     def test_delay_shifts_heads_and_tails(self):
-        r=self.play([[1,1000,2000]],delay=300);n=r.globals['游玩分段'][0][0];self.assertEqual((n[1],n[3]),(1300,2300));self.assertEqual(r.globals['结束时间'],4300)
-    def test_chord_flags_across_segments_and_gold_border(self):
+        r=self.play([[1,1000,2000]],delay=300);n=r.globals['音符表'][1];self.assertEqual((n[1],n[3]),(1300,2300));self.assertEqual(r.globals['结束时间'],4300)
+    def test_chord_flags_and_gold_border(self):
         notes=[[1,1000],[2,1000],[3,1500,2500],[4,1500],[1,2000]]+[[i%4+1,3000+i*10] for i in range(58)]+[[1,4000],[2,4000]]
-        r=self.play(notes);flags=[n[4] for g in r.globals['游玩分段'] for n in g]
+        r=self.play(notes);flags=[n[4] for n in r.globals['音符表'].values()]
         self.assertEqual(flags[:5],[True,True,True,True,False]);self.assertFalse(any(flags[5:63]));self.assertEqual(flags[63:],[True,True])
         r=self.play([[1,1000],[2,1000],[3,1000,1800],[4,1200]]);self.at(r,700);r.tick(0)
         gold={n for n,d in r.draws.items() for x in d if x['color']==GOLD};self.assertEqual(gold,{'轨道一','轨道二','轨道三'})
         for x in [x for d in r.draws.values() for x in d if x['color']==GOLD]:self.assertEqual((x['width'],x['args'][0]),(24,5))
         lane=r.draws['轨道一'];i=next(i for i,x in enumerate(lane) if x['color']==GOLD);self.assertEqual(lane[i+1]['width'],16);self.assertNotEqual(lane[i+1]['color'],GOLD)
+    def test_autoplay_advances_past_dense_chords_and_elapsed_holds(self):
+        notes=[[lane,t,t+20] for t in range(1000,2300,40) for lane in range(1,5)]
+        r=self.play(notes,auto=True)
+        self.at(r,4000);r.tick(0)
+        self.assertEqual(self.states(r),[3]*len(notes))
+        self.assertIn('Acc 100.00%   评级 AP',r.components['信息']['Text'])
+        self.assertEqual(len(r.plays),len(notes))
     def test_finish_restart_and_back(self):
         r=self.play([[1,1000]]);self.down(r,1,1000);self.at(r,4000);r.tick(0)
-        self.assertEqual(r.globals['状态'],3);self.assertIn('游玩完成',r.components['信息']['Text']);self.assertFalse(r.components['游玩区']['Visible'])
-        r.click('重开');self.assertEqual(r.globals['状态'],1);self.assertEqual(self.states(r),[0]);self.assertEqual(r.globals['完美'],0);self.assertTrue(r.components['游玩区']['Visible'])
+        self.assertFalse(r.components['时钟']['TimerEnabled']);self.assertIn('游玩完成',r.components['信息']['Text']);self.assertFalse(r.components['游玩区']['Visible'])
+        r.click('重开');self.assertTrue(r.components['时钟']['TimerEnabled']);self.assertEqual(self.states(r),[0]);self.assertEqual(r.globals['完美'],0);self.assertTrue(r.components['游玩区']['Visible'])
         r.click('返回');self.assertTrue(r.closed);self.assertFalse(r.components['时钟']['TimerEnabled'])
     def test_centered_square_lanes_follow_available_width_and_height(self):
         r=self.play([[1,1000]])
@@ -201,31 +187,6 @@ class Play(unittest.TestCase):
             r.tick(0)
             self.assertEqual((r.components['轨道区']['Width'],r.components['轨道区']['Height']),(side,side))
             self.assertEqual([(r.components[n]['Width'],r.components[n]['Height']) for n in LANES],[(side//4,side)]*4)
-    def test_ipad_batches_dense_chords_and_keeps_judgment_between_frames(self):
-        notes=[[lane,time] for time in range(1000,1500,75) for lane in range(1,5)]
-        r=self.play(notes,platform='iPadOS')
-        self.at(r,1000);r.tick(0)
-        original={lane:r.draws[lane] for lane in LANES}
-        for lane,shapes in original.items():
-            self.assertEqual(r.components[lane]['BackgroundImage'],'arivento_lane.png')
-            self.assertEqual([s['color'] for s in shapes],[GOLD,-11084049])
-            self.assertTrue(all(s['fill'] and s['width']==0 and len(s['points'])==49 for s in shapes))
-        self.down(r,1,1016);r.tick(0)
-        self.assertEqual(r.globals['完美'],1)
-        self.assertIs(r.draws['轨道一'],original['轨道一'])
-        self.at(r,1032);r.tick(0)
-        self.assertEqual(len(r.draws['轨道一'][0]['points']),42)
-        self.assertEqual(len(r.draws['轨道二'][0]['points']),49)
-    def test_ipad_clips_hold_to_play_area_and_clears_old_shapes(self):
-        r=self.play([[1,1000,2000]],platform='iPadOS')
-        self.down(r,1,1000);r.tick(0)
-        body,head=r.draws['轨道一']
-        self.assertEqual([body['color'],head['color']],[-1379585,-1379585])
-        self.assertEqual(body['points'][1][1],0)
-        self.assertEqual(body['points'][3][1],r.globals['判定线'])
-        self.at(r,2000);r.tick(0)
-        self.assertEqual(r.globals['完美'],1)
-        self.assertEqual(r.draws['轨道一'],[])
     def test_personal_bests_merge_independently_and_refresh_on_return(self):
         notes=[[1,1000],[2,1000],[3,1000],[4,1000,2000]]
         records=[['测试','content://chart','music'],['测试','content://other','other-music',90,2]]
@@ -270,7 +231,7 @@ class Play(unittest.TestCase):
             self.assertEqual(s['保存的谱面'],records)
     def test_music_that_never_plays_fails_cleanly(self):
         r=Runtime('Play',chart([[1,1000]])+[0,500,True,0,4000,False]).initialize();r.music_fail=True;r.advance(3000);r.advance(1600)
-        self.assertEqual(r.globals['状态'],3);self.assertIn('无法播放',r.alerts[-1]);self.assertFalse(r.components['时钟']['TimerEnabled'])
+        self.assertFalse(r.components['时钟']['TimerEnabled']);self.assertIn('无法播放',r.alerts[-1])
     def test_countdown_text_and_judgement_text(self):
         r=Runtime('Play',chart([[1,1000]])+[0,500,True,0,4000,False]).initialize();r.tick(0)
         self.assertEqual(r.texts['轨道一'][0][0],'准备 3');self.assertEqual(r.texts['轨道一'][0][1],180)
@@ -280,14 +241,14 @@ class Play(unittest.TestCase):
         r=self.play(notes,end=9000,start=3000,stop=6000);v=r.components['练习音乐']
         self.assertEqual(r.copies,[['Shared','song.mp3','Private','practice_music']])
         self.assertEqual((v['Source'],v['Position'],v['Playing']),('file:///data/user/0/app/files/practice_music',3000,True));self.assertEqual(r.globals['用时'],3000);self.assertIsNone(r.music_started)
-        self.assertEqual(r.globals['物量'],2);self.assertEqual([n[1] for g in r.globals['游玩分段'] for n in g],[3000,5000]);self.assertEqual(r.globals['结束时间'],6500)
+        self.assertEqual(r.globals['物量'],2);self.assertEqual([n[1] for n in r.globals['音符表'].values()],[3000,5000]);self.assertEqual(r.globals['结束时间'],6500)
         self.down(r,2,3000);self.assertEqual(r.globals['完美'],1);self.at(r,6500);r.tick(0)
-        self.assertEqual(r.globals['状态'],3);self.assertEqual(r.globals['漏击'],1);self.assertFalse(v['Playing'])
+        self.assertFalse(r.components['时钟']['TimerEnabled']);self.assertEqual(r.globals['漏击'],1);self.assertFalse(v['Playing'])
         r.click('重开');self.assertEqual((v['Position'],v['Playing']),(3000,False));self.assertEqual(len(r.copies),1);self.assertEqual(r.globals['用时'],0)
         r.tick(0);self.assertEqual(r.texts['轨道一'][0][0],'准备 3')
     def test_practice_start_with_negative_delay_and_plain_start(self):
         r=self.play([[1,2000],[2,3000]],delay=-200,start=3000);self.assertEqual(r.components['练习音乐']['Position'],2800);self.assertEqual(r.globals['用时'],2800)
-        self.assertEqual([n[1] for g in r.globals['游玩分段'] for n in g],[2800])
+        self.assertEqual([n[1] for n in r.globals['音符表'].values()],[2800])
         r=self.play([[1,1000],[2,3000]],stop=2000);self.assertFalse(r.components['练习音乐']['Playing']);self.assertEqual(r.copies,[]);self.assertIsNotNone(r.music_started)
         self.assertEqual(r.globals['物量'],1);self.assertEqual(r.globals['结束时间'],2000)
     def test_autoplay_hits_every_note_perfect_and_follows_hit_switch(self):

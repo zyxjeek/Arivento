@@ -52,7 +52,9 @@ def check():
             if b.get('type') in ('procedures_callnoreturn','procedures_callreturn'):
                 assert len(b.findall('value'))==len(procs[m.get('name')].find('mutation').findall('arg')),f'过程参数数量不一致：{m.get("name")}'
             if m is None or m.get('is_generic') is None:continue
-            if m.get('is_generic')=='true':assert b.find("value[@name='COMPONENT']/block") is not None and m.get('component_type') in components.values()
+            if m.get('is_generic')=='true':
+                assert m.get('component_type') in components.values()
+                if b.get('type')!='component_event':assert b.find("value[@name='COMPONENT']/block") is not None
             else:assert components[m.get('instance_name')]==m.get('component_type'),f'组件引用无效：{m.get("instance_name")}'
             refs+=1
     print(f'通过：源码与 AIA 一致，2 个屏幕，{blocks} 块积木，{refs} 个组件引用有效')
