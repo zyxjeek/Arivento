@@ -16,6 +16,42 @@ class Home(unittest.TestCase):
         r=self.home();self.load(r,'﻿'+json.dumps(chart([[1,1000],[2,1500,2500]]),ensure_ascii=False)+'\r\n//tags:[["副歌",1000]]\r\n')
         self.assertEqual(len(r.globals['当前谱']),8);self.assertEqual(r.components['当前谱名']['Text'],'测试')
         self.assertTrue(r.components['选音乐']['Enabled']);self.assertFalse(r.components['开始']['Enabled']);self.assertEqual(r.alerts,[])
+    def test_ipad_file_picker_imports_tagged_chart_and_music(self):
+        s={}
+        chart_uri='extfile:///private/谱面%20测试.txt'
+        music_uri='extfile:///private/音乐%20测试.m4a'
+        file_uri='file:///private/音乐%20测试.m4a'
+        data=chart([[1,0],[2,1,500]],name='测试 //tags: 名称')
+        home=Runtime(storage=s,platform='iPadOS').initialize()
+        home.pick('选谱',chart_uri)
+        self.assertEqual(home.reads,['//file:///private/谱面%20测试.txt'])
+        home.event('谱面文件','GotText','﻿'+json.dumps(data,ensure_ascii=False,indent=2)+'\r\n//tags:[["副歌",0]]\r\n')
+        self.assertEqual(home.globals['当前谱'],data)
+        self.assertIs(type(home.globals['当前谱'][7][0][0]),int)
+        self.assertIs(type(home.globals['当前谱'][7][0][1]),int)
+        self.assertTrue(home.components['选音乐']['Enabled'])
+        home.missing.add(music_uri)
+        home.pick('选音乐',music_uri)
+        self.assertEqual(s['保存的谱面'],[[data[0],chart_uri,file_uri]])
+        home.pick('保存谱面',data[0])
+        self.assertEqual(home.reads[-1],'//file:///private/谱面%20测试.txt')
+        home.event('谱面文件','GotText',json.dumps(data,ensure_ascii=False))
+        self.assertTrue(home.components['开始']['Enabled'])
+        home.click('开始')
+        play=Runtime(*home.opened,storage=s,platform='iPadOS').initialize()
+        play.advance(3000)
+        self.assertEqual(play.components['音乐']['Source'],file_uri)
+        self.assertTrue(play.globals['已播放'])
+        self.assertEqual(home.alerts,[])
+        home.components['练习设置']['Checked']=True
+        home.components['练习开始']['Text']='1'
+        home.click('开始')
+        self.assertIn('从 0 秒开始',home.alerts[-1])
+    def test_cancel_empty_file_selection_keeps_existing_import(self):
+        r=self.ready()
+        r.pick('选谱','');r.pick('选音乐','')
+        self.assertTrue(r.components['开始']['Enabled'])
+        self.assertEqual(r.reads,['content://chart'])
     def test_invalid_charts_are_rejected(self):
         for notes in [[[1,2000],[2,1000]],[[1,1000,2000],[1,1500]],[[1,1000,2000],[1,2000]],[[5,1000]],[[1,1000,1000]],[[1,'x']],[[1]],[]]:
             with self.subTest(notes=notes):
@@ -152,9 +188,19 @@ class Play(unittest.TestCase):
         lane=r.draws['轨道一'];i=next(i for i,x in enumerate(lane) if x['color']==GOLD);self.assertEqual(lane[i+1]['width'],16);self.assertNotEqual(lane[i+1]['color'],GOLD)
     def test_finish_restart_and_back(self):
         r=self.play([[1,1000]]);self.down(r,1,1000);self.at(r,4000);r.tick(0)
-        self.assertEqual(r.globals['状态'],3);self.assertIn('游玩完成',r.components['信息']['Text']);self.assertFalse(r.components['轨道区']['Visible'])
-        r.click('重开');self.assertEqual(r.globals['状态'],1);self.assertEqual(self.states(r),[0]);self.assertEqual(r.globals['完美'],0);self.assertTrue(r.components['轨道区']['Visible'])
+        self.assertEqual(r.globals['状态'],3);self.assertIn('游玩完成',r.components['信息']['Text']);self.assertFalse(r.components['游玩区']['Visible'])
+        r.click('重开');self.assertEqual(r.globals['状态'],1);self.assertEqual(self.states(r),[0]);self.assertEqual(r.globals['完美'],0);self.assertTrue(r.components['游玩区']['Visible'])
         r.click('返回');self.assertTrue(r.closed);self.assertFalse(r.components['时钟']['TimerEnabled'])
+    def test_centered_square_lanes_follow_available_width_and_height(self):
+        r=self.play([[1,1000]])
+        area=r.components['游玩区']
+        self.assertEqual((area['AlignHorizontal'],area['AlignVertical']),('3','2'))
+        self.assertEqual(r.components['轨道区']['$Name'],area['$Components'][0]['$Name'])
+        for width,height,side in [(1024,557,556),(451,637,448)]:
+            area.update(Width=width,Height=height)
+            r.tick(0)
+            self.assertEqual((r.components['轨道区']['Width'],r.components['轨道区']['Height']),(side,side))
+            self.assertEqual([(r.components[n]['Width'],r.components[n]['Height']) for n in LANES],[(side//4,side)]*4)
     def test_personal_bests_merge_independently_and_refresh_on_return(self):
         notes=[[1,1000],[2,1000],[3,1000],[4,1000,2000]]
         records=[['测试','content://chart','music'],['测试','content://other','other-music',90,2]]

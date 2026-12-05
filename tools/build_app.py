@@ -62,6 +62,11 @@ def position(v,l):return el('lists_position_in',values=[('ITEM',v),('LIST',l)])
 def copy(l):return el('lists_copy',values=[('LIST',l)])
 def join(*a):return many('text_join','ADD',a)
 def trim(a):return el('text_trim',values=[('TEXT',a)])
+def split_first(a,separator):return el('text_split',[('OP','SPLITATFIRST')],[('TEXT',a),('AT',separator)],mutation=mut(mode='SPLITATFIRST'))
+def external_url(a):return eq(el('text_starts_at',values=[('TEXT',a),('PIECE','extfile://')]),1)
+def file_url(variable):
+    size=el('text_length',values=[('VALUE',L(variable))])
+    return join('file://',el('text_segment',values=[('TEXT',L(variable)),('START',11),('LENGTH',sub(size,10))]))
 def choose(c,a,b):return el('controls_choose',values=[('TEST',c),('THENRETURN',a),('ELSERETURN',b)])
 def decimal(a,p):return el('math_format_as_decimal',values=[('NUM',a),('PLACES',p)])
 def score(acc,rank):return join('Acc ',decimal(acc,2),'%   评级 ',item(mklist(*RATINGS),rank))
@@ -162,8 +167,9 @@ def screen1():
             ui('练习范围','HorizontalArrangement',4,Width=-2,kids=[ui('练习开始','TextBox',6,Text='0',Hint='开始',**look),ui('练习结束','TextBox',6,Text='',Hint='结束',**look)]),
             ui('自动播放','CheckBox',3,Text='AutoPlay',TextColor='&HFFEAF2FF',Width=-2,FontSize=15)])])
     c=components(design);TYPES.clear();TYPES.update({k:v['$Type'] for k,v in c.items()})
+    c['谱面文件'].pop('DefaultScope',None)
     c['校准打击']['Source']='arivento_hit.wav';c['打击音设置']['Text']='打击音效'
-    PROCS.clear();declare({'合法延迟':['值'],'练习范围':[],'刷新入口':[],'提示问题':['文本'],'保存延迟':[],'读取本地谱':['地址'],'检查谱面':['数据'],'连接音乐':['地址'],
+    PROCS.clear();declare({'合法延迟':['值'],'练习范围':[],'刷新入口':[],'提示问题':['文本'],'保存延迟':[],'读取本地谱':['地址'],'检查谱面':['数据'],'修正谱面数值':['数据'],'还原数字':['值'],'连接音乐':['地址'],
         '继续音乐检查':[],'完成音乐检查':['成功'],'保存当前谱':[],'读取保存列表':[],'刷新保存列表':[],'启动校准':[],'调整校准':[],'校准微调':['变化'],'更新校准':[],'校准发声':['声音','序号','偏移','用时'],'关闭校准':[]})
     bad=join('第 ',L('序号'),' 个音符格式、时间或同轨占用不正确')
     tops=[*[glob(n,v) for n,v in [('当前谱',mklist()),('读取中',False),('音乐就绪',False),('保存列表',mklist()),('谱面地址',''),('待用音乐',''),('检查音乐地址',''),
@@ -175,9 +181,10 @@ def screen1():
     on('Screen1','OtherScreenClosed',[IF(eq(L('屏幕'),'Play'),[call('读取保存列表')])],['屏幕','结果']),
     procr('合法延迟',['值'],AND(isnum(L('值')),cmp('GTE',L('值'),-400),cmp('LTE',L('值'),400))),
     on('开始','Click',[LET([('范围',callr('练习范围'))],[IF(AND(callr('合法延迟',get('延迟输入','Text')),isnum(get('游玩过屏输入','Text')),cmp('GT',get('游玩过屏输入','Text'),0),islist(L('范围'))),[
-        call('保存延迟'),LET([('值',copy(G('当前谱')))],[append(L('值'),get('延迟输入','Text'),get('游玩过屏输入','Text'),get('打击音设置','Checked'),item(L('范围'),1),item(L('范围'),2),item(L('范围'),3),
-            choose(get('练习设置','Checked'),'',G('谱面地址'))),
-        el('controls_openAnotherScreenWithStartValue',values=[('SCREENNAME','Play'),('STARTVALUE',L('值'))])])],
+        IF(AND(NOT(eq(get('Screen1','Platform'),'Android')),cmp('GT',item(L('范围'),1),0)),[alert('iPad 和 iPhone 上的练习请从 0 秒开始')],else_=[
+            call('保存延迟'),LET([('值',copy(G('当前谱')))],[append(L('值'),get('延迟输入','Text'),get('游玩过屏输入','Text'),get('打击音设置','Checked'),item(L('范围'),1),item(L('范围'),2),item(L('范围'),3),
+                choose(get('练习设置','Checked'),'',G('谱面地址'))),
+                el('controls_openAnotherScreenWithStartValue',values=[('SCREENNAME','Play'),('STARTVALUE',L('值'))])])])],
         else_=[alert('延迟须在 -400～400ms，过屏时间须大于 0ms，练习结束时间须晚于开始时间')])])]),
     procr('练习范围',[],LETX([('始',choose(eq(trim(get('练习开始','Text')),''),0,get('练习开始','Text'))),('终',choose(eq(trim(get('练习结束','Text')),''),div(item(G('当前谱'),7),1000),get('练习结束','Text')))],
         choose(get('练习设置','Checked'),choose(AND(isnum(L('始')),isnum(L('终')),cmp('GTE',L('始'),0),cmp('GT',L('终'),L('始'))),mklist(mul(1000,L('始')),mul(1000,L('终')),get('自动播放','Checked')),''),
@@ -189,17 +196,25 @@ def screen1():
     proc('刷新入口',[LET([('忙',OR(G('读取中'),G('正在检查')))],[put('选谱','Enabled',NOT(L('忙'))),put('保存谱面','Enabled',NOT(L('忙'))),
         put('选音乐','Enabled',AND(eq(length(G('当前谱')),8),NOT(L('忙')))),put('开始','Enabled',AND(G('音乐就绪'),NOT(L('忙'))))])]),
     proc('提示问题',['文本'],[put('读取状态','Text',L('文本')),alert(L('文本')),call('刷新入口')]),
-    on('选谱','AfterPicking',[setg('待用音乐',''),call('读取本地谱',get('选谱','Selection'))]),
+    on('选谱','AfterPicking',[IF(NOT(eq(get('选谱','Selection'),'')),[setg('待用音乐',''),call('读取本地谱',get('选谱','Selection'))])]),
     on('保存谱面','AfterPicking',[LET([('序号',position(get('保存谱面','Selection'),get('保存谱面','Elements')))],[IF(cmp('GT',L('序号'),0),[
         LET([('记录',item(G('保存列表'),L('序号')))],[setg('待用音乐',item(L('记录'),3)),call('读取本地谱',item(L('记录'),2))])])])]),
     proc('读取本地谱',['地址'],[setg('谱面地址',L('地址')),setg('读取中',True),setg('音乐就绪',False),setg('当前谱',mklist()),
-        put('当前谱名','Text','正在读取谱面'),put('读取状态','Text','正在读取谱面源文件'),call('刷新入口'),meth('谱面文件','ReadFrom',L('地址'))]),
+        put('当前谱名','Text','正在读取谱面'),put('读取状态','Text','正在读取谱面源文件'),call('刷新入口'),
+        meth('谱面文件','ReadFrom',choose(external_url(L('地址')),join('//',file_url('地址')),L('地址')))]),
     on('谱面文件','GotText',[setg('读取中',False),
-        LET([('数据',meth('文本转换','JsonTextDecode',trim(el('text_replace_all',values=[('TEXT',L('内容')),('SEGMENT','﻿'),('REPLACEMENT','')]))))],[
+        LET([('数据',meth('文本转换','JsonTextDecode',trim(el('text_replace_all',values=[
+            ('TEXT',item(split_first(L('内容'),'\n//tags:'),1)),('SEGMENT','﻿'),('REPLACEMENT','')]))))],[
+            IF(NOT(eq(get('Screen1','Platform'),'Android')),[call('修正谱面数值',L('数据'))]),
             IF(eq(callr('检查谱面',L('数据')),''),[setg('当前谱',L('数据')),put('当前谱名','Text',item(L('数据'),1)),put('读取状态','Text','已读取谱面：请选择对应的本地音乐'),
                 IF(NOT(eq(G('待用音乐'),'')),[call('连接音乐',G('待用音乐'))])],
             else_=[put('当前谱名','Text','尚未选择谱面'),call('提示问题',G('校验问题'))])]),
         setg('待用音乐',''),call('刷新入口')],['内容']),
+    proc('修正谱面数值',['数据'],[IF(AND(islist(L('数据')),eq(length(L('数据')),8),islist(item(L('数据'),8))),[
+        RANGE('字段',3,7,[replace(L('数据'),L('字段'),callr('还原数字',item(L('数据'),L('字段'))))]),
+        EACH('音符',item(L('数据'),8),[IF(AND(islist(L('音符')),inlist(length(L('音符')),mklist(2,3))),[
+            RANGE('字段',1,length(L('音符')),[replace(L('音符'),L('字段'),callr('还原数字',item(L('音符'),L('字段'))))])])])])]),
+    procr('还原数字',['值'],choose(isnum(L('值')),L('值'),choose(eq(L('值'),False),0,choose(eq(L('值'),True),1,L('值'))))),
     procr('检查谱面',['数据'],DO([setg('校验问题','谱面必须为合法八项列表'),
         IF(AND(islist(L('数据')),eq(length(L('数据')),8),isstr(item(L('数据'),1)),isnum(item(L('数据'),7)),islist(item(L('数据'),8)),cmp('GT',length(item(L('数据'),8)),0)),[
             setg('校验问题',''),
@@ -209,9 +224,11 @@ def screen1():
                         cmp('GTE',item(L('音符'),2),L('前时')),cmp('GT',item(L('音符'),2),item(L('上尾'),item(L('音符'),1))),OR(eq(length(L('音符')),2),cmp('GT',item(L('音符'),3),item(L('音符'),2)))),
                         [replace(L('上尾'),item(L('音符'),1),item(L('音符'),length(L('音符')))),setl('前时',item(L('音符'),2))],else_=[setg('校验问题',bad)])])])])])])],
         G('校验问题'))),
-    on('选音乐','AfterPicking',[call('连接音乐',get('选音乐','Selection'))]),
-    proc('连接音乐',['地址'],[setg('检查音乐地址',L('地址')),setg('音乐权限拒绝',False),setg('音乐就绪',False),setg('检查失败',False),setg('正在检查',True),
-        call('刷新入口'),put('读取状态','Text','正在检查音乐；如有权限弹窗，请允许读取音频'),put('音乐检查时钟','TimerEnabled',True),put('音乐检查','Source',L('地址')),call('继续音乐检查')]),
+    on('选音乐','AfterPicking',[IF(NOT(eq(get('选音乐','Selection'),'')),[call('连接音乐',get('选音乐','Selection'))])]),
+    proc('连接音乐',['地址'],[setg('检查音乐地址',choose(external_url(L('地址')),file_url('地址'),L('地址'))),
+        setg('音乐权限拒绝',False),setg('音乐就绪',False),setg('检查失败',False),setg('正在检查',True),
+        call('刷新入口'),put('读取状态','Text','正在检查音乐；如有权限弹窗，请允许读取音频'),put('音乐检查时钟','TimerEnabled',True),
+        put('音乐检查','Source',G('检查音乐地址')),call('继续音乐检查')]),
     proc('继续音乐检查',[IF(G('正在检查'),[IF(G('检查失败'),[call('完成音乐检查',False)],eq(get('音乐检查','Source'),G('检查音乐地址')),[
         meth('音乐检查','Start'),call('完成音乐检查',AND(NOT(G('检查失败')),get('音乐检查','IsPlaying')))])])]),
     on('音乐检查时钟','Timer',[call('继续音乐检查')]),
@@ -265,16 +282,23 @@ def play():
     design['Properties']['ScreenOrientation']='landscape'
     remove(design,{'打击音二','打击音三','打击音四','本地设置'})
     insert(design,'返回',[ui('练习音乐','VideoPlayer',6,Width=1,Height=1,Volume=100)])
-    insert(design,'时钟',[ui('练习文件','File',4,DefaultScope='App')])
+    insert(design,'时钟',[ui('练习文件','File',4)])
     insert(design,'提示',[ui('本地记录','TinyDB',3,Namespace='Arivento')])
+    insert(design,'轨道区',[ui('游玩区','VerticalArrangement',4,Width=-2,Height=-2,AlignHorizontal=3,AlignVertical=2)])
     c=components(design)
+    c['练习文件'].pop('DefaultScope',None)
+    if c['轨道区'] in c['游戏']['$Components']:
+        c['游戏']['$Components'].remove(c['轨道区'])
+        c['游玩区']['$Components']=[c['轨道区']]
     c['信息'].update(Height='-1',Text='准确率 100.00%   连击 0   最高 0')
-    c['轨道区']['Height']='-2'
+    c['轨道区'].update(Width='160',Height='160')
+    for lane in c['轨道区']['$Components']:
+        lane.update(Width='40',Height='160')
     c['操作']['Height']='48'
     c['重开']['Width']=c['返回']['Width']='-2'
     hit=c.get('打击音一') or c['打击音'];hit['$Name']='打击音';hit['Source']='arivento_hit.wav'
     TYPES.clear();TYPES.update({k:v['$Type'] for k,v in components(design).items()})
-    PROCS.clear();declare({'开局':[],'清空按压':[],'准备游玩键':[],'取游玩键':['键号'],'纵坐标':['时刻'],'走时':[],'推进下一键':[],'绘图':[],'绘制音符':['键号'],'记录判定':['键号','结果'],
+    PROCS.clear();declare({'开局':[],'清空按压':[],'准备游玩键':[],'取游玩键':['键号'],'纵坐标':['时刻'],'走时':[],'推进下一键':[],'适配轨道':[],'绘图':[],'绘制音符':['键号'],'记录判定':['键号','结果'],
         '长条到期':[],'击中':['键号','等级'],'轨道按下':['轨道'],'轨道松开':['轨道'],'拖动':['轨道','横','纵'],'启动音乐':[],'停止游玩':[],'统计':[],'完成游玩':[],'保存成绩':['评级'],'返回首页':[]})
     K=lambda n,i:item(callr('取游玩键',n),i)
     key=lambda i:item(L('键'),i)
@@ -282,7 +306,7 @@ def play():
     zeros=lambda:mklist(0,0,0,0)
     judged=lambda:add(G('完美'),G('良好'),G('漏击'))
     tops=[*[glob(n,v) for n,v in [('当前谱',mklist()),('状态',0),('起点',0),('用时',-3000),('下一键',1),('完美',0),('良好',0),('漏击',0),('连击',0),('最大连击',0),('准确率',100),
-        ('判定',1),('提示截止',-3000),('轨宽',0),('画高',0),('判定线',0),('物量',0),('过屏时间',500),('音乐名',''),('结束时间',0),('谱面延迟',0),('打击音开启',True),
+        ('判定',1),('提示截止',-3000),('边长',0),('轨宽',0),('画高',0),('判定线',0),('物量',0),('过屏时间',500),('音乐名',''),('结束时间',0),('谱面延迟',0),('打击音开启',True),
         ('已播放',False),('播放请求',False),('播放起始',0),('游玩分段',mklist()),('缓存段号',0),('缓存分段',mklist()),('轨道画布',mklist()),
         ('按住轨道',zeros()),('持续长条',zeros()),('显示长条',zeros()),('上一头时',0),('上一游玩键',mklist()),('起始',0),('跳转',False),('自动',False),('谱面地址','')]],
     on('Play','Initialize',[setg('轨道画布',mklist(*[comp(n) for n in lanes])),setg('当前谱',el('controls_getStartValue')),
@@ -292,7 +316,7 @@ def play():
         setg('过屏时间',item(G('当前谱'),10)),setg('自动',item(G('当前谱'),14)),setg('打击音开启',item(G('当前谱'),11)),
         setg('起始',single('ROUND',mx(0,add(item(G('当前谱'),12),mn(0,G('谱面延迟')))))),setg('跳转',cmp('GT',G('起始'),0)),
         setg('结束时间',add(mn(item(G('当前谱'),7),item(G('当前谱'),13)),mx(0,G('谱面延迟')))),call('准备游玩键'),
-        put('轨道区','Visible',True),put('信息','Height',-1),setg('播放请求',False),meth('音乐','Stop'),meth('练习音乐','Pause'),
+        put('游玩区','Visible',True),put('信息','Height',-1),setg('播放请求',False),meth('音乐','Stop'),meth('练习音乐','Pause'),
         IF(G('跳转'),[IF(AND(eq(get('练习音乐','Source'),''),meth('练习文件','CopyFile',scope('Shared'),G('音乐名'),scope('Private'),'practice_music')),[
             put('练习音乐','Source',meth('练习文件','MakeFullPath',scope('Private'),'practice_music'))]),meth('练习音乐','SeekTo',G('起始'))],
             else_=[put('音乐','Source',G('音乐名'))]),
@@ -322,7 +346,11 @@ def play():
             setl('序号',add(L('序号'),1))])]),
         IF(cmp('GTE',G('用时'),G('结束时间')),[call('完成游玩')])])]),
     proc('推进下一键',[WHILE(AND(cmp('LTE',G('下一键'),G('物量')),NOT(eq(K(G('下一键'),3),0))),[setg('下一键',add(G('下一键'),1))])]),
-    proc('绘图',[setg('画高',get('轨道一','Height')),setg('轨宽',get('轨道一','Width')),IF(AND(cmp('GT',G('轨宽'),18),cmp('GT',G('画高'),32)),[
+    proc('适配轨道',[LET([('宽',single('FLOOR',div(mn(get('游玩区','Width'),get('游玩区','Height')),4)))],[
+        LET([('边',mul(4,L('宽')))],[IF(AND(cmp('GT',L('边'),0),NOT(eq(L('边'),G('边长')))),[
+            setg('边长',L('边')),put('轨道区','Width',L('边')),put('轨道区','Height',L('边')),
+            EACH('画布',G('轨道画布'),[gput(L('画布'),'Canvas','Width',L('宽')),gput(L('画布'),'Canvas','Height',L('边'))])])])])]),
+    proc('绘图',[call('适配轨道'),setg('画高',get('轨道一','Height')),setg('轨宽',get('轨道一','Width')),IF(AND(cmp('GT',G('轨宽'),18),cmp('GT',G('画高'),32)),[
         setg('判定线',mul(G('画高'),0.85)),
         LET([('文字',choose(AND(G('播放请求'),NOT(G('已播放'))),'正在启动音乐',choose(cmp('LT',G('用时'),G('起始')),join('准备 ',single('CEILING',div(sub(G('用时'),G('起始')),-1000))),
             choose(cmp('LT',G('用时'),G('提示截止')),item(mklist('MISS','GOOD','PERFECT'),G('判定')),''))))],[
@@ -371,7 +399,7 @@ def play():
     proc('停止游玩',[call('清空按压'),setg('状态',3),put('时钟','TimerEnabled',False),meth('音乐','Stop'),meth('练习音乐','Pause')]),
     proc('统计',[LET([('总',judged())],[setg('准确率',choose(cmp('GT',L('总'),0),div(add(mul(100,G('完美')),mul(65,G('良好'))),L('总')),100))]),
         put('信息','Text',join('准确率 ',decimal(G('准确率'),2),'%   连击 ',G('连击'),'   最高 ',G('最大连击')))]),
-    proc('完成游玩',[IF(eq(G('状态'),1),[call('停止游玩'),call('统计'),put('轨道区','Visible',False),put('信息','Height',-2),
+    proc('完成游玩',[IF(eq(G('状态'),1),[call('停止游玩'),call('统计'),put('游玩区','Visible',False),put('信息','Height',-2),
         LET([('已结算',judged())],[LET([('评级',choose(AND(cmp('GT',L('已结算'),0),eq(L('已结算'),G('物量')),eq(G('漏击'),0)),
             choose(eq(G('良好'),0),3,2),1))],[
             IF(AND(NOT(eq(G('谱面地址'),'')),G('已播放'),NOT(G('自动')),eq(L('已结算'),length(item(G('当前谱'),8)))),[call('保存成绩',L('评级'))]),

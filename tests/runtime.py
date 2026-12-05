@@ -24,13 +24,14 @@ def same(a,b):
     return a==b
 
 class Runtime:
-    def __init__(self,screen='Screen1',start='',storage=None,aia=None):
+    def __init__(self,screen='Screen1',start='',storage=None,aia=None,platform='Android'):
         with zipfile.ZipFile(aia or AIA) as z:
             name=lambda suffix:next(n for n in z.namelist() if n.endswith('/'+screen+suffix))
             design=json.loads(z.read(name('.scm')).decode().split('$JSON')[1].rsplit('|#',1)[0])
             self.root=ET.fromstring(z.read(name('.bky')))
         for e in self.root.iter():e.tag=e.tag.split('}')[-1]
         self.screen=screen;self.start=start;self.storage={} if storage is None else storage
+        self.platform=platform
         self.now=1_000_000;self.alerts=[];self.reads=[];self.opened=None;self.closed=False
         self.plays=[];self.draws={};self.texts={};self.needs_permission=False;self.pending=None
         self.missing=set();self.music_delay=0;self.music_fail=False;self.music_started=None;self.copies=[]
@@ -44,6 +45,8 @@ class Runtime:
             for k,v in list(c.items()):
                 if v in('True','False'):c[k]=v=='True'
             if t=='Canvas':c.update(Width=90,Height=430,PaintColor=0,LineWidth=1)
+            if t=='Form':c['Platform']=platform
+            if n=='游玩区':c.update(Width=800,Height=360)
             if t=='ListPicker':c.update(Elements=[],SelectionIndex=0)
             if t=='Player':c.setdefault('Source','');c['IsPlaying']=False
             if t=='VideoPlayer':c.update(Source='',Playing=False,Position=0)
@@ -164,6 +167,14 @@ class Runtime:
         if t=='text_join':return ''.join(self.text(x) for x in self.args(b,env,'ADD'))
         if t=='text_trim':return v('TEXT').strip()
         if t=='text_replace_all':return v('TEXT').replace(v('SEGMENT'),v('REPLACEMENT'))
+        if t=='text_split':
+            assert self.f(b,'OP')=='SPLITATFIRST'
+            return v('TEXT').split(v('AT'),1)
+        if t=='text_starts_at':return v('TEXT').find(v('PIECE'))+1
+        if t=='text_length':return len(v('VALUE'))
+        if t=='text_segment':
+            offset=v('START')-1
+            return v('TEXT')[offset:offset+v('LENGTH')]
         if t=='controls_choose':return v('THENRETURN') if v('TEST') else v('ELSERETURN')
         if t=='local_declaration_expression':
             scope=dict(env);i=0
@@ -202,7 +213,12 @@ class Runtime:
             self.storage[a[0]]=copy.deepcopy(a[1]);return
         if t=='Notifier':self.alerts.append(a[0]);return
         if t=='Web':
-            try:return json.JSONDecoder().raw_decode(a[0])[0]
+            try:
+                if self.platform=='Android':return json.JSONDecoder().raw_decode(a[0])[0]
+                def ios_number(n):
+                    value=int(n)
+                    return bool(value) if value in (0,1) else value
+                return json.loads(a[0],parse_int=ios_number)
             except ValueError:self.error(n,'JsonTextDecode','JSON 格式错误');return ''
         if t=='File':
             if name=='CopyFile':self.copies.append(a);return True
