@@ -1,0 +1,809 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<block type="global_declaration" x="40" y="40" id="S0"><field name="NAME">当前谱</field><value name="VALUE">
+<block type="lists_create_with" id="S1"><mutation items="0" /></block></value></block>
+<block type="global_declaration" x="40" y="100" id="S2"><field name="NAME">读取中</field><value name="VALUE">
+<block type="logic_boolean" id="S3"><field name="BOOL">FALSE</field></block></value></block>
+<block type="global_declaration" x="40" y="160" id="S4"><field name="NAME">音乐就绪</field><value name="VALUE">
+<block type="logic_boolean" id="S5"><field name="BOOL">FALSE</field></block></value></block>
+<block type="global_declaration" x="40" y="220" id="S6"><field name="NAME">保存列表</field><value name="VALUE">
+<block type="lists_create_with" id="S7"><mutation items="0" /></block></value></block>
+<block type="global_declaration" x="40" y="280" id="S8"><field name="NAME">谱面地址</field><value name="VALUE">
+<block type="text" id="S9"><field name="TEXT" /></block></value></block>
+<block type="global_declaration" x="40" y="340" id="S10"><field name="NAME">待用音乐</field><value name="VALUE">
+<block type="text" id="S11"><field name="TEXT" /></block></value></block>
+<block type="global_declaration" x="40" y="400" id="S12"><field name="NAME">检查音乐地址</field><value name="VALUE">
+<block type="text" id="S13"><field name="TEXT" /></block></value></block>
+<block type="global_declaration" x="40" y="460" id="S14"><field name="NAME">音乐错误</field><value name="VALUE">
+<block type="math_number" id="S15"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="520" id="S16"><field name="NAME">校准起点</field><value name="VALUE">
+<block type="math_number" id="S17"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="580" id="S18"><field name="NAME">校准上次</field><value name="VALUE">
+<block type="math_number" id="S19"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="640" id="S20"><field name="NAME">校准节拍号</field><value name="VALUE">
+<block type="math_number" id="S21"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="700" id="S22"><field name="NAME">校准打击号</field><value name="VALUE">
+<block type="math_number" id="S23"><field name="NUM">0</field></block></value></block>
+<block type="global_declaration" x="40" y="760" id="S24"><field name="NAME">试听延迟</field><value name="VALUE">
+<block type="math_number" id="S25"><field name="NUM">0</field></block></value></block>
+<block type="procedures_defnoreturn" x="40" y="820" collapsed="true" id="S26"><mutation /><field name="NAME">读取方向</field><statement name="STACK">
+<block type="component_set_get" id="S27"><mutation component_type="Form" set_or_get="set" property_name="ScreenOrientation" is_generic="false" instance_name="Screen1" /><field name="COMPONENT_SELECTOR">Screen1</field><field name="PROP">ScreenOrientation</field><value name="VALUE">
+<block type="component_method" id="S28"><mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="本地记录" /><field name="COMPONENT_SELECTOR">本地记录</field><value name="ARG0">
+<block type="text" id="S29"><field name="TEXT">屏幕方向</field></block></value><value name="ARG1">
+<block type="text" id="S30"><field name="TEXT">user</field></block></value></block></value></block></statement></block>
+<block type="procedures_defnoreturn" x="520" y="40" collapsed="true" id="S31"><mutation><arg name="方向" /></mutation><field name="NAME">设置方向</field><field name="VAR0">方向</field><statement name="STACK">
+<block type="component_method" id="S32"><mutation component_type="TinyDB" method_name="StoreValue" is_generic="false" instance_name="本地记录" /><field name="COMPONENT_SELECTOR">本地记录</field><value name="ARG0">
+<block type="text" id="S33"><field name="TEXT">屏幕方向</field></block></value><value name="ARG1">
+<block type="lexical_variable_get" id="S34"><field name="VAR">方向</field></block></value><next>
+<block type="component_set_get" id="S35"><mutation component_type="Form" set_or_get="set" property_name="ScreenOrientation" is_generic="false" instance_name="Screen1" /><field name="COMPONENT_SELECTOR">Screen1</field><field name="PROP">ScreenOrientation</field><value name="VALUE">
+<block type="lexical_variable_get" id="S36"><field name="VAR">方向</field></block></value></block></next></block></statement></block>
+<block type="component_event" x="520" y="100" collapsed="true" id="S37"><mutation component_type="Button" is_generic="false" instance_name="切换方向" event_name="Click" /><field name="COMPONENT_SELECTOR">切换方向</field><statement name="DO">
+<block type="procedures_callnoreturn" id="S38"><mutation name="设置方向"><arg name="方向" /></mutation><field name="PROCNAME">设置方向</field><value name="ARG0">
+<block type="controls_choose" id="S39"><value name="TEST">
+<block type="math_compare" id="S40"><field name="OP">GT</field><value name="A">
+<block type="component_set_get" id="S41"><mutation component_type="Form" set_or_get="get" property_name="Width" is_generic="false" instance_name="Screen1" /><field name="COMPONENT_SELECTOR">Screen1</field><field name="PROP">Width</field></block></value><value name="B">
+<block type="component_set_get" id="S42"><mutation component_type="Form" set_or_get="get" property_name="Height" is_generic="false" instance_name="Screen1" /><field name="COMPONENT_SELECTOR">Screen1</field><field name="PROP">Height</field></block></value></block></value><value name="THENRETURN">
+<block type="text" id="S43"><field name="TEXT">portrait</field></block></value><value name="ELSERETURN">
+<block type="text" id="S44"><field name="TEXT">landscape</field></block></value></block></value></block></statement></block>
+<block type="component_event" x="520" y="160" collapsed="true" id="S45"><mutation component_type="Button" is_generic="false" instance_name="切换方向" event_name="LongClick" /><field name="COMPONENT_SELECTOR">切换方向</field><statement name="DO">
+<block type="procedures_callnoreturn" id="S46"><mutation name="设置方向"><arg name="方向" /></mutation><field name="PROCNAME">设置方向</field><value name="ARG0">
+<block type="text" id="S47"><field name="TEXT">user</field></block></value><next>
+<block type="component_method" id="S48"><mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="提示" /><field name="COMPONENT_SELECTOR">提示</field><value name="ARG0">
+<block type="text" id="S49"><field name="TEXT">已恢复跟随系统</field></block></value></block></next></block></statement></block>
+<block type="component_event" x="520" y="220" collapsed="true" id="S50"><mutation component_type="Form" is_generic="false" instance_name="Screen1" event_name="Initialize" /><field name="COMPONENT_SELECTOR">Screen1</field><statement name="DO">
+<block type="procedures_callnoreturn" id="S51"><mutation name="读取方向" /><field name="PROCNAME">读取方向</field><next>
+<block type="procedures_callnoreturn" id="S52"><mutation name="刷新保存列表" /><field name="PROCNAME">刷新保存列表</field><next>
+<block type="local_declaration_statement" id="S53"><mutation><localname name="原延迟" /></mutation><field name="VAR0">原延迟</field><value name="DECL0">
+<block type="component_method" id="S54"><mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="本地记录" /><field name="COMPONENT_SELECTOR">本地记录</field><value name="ARG0">
+<block type="text" id="S55"><field name="TEXT">谱面延迟</field></block></value><value name="ARG1">
+<block type="math_number" id="S56"><field name="NUM">0</field></block></value></block></value><statement name="STACK">
+<block type="component_set_get" id="S57"><mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="延迟输入" /><field name="COMPONENT_SELECTOR">延迟输入</field><field name="PROP">Text</field><value name="VALUE">
+<block type="controls_choose" id="S58"><value name="TEST">
+<block type="procedures_callreturn" id="S59"><mutation name="合法延迟"><arg name="值" /></mutation><field name="PROCNAME">合法延迟</field><value name="ARG0">
+<block type="lexical_variable_get" id="S60"><field name="VAR">原延迟</field></block></value></block></value><value name="THENRETURN">
+<block type="lexical_variable_get" id="S61"><field name="VAR">原延迟</field></block></value><value name="ELSERETURN">
+<block type="math_number" id="S62"><field name="NUM">0</field></block></value></block></value></block></statement><next>
+<block type="component_set_get" id="S63"><mutation component_type="CheckBox" set_or_get="set" property_name="Checked" is_generic="false" instance_name="打击音设置" /><field name="COMPONENT_SELECTOR">打击音设置</field><field name="PROP">Checked</field><value name="VALUE">
+<block type="component_method" id="S64"><mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="本地记录" /><field name="COMPONENT_SELECTOR">本地记录</field><value name="ARG0">
+<block type="text" id="S65"><field name="TEXT">打击音效</field></block></value><value name="ARG1">
+<block type="logic_boolean" id="S66"><field name="BOOL">TRUE</field></block></value></block></value></block></next></block></next></block></next></block></statement></block>
+<block type="component_event" x="520" y="280" collapsed="true" id="S67"><mutation component_type="Form" is_generic="false" instance_name="Screen1" event_name="OtherScreenClosed" param_name0="屏幕" param_name1="结果" /><field name="COMPONENT_SELECTOR">Screen1</field><statement name="DO">
+<block type="procedures_callnoreturn" id="S68"><mutation name="读取方向" /><field name="PROCNAME">读取方向</field><next>
+<block type="procedures_callnoreturn" id="S69"><mutation name="刷新保存列表" /><field name="PROCNAME">刷新保存列表</field></block></next></block></statement></block>
+<block type="procedures_defreturn" x="520" y="340" collapsed="true" id="S70"><mutation><arg name="值" /></mutation><field name="NAME">合法延迟</field><field name="VAR0">值</field><value name="RETURN">
+<block type="logic_operation" id="S71"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="math_is_a_number" id="S72"><field name="OP">NUMBER</field><value name="NUM">
+<block type="lexical_variable_get" id="S73"><field name="VAR">值</field></block></value></block></value><value name="B">
+<block type="math_compare" id="S74"><field name="OP">LTE</field><value name="A">
+<block type="math_single" id="S75"><field name="OP">ABS</field><value name="NUM">
+<block type="lexical_variable_get" id="S76"><field name="VAR">值</field></block></value></block></value><value name="B">
+<block type="math_number" id="S77"><field name="NUM">400</field></block></value></block></value></block></value></block>
+<block type="component_event" x="520" y="400" collapsed="true" id="S78"><mutation component_type="Button" is_generic="false" instance_name="开始" event_name="Click" /><field name="COMPONENT_SELECTOR">开始</field><statement name="DO">
+<block type="local_declaration_statement" id="S79"><mutation><localname name="范围" /></mutation><field name="VAR0">范围</field><value name="DECL0">
+<block type="procedures_callreturn" id="S80"><mutation name="练习范围" /><field name="PROCNAME">练习范围</field></block></value><statement name="STACK">
+<block type="controls_if" id="S81"><mutation else="1" /><value name="IF0">
+<block type="logic_operation" id="S82"><mutation items="4" /><field name="OP">AND</field><value name="A">
+<block type="procedures_callreturn" id="S83"><mutation name="合法延迟"><arg name="值" /></mutation><field name="PROCNAME">合法延迟</field><value name="ARG0">
+<block type="component_set_get" id="S84"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="延迟输入" /><field name="COMPONENT_SELECTOR">延迟输入</field><field name="PROP">Text</field></block></value></block></value><value name="B">
+<block type="math_is_a_number" id="S85"><field name="OP">NUMBER</field><value name="NUM">
+<block type="component_set_get" id="S86"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="游玩过屏输入" /><field name="COMPONENT_SELECTOR">游玩过屏输入</field><field name="PROP">Text</field></block></value></block></value><value name="BOOL2">
+<block type="math_compare" id="S87"><field name="OP">GT</field><value name="A">
+<block type="component_set_get" id="S88"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="游玩过屏输入" /><field name="COMPONENT_SELECTOR">游玩过屏输入</field><field name="PROP">Text</field></block></value><value name="B">
+<block type="math_number" id="S89"><field name="NUM">0</field></block></value></block></value><value name="BOOL3">
+<block type="lists_is_list" id="S90"><value name="ITEM">
+<block type="lexical_variable_get" id="S91"><field name="VAR">范围</field></block></value></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="S92"><mutation name="保存延迟" /><field name="PROCNAME">保存延迟</field><next>
+<block type="local_declaration_statement" id="S93"><mutation><localname name="值" /></mutation><field name="VAR0">值</field><value name="DECL0">
+<block type="lists_copy" id="S94"><value name="LIST">
+<block type="lexical_variable_get" id="S95"><field name="VAR">global 当前谱</field></block></value></block></value><statement name="STACK">
+<block type="lists_add_items" id="S96"><mutation items="3" /><value name="LIST">
+<block type="lexical_variable_get" id="S97"><field name="VAR">值</field></block></value><value name="ITEM0">
+<block type="component_set_get" id="S98"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="延迟输入" /><field name="COMPONENT_SELECTOR">延迟输入</field><field name="PROP">Text</field></block></value><value name="ITEM1">
+<block type="component_set_get" id="S99"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="游玩过屏输入" /><field name="COMPONENT_SELECTOR">游玩过屏输入</field><field name="PROP">Text</field></block></value><value name="ITEM2">
+<block type="component_set_get" id="S100"><mutation component_type="CheckBox" set_or_get="get" property_name="Checked" is_generic="false" instance_name="打击音设置" /><field name="COMPONENT_SELECTOR">打击音设置</field><field name="PROP">Checked</field></block></value><next>
+<block type="lists_append_list" id="S101"><value name="LIST0">
+<block type="lexical_variable_get" id="S102"><field name="VAR">值</field></block></value><value name="LIST1">
+<block type="lexical_variable_get" id="S103"><field name="VAR">范围</field></block></value><next>
+<block type="controls_openAnotherScreenWithStartValue" id="S104"><value name="SCREENNAME">
+<block type="text" id="S105"><field name="TEXT">Play</field></block></value><value name="STARTVALUE">
+<block type="lexical_variable_get" id="S106"><field name="VAR">值</field></block></value></block></next></block></next></block></statement></block></next></block></statement><statement name="ELSE">
+<block type="component_method" id="S107"><mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="提示" /><field name="COMPONENT_SELECTOR">提示</field><value name="ARG0">
+<block type="text" id="S108"><field name="TEXT">延迟须在 -400～400ms，过屏时间须大于 0ms，练习结束时间须晚于开始时间</field></block></value></block></statement></block></statement></block></statement></block>
+<block type="procedures_defreturn" x="520" y="460" collapsed="true" id="S109"><mutation /><field name="NAME">练习范围</field><value name="RETURN">
+<block type="local_declaration_expression" id="S110"><mutation><localname name="始" /><localname name="终" /></mutation><field name="VAR0">始</field><field name="VAR1">终</field><value name="DECL0">
+<block type="controls_choose" id="S111"><value name="TEST">
+<block type="math_compare" id="S112"><field name="OP">EQ</field><value name="A">
+<block type="text_trim" id="S113"><value name="TEXT">
+<block type="component_set_get" id="S114"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="练习开始" /><field name="COMPONENT_SELECTOR">练习开始</field><field name="PROP">Text</field></block></value></block></value><value name="B">
+<block type="text" id="S115"><field name="TEXT" /></block></value></block></value><value name="THENRETURN">
+<block type="math_number" id="S116"><field name="NUM">0</field></block></value><value name="ELSERETURN">
+<block type="component_set_get" id="S117"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="练习开始" /><field name="COMPONENT_SELECTOR">练习开始</field><field name="PROP">Text</field></block></value></block></value><value name="DECL1">
+<block type="controls_choose" id="S118"><value name="TEST">
+<block type="math_compare" id="S119"><field name="OP">EQ</field><value name="A">
+<block type="text_trim" id="S120"><value name="TEXT">
+<block type="component_set_get" id="S121"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="练习结束" /><field name="COMPONENT_SELECTOR">练习结束</field><field name="PROP">Text</field></block></value></block></value><value name="B">
+<block type="text" id="S122"><field name="TEXT" /></block></value></block></value><value name="THENRETURN">
+<block type="math_division" id="S123"><value name="A">
+<block type="lists_select_item" id="S124"><value name="LIST">
+<block type="lexical_variable_get" id="S125"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="S126"><field name="NUM">7</field></block></value></block></value><value name="B">
+<block type="math_number" id="S127"><field name="NUM">1000</field></block></value></block></value><value name="ELSERETURN">
+<block type="component_set_get" id="S128"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="练习结束" /><field name="COMPONENT_SELECTOR">练习结束</field><field name="PROP">Text</field></block></value></block></value><value name="RETURN">
+<block type="controls_choose" id="S129"><value name="TEST">
+<block type="component_set_get" id="S130"><mutation component_type="CheckBox" set_or_get="get" property_name="Checked" is_generic="false" instance_name="练习设置" /><field name="COMPONENT_SELECTOR">练习设置</field><field name="PROP">Checked</field></block></value><value name="THENRETURN">
+<block type="controls_choose" id="S131"><value name="TEST">
+<block type="logic_operation" id="S132"><mutation items="4" /><field name="OP">AND</field><value name="A">
+<block type="math_is_a_number" id="S133"><field name="OP">NUMBER</field><value name="NUM">
+<block type="lexical_variable_get" id="S134"><field name="VAR">始</field></block></value></block></value><value name="B">
+<block type="math_is_a_number" id="S135"><field name="OP">NUMBER</field><value name="NUM">
+<block type="lexical_variable_get" id="S136"><field name="VAR">终</field></block></value></block></value><value name="BOOL2">
+<block type="math_compare" id="S137"><field name="OP">GTE</field><value name="A">
+<block type="lexical_variable_get" id="S138"><field name="VAR">始</field></block></value><value name="B">
+<block type="math_number" id="S139"><field name="NUM">0</field></block></value></block></value><value name="BOOL3">
+<block type="math_compare" id="S140"><field name="OP">GT</field><value name="A">
+<block type="lexical_variable_get" id="S141"><field name="VAR">终</field></block></value><value name="B">
+<block type="lexical_variable_get" id="S142"><field name="VAR">始</field></block></value></block></value></block></value><value name="THENRETURN">
+<block type="lists_create_with" id="S143"><mutation items="4" /><value name="ADD0">
+<block type="math_multiply" id="S144"><mutation items="2" /><value name="NUM0">
+<block type="math_number" id="S145"><field name="NUM">1000</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="S146"><field name="VAR">始</field></block></value></block></value><value name="ADD1">
+<block type="math_multiply" id="S147"><mutation items="2" /><value name="NUM0">
+<block type="math_number" id="S148"><field name="NUM">1000</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="S149"><field name="VAR">终</field></block></value></block></value><value name="ADD2">
+<block type="component_set_get" id="S150"><mutation component_type="CheckBox" set_or_get="get" property_name="Checked" is_generic="false" instance_name="自动播放" /><field name="COMPONENT_SELECTOR">自动播放</field><field name="PROP">Checked</field></block></value><value name="ADD3">
+<block type="text" id="S151"><field name="TEXT" /></block></value></block></value><value name="ELSERETURN">
+<block type="text" id="S152"><field name="TEXT" /></block></value></block></value><value name="ELSERETURN">
+<block type="lists_create_with" id="S153"><mutation items="4" /><value name="ADD0">
+<block type="math_number" id="S154"><field name="NUM">0</field></block></value><value name="ADD1">
+<block type="lists_select_item" id="S155"><value name="LIST">
+<block type="lexical_variable_get" id="S156"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="S157"><field name="NUM">7</field></block></value></block></value><value name="ADD2">
+<block type="logic_boolean" id="S158"><field name="BOOL">FALSE</field></block></value><value name="ADD3">
+<block type="lexical_variable_get" id="S159"><field name="VAR">global 谱面地址</field></block></value></block></value></block></value></block></value></block>
+<block type="component_event" x="520" y="520" collapsed="true" id="S160"><mutation component_type="CheckBox" is_generic="false" instance_name="练习设置" event_name="Changed" /><field name="COMPONENT_SELECTOR">练习设置</field><statement name="DO">
+<block type="component_set_get" id="S161"><mutation component_type="VerticalArrangement" set_or_get="set" property_name="Visible" is_generic="false" instance_name="练习区" /><field name="COMPONENT_SELECTOR">练习区</field><field name="PROP">Visible</field><value name="VALUE">
+<block type="component_set_get" id="S162"><mutation component_type="CheckBox" set_or_get="get" property_name="Checked" is_generic="false" instance_name="练习设置" /><field name="COMPONENT_SELECTOR">练习设置</field><field name="PROP">Checked</field></block></value></block></statement></block>
+<block type="procedures_defnoreturn" x="520" y="580" collapsed="true" id="S163"><mutation /><field name="NAME">保存延迟</field><statement name="STACK">
+<block type="controls_if" id="S164"><value name="IF0">
+<block type="procedures_callreturn" id="S165"><mutation name="合法延迟"><arg name="值" /></mutation><field name="PROCNAME">合法延迟</field><value name="ARG0">
+<block type="component_set_get" id="S166"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="延迟输入" /><field name="COMPONENT_SELECTOR">延迟输入</field><field name="PROP">Text</field></block></value></block></value><statement name="DO0">
+<block type="component_method" id="S167"><mutation component_type="TinyDB" method_name="StoreValue" is_generic="false" instance_name="本地记录" /><field name="COMPONENT_SELECTOR">本地记录</field><value name="ARG0">
+<block type="text" id="S168"><field name="TEXT">谱面延迟</field></block></value><value name="ARG1">
+<block type="component_set_get" id="S169"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="延迟输入" /><field name="COMPONENT_SELECTOR">延迟输入</field><field name="PROP">Text</field></block></value></block></statement></block></statement></block>
+<block type="component_event" x="520" y="640" collapsed="true" id="S170"><mutation component_type="TextBox" is_generic="false" instance_name="延迟输入" event_name="LostFocus" /><field name="COMPONENT_SELECTOR">延迟输入</field><statement name="DO">
+<block type="procedures_callnoreturn" id="S171"><mutation name="保存延迟" /><field name="PROCNAME">保存延迟</field></block></statement></block>
+<block type="component_event" x="520" y="700" collapsed="true" id="S172"><mutation component_type="CheckBox" is_generic="false" instance_name="打击音设置" event_name="Changed" /><field name="COMPONENT_SELECTOR">打击音设置</field><statement name="DO">
+<block type="component_method" id="S173"><mutation component_type="TinyDB" method_name="StoreValue" is_generic="false" instance_name="本地记录" /><field name="COMPONENT_SELECTOR">本地记录</field><value name="ARG0">
+<block type="text" id="S174"><field name="TEXT">打击音效</field></block></value><value name="ARG1">
+<block type="component_set_get" id="S175"><mutation component_type="CheckBox" set_or_get="get" property_name="Checked" is_generic="false" instance_name="打击音设置" /><field name="COMPONENT_SELECTOR">打击音设置</field><field name="PROP">Checked</field></block></value></block></statement></block>
+<block type="procedures_defnoreturn" x="520" y="760" collapsed="true" id="S176"><mutation /><field name="NAME">刷新入口</field><statement name="STACK">
+<block type="local_declaration_statement" id="S177"><mutation><localname name="空闲" /></mutation><field name="VAR0">空闲</field><value name="DECL0">
+<block type="logic_negate" id="S178"><value name="BOOL">
+<block type="logic_operation" id="S179"><mutation items="2" /><field name="OP">OR</field><value name="A">
+<block type="lexical_variable_get" id="S180"><field name="VAR">global 读取中</field></block></value><value name="B">
+<block type="component_set_get" id="S181"><mutation component_type="Clock" set_or_get="get" property_name="TimerEnabled" is_generic="false" instance_name="音乐检查时钟" /><field name="COMPONENT_SELECTOR">音乐检查时钟</field><field name="PROP">TimerEnabled</field></block></value></block></value></block></value><statement name="STACK">
+<block type="component_set_get" id="S182"><mutation component_type="FilePicker" set_or_get="set" property_name="Enabled" is_generic="false" instance_name="选谱" /><field name="COMPONENT_SELECTOR">选谱</field><field name="PROP">Enabled</field><value name="VALUE">
+<block type="lexical_variable_get" id="S183"><field name="VAR">空闲</field></block></value><next>
+<block type="component_set_get" id="S184"><mutation component_type="ListPicker" set_or_get="set" property_name="Enabled" is_generic="false" instance_name="保存谱面" /><field name="COMPONENT_SELECTOR">保存谱面</field><field name="PROP">Enabled</field><value name="VALUE">
+<block type="lexical_variable_get" id="S185"><field name="VAR">空闲</field></block></value><next>
+<block type="component_set_get" id="S186"><mutation component_type="FilePicker" set_or_get="set" property_name="Enabled" is_generic="false" instance_name="选音乐" /><field name="COMPONENT_SELECTOR">选音乐</field><field name="PROP">Enabled</field><value name="VALUE">
+<block type="logic_operation" id="S187"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="S188"><field name="OP">EQ</field><value name="A">
+<block type="lists_length" id="S189"><value name="LIST">
+<block type="lexical_variable_get" id="S190"><field name="VAR">global 当前谱</field></block></value></block></value><value name="B">
+<block type="math_number" id="S191"><field name="NUM">8</field></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="S192"><field name="VAR">空闲</field></block></value></block></value><next>
+<block type="component_set_get" id="S193"><mutation component_type="Button" set_or_get="set" property_name="Enabled" is_generic="false" instance_name="开始" /><field name="COMPONENT_SELECTOR">开始</field><field name="PROP">Enabled</field><value name="VALUE">
+<block type="logic_operation" id="S194"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="lexical_variable_get" id="S195"><field name="VAR">global 音乐就绪</field></block></value><value name="B">
+<block type="lexical_variable_get" id="S196"><field name="VAR">空闲</field></block></value></block></value></block></next></block></next></block></next></block></statement></block></statement></block>
+<block type="procedures_defnoreturn" x="520" y="820" collapsed="true" id="S197"><mutation><arg name="文本" /></mutation><field name="NAME">提示问题</field><field name="VAR0">文本</field><statement name="STACK">
+<block type="component_set_get" id="S198"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="读取状态" /><field name="COMPONENT_SELECTOR">读取状态</field><field name="PROP">Text</field><value name="VALUE">
+<block type="lexical_variable_get" id="S199"><field name="VAR">文本</field></block></value><next>
+<block type="component_method" id="S200"><mutation component_type="Notifier" method_name="ShowAlert" is_generic="false" instance_name="提示" /><field name="COMPONENT_SELECTOR">提示</field><value name="ARG0">
+<block type="lexical_variable_get" id="S201"><field name="VAR">文本</field></block></value><next>
+<block type="procedures_callnoreturn" id="S202"><mutation name="刷新入口" /><field name="PROCNAME">刷新入口</field></block></next></block></next></block></statement></block>
+<block type="component_event" x="1000" y="40" collapsed="true" id="S203"><mutation component_type="FilePicker" is_generic="false" instance_name="选谱" event_name="AfterPicking" /><field name="COMPONENT_SELECTOR">选谱</field><statement name="DO">
+<block type="controls_if" id="S204"><value name="IF0">
+<block type="math_compare" id="S205"><field name="OP">NEQ</field><value name="A">
+<block type="component_set_get" id="S206"><mutation component_type="FilePicker" set_or_get="get" property_name="Selection" is_generic="false" instance_name="选谱" /><field name="COMPONENT_SELECTOR">选谱</field><field name="PROP">Selection</field></block></value><value name="B">
+<block type="text" id="S207"><field name="TEXT" /></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="S208"><mutation name="读取本地谱"><arg name="地址" /><arg name="音乐" /></mutation><field name="PROCNAME">读取本地谱</field><value name="ARG0">
+<block type="component_set_get" id="S209"><mutation component_type="FilePicker" set_or_get="get" property_name="Selection" is_generic="false" instance_name="选谱" /><field name="COMPONENT_SELECTOR">选谱</field><field name="PROP">Selection</field></block></value><value name="ARG1">
+<block type="text" id="S210"><field name="TEXT" /></block></value></block></statement></block></statement></block>
+<block type="component_event" x="1000" y="100" collapsed="true" id="S211"><mutation component_type="ListPicker" is_generic="false" instance_name="保存谱面" event_name="AfterPicking" /><field name="COMPONENT_SELECTOR">保存谱面</field><statement name="DO">
+<block type="local_declaration_statement" id="S212"><mutation><localname name="序号" /></mutation><field name="VAR0">序号</field><value name="DECL0">
+<block type="lists_position_in" id="S213"><value name="ITEM">
+<block type="component_set_get" id="S214"><mutation component_type="ListPicker" set_or_get="get" property_name="Selection" is_generic="false" instance_name="保存谱面" /><field name="COMPONENT_SELECTOR">保存谱面</field><field name="PROP">Selection</field></block></value><value name="LIST">
+<block type="component_set_get" id="S215"><mutation component_type="ListPicker" set_or_get="get" property_name="Elements" is_generic="false" instance_name="保存谱面" /><field name="COMPONENT_SELECTOR">保存谱面</field><field name="PROP">Elements</field></block></value></block></value><statement name="STACK">
+<block type="controls_if" id="S216"><value name="IF0">
+<block type="math_compare" id="S217"><field name="OP">GT</field><value name="A">
+<block type="lexical_variable_get" id="S218"><field name="VAR">序号</field></block></value><value name="B">
+<block type="math_number" id="S219"><field name="NUM">0</field></block></value></block></value><statement name="DO0">
+<block type="local_declaration_statement" id="S220"><mutation><localname name="记录" /></mutation><field name="VAR0">记录</field><value name="DECL0">
+<block type="lists_select_item" id="S221"><value name="LIST">
+<block type="lexical_variable_get" id="S222"><field name="VAR">global 保存列表</field></block></value><value name="NUM">
+<block type="lexical_variable_get" id="S223"><field name="VAR">序号</field></block></value></block></value><statement name="STACK">
+<block type="procedures_callnoreturn" id="S224"><mutation name="读取本地谱"><arg name="地址" /><arg name="音乐" /></mutation><field name="PROCNAME">读取本地谱</field><value name="ARG0">
+<block type="lists_select_item" id="S225"><value name="LIST">
+<block type="lexical_variable_get" id="S226"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="S227"><field name="NUM">2</field></block></value></block></value><value name="ARG1">
+<block type="lists_select_item" id="S228"><value name="LIST">
+<block type="lexical_variable_get" id="S229"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="S230"><field name="NUM">3</field></block></value></block></value></block></statement></block></statement></block></statement></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="160" collapsed="true" id="S231"><mutation><arg name="地址" /><arg name="音乐" /></mutation><field name="NAME">读取本地谱</field><field name="VAR0">地址</field><field name="VAR1">音乐</field><statement name="STACK">
+<block type="lexical_variable_set" id="S232"><field name="VAR">global 谱面地址</field><value name="VALUE">
+<block type="lexical_variable_get" id="S233"><field name="VAR">地址</field></block></value><next>
+<block type="lexical_variable_set" id="S234"><field name="VAR">global 待用音乐</field><value name="VALUE">
+<block type="lexical_variable_get" id="S235"><field name="VAR">音乐</field></block></value><next>
+<block type="lexical_variable_set" id="S236"><field name="VAR">global 读取中</field><value name="VALUE">
+<block type="logic_boolean" id="S237"><field name="BOOL">TRUE</field></block></value><next>
+<block type="lexical_variable_set" id="S238"><field name="VAR">global 音乐就绪</field><value name="VALUE">
+<block type="logic_boolean" id="S239"><field name="BOOL">FALSE</field></block></value><next>
+<block type="lexical_variable_set" id="S240"><field name="VAR">global 当前谱</field><value name="VALUE">
+<block type="lists_create_with" id="S241"><mutation items="0" /></block></value><next>
+<block type="component_set_get" id="S242"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="当前谱名" /><field name="COMPONENT_SELECTOR">当前谱名</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text" id="S243"><field name="TEXT">正在读取谱面</field></block></value><next>
+<block type="component_set_get" id="S244"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="读取状态" /><field name="COMPONENT_SELECTOR">读取状态</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text" id="S245"><field name="TEXT">正在读取谱面源文件</field></block></value><next>
+<block type="procedures_callnoreturn" id="S246"><mutation name="刷新入口" /><field name="PROCNAME">刷新入口</field><next>
+<block type="component_method" id="S247"><mutation component_type="File" method_name="ReadFrom" is_generic="false" instance_name="谱面文件" /><field name="COMPONENT_SELECTOR">谱面文件</field><value name="ARG0">
+<block type="lexical_variable_get" id="S248"><field name="VAR">地址</field></block></value></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></statement></block>
+<block type="component_event" x="1000" y="220" collapsed="true" id="S249"><mutation component_type="File" is_generic="false" instance_name="谱面文件" event_name="GotText" param_name0="内容" /><field name="COMPONENT_SELECTOR">谱面文件</field><statement name="DO">
+<block type="lexical_variable_set" id="S250"><field name="VAR">global 读取中</field><value name="VALUE">
+<block type="logic_boolean" id="S251"><field name="BOOL">FALSE</field></block></value><next>
+<block type="local_declaration_statement" id="S252"><mutation><localname name="数据" /></mutation><field name="VAR0">数据</field><value name="DECL0">
+<block type="component_method" id="S253"><mutation component_type="Web" method_name="JsonTextDecode" is_generic="false" instance_name="文本转换" /><field name="COMPONENT_SELECTOR">文本转换</field><value name="ARG0">
+<block type="text_trim" id="S254"><value name="TEXT">
+<block type="text_replace_all" id="S255"><value name="TEXT">
+<block type="lists_select_item" id="S256"><value name="LIST">
+<block type="text_split" id="S257"><mutation mode="SPLITATFIRST" /><field name="OP">SPLITATFIRST</field><value name="TEXT">
+<block type="lexical_variable_get" id="S258"><field name="VAR">内容</field></block></value><value name="AT">
+<block type="text" id="S259"><field name="TEXT">
+//tags:</field></block></value></block></value><value name="NUM">
+<block type="math_number" id="S260"><field name="NUM">1</field></block></value></block></value><value name="SEGMENT">
+<block type="text" id="S261"><field name="TEXT">﻿</field></block></value><value name="REPLACEMENT">
+<block type="text" id="S262"><field name="TEXT" /></block></value></block></value></block></value></block></value><statement name="STACK">
+<block type="local_declaration_statement" id="S263"><mutation><localname name="问题" /></mutation><field name="VAR0">问题</field><value name="DECL0">
+<block type="procedures_callreturn" id="S264"><mutation name="检查谱面"><arg name="数据" /></mutation><field name="PROCNAME">检查谱面</field><value name="ARG0">
+<block type="lexical_variable_get" id="S265"><field name="VAR">数据</field></block></value></block></value><statement name="STACK">
+<block type="controls_if" id="S266"><mutation else="1" /><value name="IF0">
+<block type="math_compare" id="S267"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="S268"><field name="VAR">问题</field></block></value><value name="B">
+<block type="text" id="S269"><field name="TEXT" /></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="S270"><field name="VAR">global 当前谱</field><value name="VALUE">
+<block type="lexical_variable_get" id="S271"><field name="VAR">数据</field></block></value><next>
+<block type="component_set_get" id="S272"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="当前谱名" /><field name="COMPONENT_SELECTOR">当前谱名</field><field name="PROP">Text</field><value name="VALUE">
+<block type="lists_select_item" id="S273"><value name="LIST">
+<block type="lexical_variable_get" id="S274"><field name="VAR">数据</field></block></value><value name="NUM">
+<block type="math_number" id="S275"><field name="NUM">1</field></block></value></block></value><next>
+<block type="component_set_get" id="S276"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="读取状态" /><field name="COMPONENT_SELECTOR">读取状态</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text" id="S277"><field name="TEXT">已读取谱面：请选择对应的本地音乐</field></block></value><next>
+<block type="controls_if" id="S278"><mutation else="1" /><value name="IF0">
+<block type="math_compare" id="S279"><field name="OP">NEQ</field><value name="A">
+<block type="lexical_variable_get" id="S280"><field name="VAR">global 待用音乐</field></block></value><value name="B">
+<block type="text" id="S281"><field name="TEXT" /></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="S282"><mutation name="连接音乐"><arg name="地址" /></mutation><field name="PROCNAME">连接音乐</field><value name="ARG0">
+<block type="lexical_variable_get" id="S283"><field name="VAR">global 待用音乐</field></block></value></block></statement><statement name="ELSE">
+<block type="procedures_callnoreturn" id="S284"><mutation name="刷新入口" /><field name="PROCNAME">刷新入口</field></block></statement></block></next></block></next></block></next></block></statement><statement name="ELSE">
+<block type="component_set_get" id="S285"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="当前谱名" /><field name="COMPONENT_SELECTOR">当前谱名</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text" id="S286"><field name="TEXT">尚未选择谱面</field></block></value><next>
+<block type="procedures_callnoreturn" id="S287"><mutation name="提示问题"><arg name="文本" /></mutation><field name="PROCNAME">提示问题</field><value name="ARG0">
+<block type="lexical_variable_get" id="S288"><field name="VAR">问题</field></block></value></block></next></block></statement></block></statement></block></statement></block></next></block></statement></block>
+<block type="procedures_defreturn" x="1000" y="280" collapsed="true" id="S289"><mutation><arg name="数据" /></mutation><field name="NAME">检查谱面</field><field name="VAR0">数据</field><value name="RETURN">
+<block type="controls_choose" id="S290"><value name="TEST">
+<block type="logic_operation" id="S291"><mutation items="6" /><field name="OP">AND</field><value name="A">
+<block type="lists_is_list" id="S292"><value name="ITEM">
+<block type="lexical_variable_get" id="S293"><field name="VAR">数据</field></block></value></block></value><value name="B">
+<block type="math_compare" id="S294"><field name="OP">EQ</field><value name="A">
+<block type="lists_length" id="S295"><value name="LIST">
+<block type="lexical_variable_get" id="S296"><field name="VAR">数据</field></block></value></block></value><value name="B">
+<block type="math_number" id="S297"><field name="NUM">8</field></block></value></block></value><value name="BOOL2">
+<block type="text_is_string" id="S298"><value name="ITEM">
+<block type="lists_select_item" id="S299"><value name="LIST">
+<block type="lexical_variable_get" id="S300"><field name="VAR">数据</field></block></value><value name="NUM">
+<block type="math_number" id="S301"><field name="NUM">1</field></block></value></block></value></block></value><value name="BOOL3">
+<block type="math_is_a_number" id="S302"><field name="OP">NUMBER</field><value name="NUM">
+<block type="lists_select_item" id="S303"><value name="LIST">
+<block type="lexical_variable_get" id="S304"><field name="VAR">数据</field></block></value><value name="NUM">
+<block type="math_number" id="S305"><field name="NUM">7</field></block></value></block></value></block></value><value name="BOOL4">
+<block type="lists_is_list" id="S306"><value name="ITEM">
+<block type="lists_select_item" id="S307"><value name="LIST">
+<block type="lexical_variable_get" id="S308"><field name="VAR">数据</field></block></value><value name="NUM">
+<block type="math_number" id="S309"><field name="NUM">8</field></block></value></block></value></block></value><value name="BOOL5">
+<block type="math_compare" id="S310"><field name="OP">GT</field><value name="A">
+<block type="lists_length" id="S311"><value name="LIST">
+<block type="lists_select_item" id="S312"><value name="LIST">
+<block type="lexical_variable_get" id="S313"><field name="VAR">数据</field></block></value><value name="NUM">
+<block type="math_number" id="S314"><field name="NUM">8</field></block></value></block></value></block></value><value name="B">
+<block type="math_number" id="S315"><field name="NUM">0</field></block></value></block></value></block></value><value name="THENRETURN">
+<block type="local_declaration_expression" id="S316"><mutation><localname name="上尾" /><localname name="前时" /><localname name="序号" /><localname name="问题" /></mutation><field name="VAR0">上尾</field><field name="VAR1">前时</field><field name="VAR2">序号</field><field name="VAR3">问题</field><value name="DECL0">
+<block type="lists_create_with" id="S317"><mutation items="4" /><value name="ADD0">
+<block type="math_number" id="S318"><field name="NUM">-1</field></block></value><value name="ADD1">
+<block type="math_number" id="S319"><field name="NUM">-1</field></block></value><value name="ADD2">
+<block type="math_number" id="S320"><field name="NUM">-1</field></block></value><value name="ADD3">
+<block type="math_number" id="S321"><field name="NUM">-1</field></block></value></block></value><value name="DECL1">
+<block type="math_number" id="S322"><field name="NUM">-1</field></block></value><value name="DECL2">
+<block type="math_number" id="S323"><field name="NUM">0</field></block></value><value name="DECL3">
+<block type="text" id="S324"><field name="TEXT" /></block></value><value name="RETURN">
+<block type="controls_do_then_return" id="S325"><value name="VALUE">
+<block type="lexical_variable_get" id="S326"><field name="VAR">问题</field></block></value><statement name="STM">
+<block type="controls_forEach" id="S327"><field name="VAR">音符</field><value name="LIST">
+<block type="lists_select_item" id="S328"><value name="LIST">
+<block type="lexical_variable_get" id="S329"><field name="VAR">数据</field></block></value><value name="NUM">
+<block type="math_number" id="S330"><field name="NUM">8</field></block></value></block></value><statement name="DO">
+<block type="lexical_variable_set" id="S331"><field name="VAR">序号</field><value name="VALUE">
+<block type="math_add" id="S332"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="S333"><field name="VAR">序号</field></block></value><value name="NUM1">
+<block type="math_number" id="S334"><field name="NUM">1</field></block></value></block></value><next>
+<block type="controls_if" id="S335"><mutation else="1" /><value name="IF0">
+<block type="procedures_callreturn" id="S336"><mutation name="合法音符"><arg name="音符" /><arg name="上尾" /><arg name="前时" /></mutation><field name="PROCNAME">合法音符</field><value name="ARG0">
+<block type="lexical_variable_get" id="S337"><field name="VAR">音符</field></block></value><value name="ARG1">
+<block type="lexical_variable_get" id="S338"><field name="VAR">上尾</field></block></value><value name="ARG2">
+<block type="lexical_variable_get" id="S339"><field name="VAR">前时</field></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="S340"><field name="VAR">前时</field><value name="VALUE">
+<block type="lists_select_item" id="S341"><value name="LIST">
+<block type="lexical_variable_get" id="S342"><field name="VAR">音符</field></block></value><value name="NUM">
+<block type="math_number" id="S343"><field name="NUM">2</field></block></value></block></value><next>
+<block type="lists_replace_item" id="S344"><value name="LIST">
+<block type="lexical_variable_get" id="S345"><field name="VAR">上尾</field></block></value><value name="NUM">
+<block type="lists_select_item" id="S346"><value name="LIST">
+<block type="lexical_variable_get" id="S347"><field name="VAR">音符</field></block></value><value name="NUM">
+<block type="math_number" id="S348"><field name="NUM">1</field></block></value></block></value><value name="ITEM">
+<block type="lists_select_item" id="S349"><value name="LIST">
+<block type="lexical_variable_get" id="S350"><field name="VAR">音符</field></block></value><value name="NUM">
+<block type="lists_length" id="S351"><value name="LIST">
+<block type="lexical_variable_get" id="S352"><field name="VAR">音符</field></block></value></block></value></block></value></block></next></block></statement><statement name="ELSE">
+<block type="lexical_variable_set" id="S353"><field name="VAR">问题</field><value name="VALUE">
+<block type="text_join" id="S354"><mutation items="3" /><value name="ADD0">
+<block type="text" id="S355"><field name="TEXT">第 </field></block></value><value name="ADD1">
+<block type="lexical_variable_get" id="S356"><field name="VAR">序号</field></block></value><value name="ADD2">
+<block type="text" id="S357"><field name="TEXT"> 个音符格式、时间或同轨占用不正确</field></block></value></block></value><next>
+<block type="controls_break" id="S358" /></next></block></statement></block></next></block></statement></block></statement></block></value></block></value><value name="ELSERETURN">
+<block type="text" id="S359"><field name="TEXT">谱面必须为合法八项列表</field></block></value></block></value></block>
+<block type="procedures_defreturn" x="1000" y="340" collapsed="true" id="S360"><mutation><arg name="音符" /><arg name="上尾" /><arg name="前时" /></mutation><field name="NAME">合法音符</field><field name="VAR0">音符</field><field name="VAR1">上尾</field><field name="VAR2">前时</field><value name="RETURN">
+<block type="logic_operation" id="S361"><mutation items="3" /><field name="OP">AND</field><value name="A">
+<block type="lists_is_list" id="S362"><value name="ITEM">
+<block type="lexical_variable_get" id="S363"><field name="VAR">音符</field></block></value></block></value><value name="B">
+<block type="lists_is_in" id="S364"><value name="LIST">
+<block type="lists_create_with" id="S365"><mutation items="2" /><value name="ADD0">
+<block type="math_number" id="S366"><field name="NUM">2</field></block></value><value name="ADD1">
+<block type="math_number" id="S367"><field name="NUM">3</field></block></value></block></value><value name="ITEM">
+<block type="lists_length" id="S368"><value name="LIST">
+<block type="lexical_variable_get" id="S369"><field name="VAR">音符</field></block></value></block></value></block></value><value name="BOOL2">
+<block type="local_declaration_expression" id="S370"><mutation><localname name="轨" /><localname name="头" /><localname name="尾" /></mutation><field name="VAR0">轨</field><field name="VAR1">头</field><field name="VAR2">尾</field><value name="DECL0">
+<block type="lists_select_item" id="S371"><value name="LIST">
+<block type="lexical_variable_get" id="S372"><field name="VAR">音符</field></block></value><value name="NUM">
+<block type="math_number" id="S373"><field name="NUM">1</field></block></value></block></value><value name="DECL1">
+<block type="lists_select_item" id="S374"><value name="LIST">
+<block type="lexical_variable_get" id="S375"><field name="VAR">音符</field></block></value><value name="NUM">
+<block type="math_number" id="S376"><field name="NUM">2</field></block></value></block></value><value name="DECL2">
+<block type="lists_select_item" id="S377"><value name="LIST">
+<block type="lexical_variable_get" id="S378"><field name="VAR">音符</field></block></value><value name="NUM">
+<block type="lists_length" id="S379"><value name="LIST">
+<block type="lexical_variable_get" id="S380"><field name="VAR">音符</field></block></value></block></value></block></value><value name="RETURN">
+<block type="logic_operation" id="S381"><mutation items="6" /><field name="OP">AND</field><value name="A">
+<block type="lists_is_in" id="S382"><value name="LIST">
+<block type="lists_create_with" id="S383"><mutation items="4" /><value name="ADD0">
+<block type="math_number" id="S384"><field name="NUM">1</field></block></value><value name="ADD1">
+<block type="math_number" id="S385"><field name="NUM">2</field></block></value><value name="ADD2">
+<block type="math_number" id="S386"><field name="NUM">3</field></block></value><value name="ADD3">
+<block type="math_number" id="S387"><field name="NUM">4</field></block></value></block></value><value name="ITEM">
+<block type="lexical_variable_get" id="S388"><field name="VAR">轨</field></block></value></block></value><value name="B">
+<block type="math_is_a_number" id="S389"><field name="OP">NUMBER</field><value name="NUM">
+<block type="lexical_variable_get" id="S390"><field name="VAR">头</field></block></value></block></value><value name="BOOL2">
+<block type="math_is_a_number" id="S391"><field name="OP">NUMBER</field><value name="NUM">
+<block type="lexical_variable_get" id="S392"><field name="VAR">尾</field></block></value></block></value><value name="BOOL3">
+<block type="math_compare" id="S393"><field name="OP">GTE</field><value name="A">
+<block type="lexical_variable_get" id="S394"><field name="VAR">头</field></block></value><value name="B">
+<block type="lexical_variable_get" id="S395"><field name="VAR">前时</field></block></value></block></value><value name="BOOL4">
+<block type="math_compare" id="S396"><field name="OP">GT</field><value name="A">
+<block type="lexical_variable_get" id="S397"><field name="VAR">头</field></block></value><value name="B">
+<block type="lists_select_item" id="S398"><value name="LIST">
+<block type="lexical_variable_get" id="S399"><field name="VAR">上尾</field></block></value><value name="NUM">
+<block type="lexical_variable_get" id="S400"><field name="VAR">轨</field></block></value></block></value></block></value><value name="BOOL5">
+<block type="logic_operation" id="S401"><mutation items="2" /><field name="OP">OR</field><value name="A">
+<block type="math_compare" id="S402"><field name="OP">EQ</field><value name="A">
+<block type="lists_length" id="S403"><value name="LIST">
+<block type="lexical_variable_get" id="S404"><field name="VAR">音符</field></block></value></block></value><value name="B">
+<block type="math_number" id="S405"><field name="NUM">2</field></block></value></block></value><value name="B">
+<block type="math_compare" id="S406"><field name="OP">GT</field><value name="A">
+<block type="lexical_variable_get" id="S407"><field name="VAR">尾</field></block></value><value name="B">
+<block type="lexical_variable_get" id="S408"><field name="VAR">头</field></block></value></block></value></block></value></block></value></block></value></block></value></block>
+<block type="component_event" x="1000" y="400" collapsed="true" id="S409"><mutation component_type="FilePicker" is_generic="false" instance_name="选音乐" event_name="AfterPicking" /><field name="COMPONENT_SELECTOR">选音乐</field><statement name="DO">
+<block type="controls_if" id="S410"><value name="IF0">
+<block type="math_compare" id="S411"><field name="OP">NEQ</field><value name="A">
+<block type="component_set_get" id="S412"><mutation component_type="FilePicker" set_or_get="get" property_name="Selection" is_generic="false" instance_name="选音乐" /><field name="COMPONENT_SELECTOR">选音乐</field><field name="PROP">Selection</field></block></value><value name="B">
+<block type="text" id="S413"><field name="TEXT" /></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="S414"><mutation name="连接音乐"><arg name="地址" /></mutation><field name="PROCNAME">连接音乐</field><value name="ARG0">
+<block type="component_set_get" id="S415"><mutation component_type="FilePicker" set_or_get="get" property_name="Selection" is_generic="false" instance_name="选音乐" /><field name="COMPONENT_SELECTOR">选音乐</field><field name="PROP">Selection</field></block></value></block></statement></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="460" collapsed="true" id="S416"><mutation><arg name="地址" /></mutation><field name="NAME">连接音乐</field><field name="VAR0">地址</field><statement name="STACK">
+<block type="lexical_variable_set" id="S417"><field name="VAR">global 检查音乐地址</field><value name="VALUE">
+<block type="lexical_variable_get" id="S418"><field name="VAR">地址</field></block></value><next>
+<block type="lexical_variable_set" id="S419"><field name="VAR">global 音乐就绪</field><value name="VALUE">
+<block type="logic_boolean" id="S420"><field name="BOOL">FALSE</field></block></value><next>
+<block type="lexical_variable_set" id="S421"><field name="VAR">global 音乐错误</field><value name="VALUE">
+<block type="math_number" id="S422"><field name="NUM">0</field></block></value><next>
+<block type="component_set_get" id="S423"><mutation component_type="Clock" set_or_get="set" property_name="TimerEnabled" is_generic="false" instance_name="音乐检查时钟" /><field name="COMPONENT_SELECTOR">音乐检查时钟</field><field name="PROP">TimerEnabled</field><value name="VALUE">
+<block type="logic_boolean" id="S424"><field name="BOOL">TRUE</field></block></value><next>
+<block type="procedures_callnoreturn" id="S425"><mutation name="刷新入口" /><field name="PROCNAME">刷新入口</field><next>
+<block type="component_set_get" id="S426"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="读取状态" /><field name="COMPONENT_SELECTOR">读取状态</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text" id="S427"><field name="TEXT">正在检查音乐；如有权限弹窗，请允许读取音频</field></block></value><next>
+<block type="component_set_get" id="S428"><mutation component_type="Player" set_or_get="set" property_name="Source" is_generic="false" instance_name="音乐检查" /><field name="COMPONENT_SELECTOR">音乐检查</field><field name="PROP">Source</field><value name="VALUE">
+<block type="lexical_variable_get" id="S429"><field name="VAR">地址</field></block></value><next>
+<block type="procedures_callnoreturn" id="S430"><mutation name="继续音乐检查" /><field name="PROCNAME">继续音乐检查</field></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="520" collapsed="true" id="S431"><mutation /><field name="NAME">继续音乐检查</field><statement name="STACK">
+<block type="controls_if" id="S432"><value name="IF0">
+<block type="logic_operation" id="S433"><mutation items="2" /><field name="OP">OR</field><value name="A">
+<block type="math_compare" id="S434"><field name="OP">NEQ</field><value name="A">
+<block type="lexical_variable_get" id="S435"><field name="VAR">global 音乐错误</field></block></value><value name="B">
+<block type="math_number" id="S436"><field name="NUM">0</field></block></value></block></value><value name="B">
+<block type="math_compare" id="S437"><field name="OP">EQ</field><value name="A">
+<block type="component_set_get" id="S438"><mutation component_type="Player" set_or_get="get" property_name="Source" is_generic="false" instance_name="音乐检查" /><field name="COMPONENT_SELECTOR">音乐检查</field><field name="PROP">Source</field></block></value><value name="B">
+<block type="lexical_variable_get" id="S439"><field name="VAR">global 检查音乐地址</field></block></value></block></value></block></value><statement name="DO0">
+<block type="controls_if" id="S440"><value name="IF0">
+<block type="math_compare" id="S441"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="S442"><field name="VAR">global 音乐错误</field></block></value><value name="B">
+<block type="math_number" id="S443"><field name="NUM">0</field></block></value></block></value><statement name="DO0">
+<block type="component_method" id="S444"><mutation component_type="Player" method_name="Start" is_generic="false" instance_name="音乐检查" /><field name="COMPONENT_SELECTOR">音乐检查</field><next>
+<block type="lexical_variable_set" id="S445"><field name="VAR">global 音乐就绪</field><value name="VALUE">
+<block type="logic_operation" id="S446"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="S447"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="S448"><field name="VAR">global 音乐错误</field></block></value><value name="B">
+<block type="math_number" id="S449"><field name="NUM">0</field></block></value></block></value><value name="B">
+<block type="component_set_get" id="S450"><mutation component_type="Player" set_or_get="get" property_name="IsPlaying" is_generic="false" instance_name="音乐检查" /><field name="COMPONENT_SELECTOR">音乐检查</field><field name="PROP">IsPlaying</field></block></value></block></value></block></next></block></statement><next>
+<block type="component_set_get" id="S451"><mutation component_type="Clock" set_or_get="set" property_name="TimerEnabled" is_generic="false" instance_name="音乐检查时钟" /><field name="COMPONENT_SELECTOR">音乐检查时钟</field><field name="PROP">TimerEnabled</field><value name="VALUE">
+<block type="logic_boolean" id="S452"><field name="BOOL">FALSE</field></block></value><next>
+<block type="component_method" id="S453"><mutation component_type="Player" method_name="Stop" is_generic="false" instance_name="音乐检查" /><field name="COMPONENT_SELECTOR">音乐检查</field><next>
+<block type="component_set_get" id="S454"><mutation component_type="Player" set_or_get="set" property_name="Source" is_generic="false" instance_name="音乐检查" /><field name="COMPONENT_SELECTOR">音乐检查</field><field name="PROP">Source</field><value name="VALUE">
+<block type="text" id="S455"><field name="TEXT" /></block></value><next>
+<block type="controls_if" id="S456"><mutation else="1" /><value name="IF0">
+<block type="lexical_variable_get" id="S457"><field name="VAR">global 音乐就绪</field></block></value><statement name="DO0">
+<block type="lists_replace_item" id="S458"><value name="LIST">
+<block type="lexical_variable_get" id="S459"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="S460"><field name="NUM">2</field></block></value><value name="ITEM">
+<block type="lexical_variable_get" id="S461"><field name="VAR">global 检查音乐地址</field></block></value><next>
+<block type="procedures_callnoreturn" id="S462"><mutation name="保存当前谱" /><field name="PROCNAME">保存当前谱</field><next>
+<block type="component_set_get" id="S463"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="读取状态" /><field name="COMPONENT_SELECTOR">读取状态</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text" id="S464"><field name="TEXT">已保存谱面与音乐，可以开始游玩</field></block></value><next>
+<block type="procedures_callnoreturn" id="S465"><mutation name="刷新入口" /><field name="PROCNAME">刷新入口</field></block></next></block></next></block></next></block></statement><statement name="ELSE">
+<block type="procedures_callnoreturn" id="S466"><mutation name="提示问题"><arg name="文本" /></mutation><field name="PROCNAME">提示问题</field><value name="ARG0">
+<block type="controls_choose" id="S467"><value name="TEST">
+<block type="math_compare" id="S468"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="S469"><field name="VAR">global 音乐错误</field></block></value><value name="B">
+<block type="math_number" id="S470"><field name="NUM">2</field></block></value></block></value><value name="THENRETURN">
+<block type="text" id="S471"><field name="TEXT">未获得音乐访问权限，请重新选择音乐并允许读取音频</field></block></value><value name="ELSERETURN">
+<block type="text" id="S472"><field name="TEXT">音乐源文件找不到、无访问权限或无法播放，请重新选择本地音乐</field></block></value></block></value></block></statement></block></next></block></next></block></next></block></next></block></statement></block></statement></block>
+<block type="component_event" x="1000" y="580" collapsed="true" id="S473"><mutation component_type="Clock" is_generic="false" instance_name="音乐检查时钟" event_name="Timer" /><field name="COMPONENT_SELECTOR">音乐检查时钟</field><statement name="DO">
+<block type="procedures_callnoreturn" id="S474"><mutation name="继续音乐检查" /><field name="PROCNAME">继续音乐检查</field></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="640" collapsed="true" id="S475"><mutation /><field name="NAME">保存当前谱</field><statement name="STACK">
+<block type="local_declaration_statement" id="S476"><mutation><localname name="已保存" /><localname name="名称" /><localname name="音乐" /></mutation><field name="VAR0">已保存</field><field name="VAR1">名称</field><field name="VAR2">音乐</field><value name="DECL0">
+<block type="logic_boolean" id="S477"><field name="BOOL">FALSE</field></block></value><value name="DECL1">
+<block type="lists_select_item" id="S478"><value name="LIST">
+<block type="lexical_variable_get" id="S479"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="S480"><field name="NUM">1</field></block></value></block></value><value name="DECL2">
+<block type="lists_select_item" id="S481"><value name="LIST">
+<block type="lexical_variable_get" id="S482"><field name="VAR">global 当前谱</field></block></value><value name="NUM">
+<block type="math_number" id="S483"><field name="NUM">2</field></block></value></block></value><statement name="STACK">
+<block type="controls_forEach" id="S484"><field name="VAR">记录</field><value name="LIST">
+<block type="lexical_variable_get" id="S485"><field name="VAR">global 保存列表</field></block></value><statement name="DO">
+<block type="controls_if" id="S486"><value name="IF0">
+<block type="math_compare" id="S487"><field name="OP">EQ</field><value name="A">
+<block type="lists_select_item" id="S488"><value name="LIST">
+<block type="lexical_variable_get" id="S489"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="S490"><field name="NUM">2</field></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="S491"><field name="VAR">global 谱面地址</field></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="S492"><field name="VAR">已保存</field><value name="VALUE">
+<block type="logic_boolean" id="S493"><field name="BOOL">TRUE</field></block></value><next>
+<block type="lists_replace_item" id="S494"><value name="LIST">
+<block type="lexical_variable_get" id="S495"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="S496"><field name="NUM">1</field></block></value><value name="ITEM">
+<block type="lexical_variable_get" id="S497"><field name="VAR">名称</field></block></value><next>
+<block type="lists_replace_item" id="S498"><value name="LIST">
+<block type="lexical_variable_get" id="S499"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="S500"><field name="NUM">3</field></block></value><value name="ITEM">
+<block type="lexical_variable_get" id="S501"><field name="VAR">音乐</field></block></value></block></next></block></next></block></statement></block></statement><next>
+<block type="controls_if" id="S502"><value name="IF0">
+<block type="logic_negate" id="S503"><value name="BOOL">
+<block type="lexical_variable_get" id="S504"><field name="VAR">已保存</field></block></value></block></value><statement name="DO0">
+<block type="lists_add_items" id="S505"><mutation items="1" /><value name="LIST">
+<block type="lexical_variable_get" id="S506"><field name="VAR">global 保存列表</field></block></value><value name="ITEM0">
+<block type="lists_create_with" id="S507"><mutation items="3" /><value name="ADD0">
+<block type="lexical_variable_get" id="S508"><field name="VAR">名称</field></block></value><value name="ADD1">
+<block type="lexical_variable_get" id="S509"><field name="VAR">global 谱面地址</field></block></value><value name="ADD2">
+<block type="lexical_variable_get" id="S510"><field name="VAR">音乐</field></block></value></block></value></block></statement></block></next></block></statement><next>
+<block type="component_method" id="S511"><mutation component_type="TinyDB" method_name="StoreValue" is_generic="false" instance_name="本地记录" /><field name="COMPONENT_SELECTOR">本地记录</field><value name="ARG0">
+<block type="text" id="S512"><field name="TEXT">保存的谱面</field></block></value><value name="ARG1">
+<block type="lexical_variable_get" id="S513"><field name="VAR">global 保存列表</field></block></value><next>
+<block type="procedures_callnoreturn" id="S514"><mutation name="刷新保存列表" /><field name="PROCNAME">刷新保存列表</field></block></next></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1000" y="700" collapsed="true" id="S515"><mutation /><field name="NAME">刷新保存列表</field><statement name="STACK">
+<block type="lexical_variable_set" id="S516"><field name="VAR">global 保存列表</field><value name="VALUE">
+<block type="component_method" id="S517"><mutation component_type="TinyDB" method_name="GetValue" is_generic="false" instance_name="本地记录" /><field name="COMPONENT_SELECTOR">本地记录</field><value name="ARG0">
+<block type="text" id="S518"><field name="TEXT">保存的谱面</field></block></value><value name="ARG1">
+<block type="lists_create_with" id="S519"><mutation items="0" /></block></value></block></value><next>
+<block type="local_declaration_statement" id="S520"><mutation><localname name="名称表" /></mutation><field name="VAR0">名称表</field><value name="DECL0">
+<block type="lists_create_with" id="S521"><mutation items="0" /></block></value><statement name="STACK">
+<block type="controls_forRange" id="S522"><field name="VAR">序号</field><value name="START">
+<block type="math_number" id="S523"><field name="NUM">1</field></block></value><value name="END">
+<block type="lists_length" id="S524"><value name="LIST">
+<block type="lexical_variable_get" id="S525"><field name="VAR">global 保存列表</field></block></value></block></value><value name="STEP">
+<block type="math_number" id="S526"><field name="NUM">1</field></block></value><statement name="DO">
+<block type="local_declaration_statement" id="S527"><mutation><localname name="记录" /></mutation><field name="VAR0">记录</field><value name="DECL0">
+<block type="lists_select_item" id="S528"><value name="LIST">
+<block type="lexical_variable_get" id="S529"><field name="VAR">global 保存列表</field></block></value><value name="NUM">
+<block type="lexical_variable_get" id="S530"><field name="VAR">序号</field></block></value></block></value><statement name="STACK">
+<block type="local_declaration_statement" id="S531"><mutation><localname name="名称" /></mutation><field name="VAR0">名称</field><value name="DECL0">
+<block type="controls_choose" id="S532"><value name="TEST">
+<block type="math_compare" id="S533"><field name="OP">EQ</field><value name="A">
+<block type="lists_length" id="S534"><value name="LIST">
+<block type="lexical_variable_get" id="S535"><field name="VAR">记录</field></block></value></block></value><value name="B">
+<block type="math_number" id="S536"><field name="NUM">3</field></block></value></block></value><value name="THENRETURN">
+<block type="lists_select_item" id="S537"><value name="LIST">
+<block type="lexical_variable_get" id="S538"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="S539"><field name="NUM">1</field></block></value></block></value><value name="ELSERETURN">
+<block type="text_join" id="S540"><mutation items="3" /><value name="ADD0">
+<block type="lists_select_item" id="S541"><value name="LIST">
+<block type="lexical_variable_get" id="S542"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="S543"><field name="NUM">1</field></block></value></block></value><value name="ADD1">
+<block type="text" id="S544"><field name="TEXT">   </field></block></value><value name="ADD2">
+<block type="text_join" id="S545"><mutation items="4" /><value name="ADD0">
+<block type="text" id="S546"><field name="TEXT">Acc </field></block></value><value name="ADD1">
+<block type="math_format_as_decimal" id="S547"><value name="NUM">
+<block type="lists_select_item" id="S548"><value name="LIST">
+<block type="lexical_variable_get" id="S549"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="S550"><field name="NUM">4</field></block></value></block></value><value name="PLACES">
+<block type="math_number" id="S551"><field name="NUM">2</field></block></value></block></value><value name="ADD2">
+<block type="text" id="S552"><field name="TEXT">%   评级 </field></block></value><value name="ADD3">
+<block type="lists_select_item" id="S553"><value name="LIST">
+<block type="lists_create_with" id="S554"><mutation items="3" /><value name="ADD0">
+<block type="text" id="S555"><field name="TEXT">Clear</field></block></value><value name="ADD1">
+<block type="text" id="S556"><field name="TEXT">FC</field></block></value><value name="ADD2">
+<block type="text" id="S557"><field name="TEXT">AP</field></block></value></block></value><value name="NUM">
+<block type="lists_select_item" id="S558"><value name="LIST">
+<block type="lexical_variable_get" id="S559"><field name="VAR">记录</field></block></value><value name="NUM">
+<block type="math_number" id="S560"><field name="NUM">5</field></block></value></block></value></block></value></block></value></block></value></block></value><statement name="STACK">
+<block type="controls_while" id="S561"><value name="TEST">
+<block type="lists_is_in" id="S562"><value name="LIST">
+<block type="lexical_variable_get" id="S563"><field name="VAR">名称表</field></block></value><value name="ITEM">
+<block type="lexical_variable_get" id="S564"><field name="VAR">名称</field></block></value></block></value><statement name="DO">
+<block type="lexical_variable_set" id="S565"><field name="VAR">名称</field><value name="VALUE">
+<block type="text_join" id="S566"><mutation items="4" /><value name="ADD0">
+<block type="lexical_variable_get" id="S567"><field name="VAR">名称</field></block></value><value name="ADD1">
+<block type="text" id="S568"><field name="TEXT">（</field></block></value><value name="ADD2">
+<block type="lexical_variable_get" id="S569"><field name="VAR">序号</field></block></value><value name="ADD3">
+<block type="text" id="S570"><field name="TEXT">）</field></block></value></block></value></block></statement><next>
+<block type="lists_add_items" id="S571"><mutation items="1" /><value name="LIST">
+<block type="lexical_variable_get" id="S572"><field name="VAR">名称表</field></block></value><value name="ITEM0">
+<block type="lexical_variable_get" id="S573"><field name="VAR">名称</field></block></value></block></next></block></statement></block></statement></block></statement><next>
+<block type="component_set_get" id="S574"><mutation component_type="ListPicker" set_or_get="set" property_name="Elements" is_generic="false" instance_name="保存谱面" /><field name="COMPONENT_SELECTOR">保存谱面</field><field name="PROP">Elements</field><value name="VALUE">
+<block type="lexical_variable_get" id="S575"><field name="VAR">名称表</field></block></value></block></next></block></statement><next>
+<block type="component_set_get" id="S576"><mutation component_type="ListPicker" set_or_get="set" property_name="Text" is_generic="false" instance_name="保存谱面" /><field name="COMPONENT_SELECTOR">保存谱面</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text_join" id="S577"><mutation items="3" /><value name="ADD0">
+<block type="text" id="S578"><field name="TEXT">保存的谱面（</field></block></value><value name="ADD1">
+<block type="lists_length" id="S579"><value name="LIST">
+<block type="lexical_variable_get" id="S580"><field name="VAR">global 保存列表</field></block></value></block></value><value name="ADD2">
+<block type="text" id="S581"><field name="TEXT">）</field></block></value></block></value></block></next></block></next></block></statement></block>
+<block type="component_event" x="1000" y="760" collapsed="true" id="S582"><mutation component_type="Form" is_generic="false" instance_name="Screen1" event_name="ErrorOccurred" param_name0="组件" param_name1="函数" param_name2="编号" param_name3="消息" /><field name="COMPONENT_SELECTOR">Screen1</field><statement name="DO">
+<block type="controls_if" id="S583"><mutation elseif="2" else="1" /><value name="IF0">
+<block type="math_compare" id="S584"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="S585"><field name="VAR">组件</field></block></value><value name="B">
+<block type="component_component_block" id="S586"><mutation component_type="Player" instance_name="音乐检查" /><field name="COMPONENT_SELECTOR">音乐检查</field></block></value></block></value><value name="IF1">
+<block type="logic_operation" id="S587"><mutation items="2" /><field name="OP">OR</field><value name="A">
+<block type="math_compare" id="S588"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="S589"><field name="VAR">组件</field></block></value><value name="B">
+<block type="component_component_block" id="S590"><mutation component_type="Sound" instance_name="校准节拍" /><field name="COMPONENT_SELECTOR">校准节拍</field></block></value></block></value><value name="B">
+<block type="math_compare" id="S591"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="S592"><field name="VAR">组件</field></block></value><value name="B">
+<block type="component_component_block" id="S593"><mutation component_type="Sound" instance_name="校准打击" /><field name="COMPONENT_SELECTOR">校准打击</field></block></value></block></value></block></value><value name="IF2">
+<block type="math_compare" id="S594"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="S595"><field name="VAR">组件</field></block></value><value name="B">
+<block type="component_component_block" id="S596"><mutation component_type="File" instance_name="谱面文件" /><field name="COMPONENT_SELECTOR">谱面文件</field></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="S597"><field name="VAR">global 音乐错误</field><value name="VALUE">
+<block type="math_on_list" id="S598"><mutation items="2" /><field name="OP">MAX</field><value name="NUM0">
+<block type="math_number" id="S599"><field name="NUM">1</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="S600"><field name="VAR">global 音乐错误</field></block></value></block></value></block></statement><statement name="DO1">
+<block type="component_set_get" id="S601"><mutation component_type="Clock" set_or_get="set" property_name="TimerEnabled" is_generic="false" instance_name="校准时钟" /><field name="COMPONENT_SELECTOR">校准时钟</field><field name="PROP">TimerEnabled</field><value name="VALUE">
+<block type="logic_boolean" id="S602"><field name="BOOL">FALSE</field></block></value><next>
+<block type="component_set_get" id="S603"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="校准提示" /><field name="COMPONENT_SELECTOR">校准提示</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text" id="S604"><field name="TEXT">校准声音无法播放，请返回后重试。</field></block></value></block></next></block></statement><statement name="DO2">
+<block type="lexical_variable_set" id="S605"><field name="VAR">global 读取中</field><value name="VALUE">
+<block type="logic_boolean" id="S606"><field name="BOOL">FALSE</field></block></value><next>
+<block type="component_set_get" id="S607"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="当前谱名" /><field name="COMPONENT_SELECTOR">当前谱名</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text" id="S608"><field name="TEXT">源谱面不可用</field></block></value><next>
+<block type="procedures_callnoreturn" id="S609"><mutation name="提示问题"><arg name="文本" /></mutation><field name="PROCNAME">提示问题</field><value name="ARG0">
+<block type="text" id="S610"><field name="TEXT">谱面源文件找不到或无访问权限，请重新导入本地谱面</field></block></value></block></next></block></next></block></statement><statement name="ELSE">
+<block type="component_set_get" id="S611"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="读取状态" /><field name="COMPONENT_SELECTOR">读取状态</field><field name="PROP">Text</field><value name="VALUE">
+<block type="lexical_variable_get" id="S612"><field name="VAR">消息</field></block></value></block></statement></block></statement></block>
+<block type="component_event" x="1000" y="820" collapsed="true" id="S613"><mutation component_type="Form" is_generic="false" instance_name="Screen1" event_name="PermissionDenied" param_name0="组件" param_name1="函数" param_name2="权限" /><field name="COMPONENT_SELECTOR">Screen1</field><statement name="DO">
+<block type="controls_if" id="S614"><mutation else="1" /><value name="IF0">
+<block type="math_compare" id="S615"><field name="OP">EQ</field><value name="A">
+<block type="lexical_variable_get" id="S616"><field name="VAR">组件</field></block></value><value name="B">
+<block type="component_component_block" id="S617"><mutation component_type="Player" instance_name="音乐检查" /><field name="COMPONENT_SELECTOR">音乐检查</field></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="S618"><field name="VAR">global 音乐错误</field><value name="VALUE">
+<block type="math_number" id="S619"><field name="NUM">2</field></block></value></block></statement><statement name="ELSE">
+<block type="lexical_variable_set" id="S620"><field name="VAR">global 读取中</field><value name="VALUE">
+<block type="logic_boolean" id="S621"><field name="BOOL">FALSE</field></block></value><next>
+<block type="procedures_callnoreturn" id="S622"><mutation name="提示问题"><arg name="文本" /></mutation><field name="PROCNAME">提示问题</field><value name="ARG0">
+<block type="text" id="S623"><field name="TEXT">无法访问源文件，请重新选择谱面或音乐以授予访问权限</field></block></value></block></next></block></statement></block></statement></block>
+<block type="component_event" x="1480" y="40" collapsed="true" id="S624"><mutation component_type="Form" is_generic="false" instance_name="Screen1" event_name="BackPressed" /><field name="COMPONENT_SELECTOR">Screen1</field><statement name="DO">
+<block type="controls_if" id="S625"><mutation else="1" /><value name="IF0">
+<block type="component_set_get" id="S626"><mutation component_type="VerticalArrangement" set_or_get="get" property_name="Visible" is_generic="false" instance_name="校准页" /><field name="COMPONENT_SELECTOR">校准页</field><field name="PROP">Visible</field></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="S627"><mutation name="关闭校准" /><field name="PROCNAME">关闭校准</field></block></statement><statement name="ELSE">
+<block type="controls_closeApplication" id="S628" /></statement></block></statement></block>
+<block type="component_event" x="1480" y="100" collapsed="true" id="S629"><mutation component_type="Button" is_generic="false" instance_name="校准入口" event_name="Click" /><field name="COMPONENT_SELECTOR">校准入口</field><statement name="DO">
+<block type="component_set_get" id="S630"><mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="校准数值" /><field name="COMPONENT_SELECTOR">校准数值</field><field name="PROP">Text</field><value name="VALUE">
+<block type="controls_choose" id="S631"><value name="TEST">
+<block type="procedures_callreturn" id="S632"><mutation name="合法延迟"><arg name="值" /></mutation><field name="PROCNAME">合法延迟</field><value name="ARG0">
+<block type="component_set_get" id="S633"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="延迟输入" /><field name="COMPONENT_SELECTOR">延迟输入</field><field name="PROP">Text</field></block></value></block></value><value name="THENRETURN">
+<block type="component_set_get" id="S634"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="延迟输入" /><field name="COMPONENT_SELECTOR">延迟输入</field><field name="PROP">Text</field></block></value><value name="ELSERETURN">
+<block type="math_number" id="S635"><field name="NUM">0</field></block></value></block></value><next>
+<block type="procedures_callnoreturn" id="S636"><mutation name="调整校准" /><field name="PROCNAME">调整校准</field><next>
+<block type="component_set_get" id="S637"><mutation component_type="VerticalArrangement" set_or_get="set" property_name="Visible" is_generic="false" instance_name="首页" /><field name="COMPONENT_SELECTOR">首页</field><field name="PROP">Visible</field><value name="VALUE">
+<block type="logic_boolean" id="S638"><field name="BOOL">FALSE</field></block></value><next>
+<block type="component_set_get" id="S639"><mutation component_type="VerticalArrangement" set_or_get="set" property_name="Visible" is_generic="false" instance_name="校准页" /><field name="COMPONENT_SELECTOR">校准页</field><field name="PROP">Visible</field><value name="VALUE">
+<block type="logic_boolean" id="S640"><field name="BOOL">TRUE</field></block></value><next>
+<block type="procedures_callnoreturn" id="S641"><mutation name="启动校准" /><field name="PROCNAME">启动校准</field></block></next></block></next></block></next></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="160" collapsed="true" id="S642"><mutation /><field name="NAME">启动校准</field><statement name="STACK">
+<block type="lexical_variable_set" id="S643"><field name="VAR">global 校准节拍号</field><value name="VALUE">
+<block type="math_number" id="S644"><field name="NUM">0</field></block></value><next>
+<block type="lexical_variable_set" id="S645"><field name="VAR">global 校准打击号</field><value name="VALUE">
+<block type="math_number" id="S646"><field name="NUM">0</field></block></value><next>
+<block type="lexical_variable_set" id="S647"><field name="VAR">global 校准上次</field><value name="VALUE">
+<block type="math_number" id="S648"><field name="NUM">0</field></block></value><next>
+<block type="lexical_variable_set" id="S649"><field name="VAR">global 校准起点</field><value name="VALUE">
+<block type="component_method" id="S650"><mutation component_type="Clock" method_name="SystemTime" is_generic="false" instance_name="校准时钟" /><field name="COMPONENT_SELECTOR">校准时钟</field></block></value><next>
+<block type="component_set_get" id="S651"><mutation component_type="Clock" set_or_get="set" property_name="TimerEnabled" is_generic="false" instance_name="校准时钟" /><field name="COMPONENT_SELECTOR">校准时钟</field><field name="PROP">TimerEnabled</field><value name="VALUE">
+<block type="logic_boolean" id="S652"><field name="BOOL">TRUE</field></block></value></block></next></block></next></block></next></block></next></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="220" collapsed="true" id="S653"><mutation /><field name="NAME">调整校准</field><statement name="STACK">
+<block type="controls_if" id="S654"><mutation else="1" /><value name="IF0">
+<block type="procedures_callreturn" id="S655"><mutation name="合法延迟"><arg name="值" /></mutation><field name="PROCNAME">合法延迟</field><value name="ARG0">
+<block type="component_set_get" id="S656"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="校准数值" /><field name="COMPONENT_SELECTOR">校准数值</field><field name="PROP">Text</field></block></value></block></value><statement name="DO0">
+<block type="lexical_variable_set" id="S657"><field name="VAR">global 试听延迟</field><value name="VALUE">
+<block type="component_set_get" id="S658"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="校准数值" /><field name="COMPONENT_SELECTOR">校准数值</field><field name="PROP">Text</field></block></value><next>
+<block type="component_set_get" id="S659"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="校准提示" /><field name="COMPONENT_SELECTOR">校准提示</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text" id="S660"><field name="TEXT">调节数值，让节拍器与打击音重合。</field></block></value></block></next></block></statement><statement name="ELSE">
+<block type="component_set_get" id="S661"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="校准提示" /><field name="COMPONENT_SELECTOR">校准提示</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text" id="S662"><field name="TEXT">请输入 -400～400 的数值</field></block></value></block></statement></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="280" collapsed="true" id="S663"><mutation><arg name="变化" /></mutation><field name="NAME">校准微调</field><field name="VAR0">变化</field><statement name="STACK">
+<block type="controls_if" id="S664"><value name="IF0">
+<block type="math_is_a_number" id="S665"><field name="OP">NUMBER</field><value name="NUM">
+<block type="component_set_get" id="S666"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="校准数值" /><field name="COMPONENT_SELECTOR">校准数值</field><field name="PROP">Text</field></block></value></block></value><statement name="DO0">
+<block type="component_set_get" id="S667"><mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="校准数值" /><field name="COMPONENT_SELECTOR">校准数值</field><field name="PROP">Text</field><value name="VALUE">
+<block type="math_on_list" id="S668"><mutation items="2" /><field name="OP">MAX</field><value name="NUM0">
+<block type="math_number" id="S669"><field name="NUM">-400</field></block></value><value name="NUM1">
+<block type="math_on_list" id="S670"><mutation items="2" /><field name="OP">MIN</field><value name="NUM0">
+<block type="math_number" id="S671"><field name="NUM">400</field></block></value><value name="NUM1">
+<block type="math_add" id="S672"><mutation items="2" /><value name="NUM0">
+<block type="component_set_get" id="S673"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="校准数值" /><field name="COMPONENT_SELECTOR">校准数值</field><field name="PROP">Text</field></block></value><value name="NUM1">
+<block type="lexical_variable_get" id="S674"><field name="VAR">变化</field></block></value></block></value></block></value></block></value></block></statement><next>
+<block type="procedures_callnoreturn" id="S675"><mutation name="调整校准" /><field name="PROCNAME">调整校准</field></block></next></block></statement></block>
+<block type="component_event" x="1480" y="340" collapsed="true" id="S676"><mutation component_type="Button" is_generic="false" instance_name="校准减少" event_name="Click" /><field name="COMPONENT_SELECTOR">校准减少</field><statement name="DO">
+<block type="procedures_callnoreturn" id="S677"><mutation name="校准微调"><arg name="变化" /></mutation><field name="PROCNAME">校准微调</field><value name="ARG0">
+<block type="math_number" id="S678"><field name="NUM">-10</field></block></value></block></statement></block>
+<block type="component_event" x="1480" y="400" collapsed="true" id="S679"><mutation component_type="Button" is_generic="false" instance_name="校准增加" event_name="Click" /><field name="COMPONENT_SELECTOR">校准增加</field><statement name="DO">
+<block type="procedures_callnoreturn" id="S680"><mutation name="校准微调"><arg name="变化" /></mutation><field name="PROCNAME">校准微调</field><value name="ARG0">
+<block type="math_number" id="S681"><field name="NUM">10</field></block></value></block></statement></block>
+<block type="component_event" x="1480" y="460" collapsed="true" id="S682"><mutation component_type="TextBox" is_generic="false" instance_name="校准数值" event_name="LostFocus" /><field name="COMPONENT_SELECTOR">校准数值</field><statement name="DO">
+<block type="procedures_callnoreturn" id="S683"><mutation name="调整校准" /><field name="PROCNAME">调整校准</field></block></statement></block>
+<block type="component_event" x="1480" y="520" collapsed="true" id="S684"><mutation component_type="Clock" is_generic="false" instance_name="校准时钟" event_name="Timer" /><field name="COMPONENT_SELECTOR">校准时钟</field><statement name="DO">
+<block type="procedures_callnoreturn" id="S685"><mutation name="更新校准" /><field name="PROCNAME">更新校准</field></block></statement></block>
+<block type="procedures_defnoreturn" x="1480" y="580" collapsed="true" id="S686"><mutation /><field name="NAME">更新校准</field><statement name="STACK">
+<block type="local_declaration_statement" id="S687"><mutation><localname name="用时" /></mutation><field name="VAR0">用时</field><value name="DECL0">
+<block type="math_subtract" id="S688"><value name="A">
+<block type="component_method" id="S689"><mutation component_type="Clock" method_name="SystemTime" is_generic="false" instance_name="校准时钟" /><field name="COMPONENT_SELECTOR">校准时钟</field></block></value><value name="B">
+<block type="lexical_variable_get" id="S690"><field name="VAR">global 校准起点</field></block></value></block></value><statement name="STACK">
+<block type="controls_if" id="S691"><mutation else="1" /><value name="IF0">
+<block type="math_compare" id="S692"><field name="OP">LT</field><value name="A">
+<block type="lexical_variable_get" id="S693"><field name="VAR">用时</field></block></value><value name="B">
+<block type="lexical_variable_get" id="S694"><field name="VAR">global 校准上次</field></block></value></block></value><statement name="DO0">
+<block type="procedures_callnoreturn" id="S695"><mutation name="启动校准" /><field name="PROCNAME">启动校准</field></block></statement><statement name="ELSE">
+<block type="lexical_variable_set" id="S696"><field name="VAR">global 校准上次</field><value name="VALUE">
+<block type="lexical_variable_get" id="S697"><field name="VAR">用时</field></block></value><next>
+<block type="lexical_variable_set" id="S698"><field name="VAR">global 校准节拍号</field><value name="VALUE">
+<block type="procedures_callreturn" id="S699"><mutation name="校准发声"><arg name="声音" /><arg name="序号" /><arg name="偏移" /><arg name="用时" /></mutation><field name="PROCNAME">校准发声</field><value name="ARG0">
+<block type="component_component_block" id="S700"><mutation component_type="Sound" instance_name="校准节拍" /><field name="COMPONENT_SELECTOR">校准节拍</field></block></value><value name="ARG1">
+<block type="lexical_variable_get" id="S701"><field name="VAR">global 校准节拍号</field></block></value><value name="ARG2">
+<block type="math_number" id="S702"><field name="NUM">0</field></block></value><value name="ARG3">
+<block type="lexical_variable_get" id="S703"><field name="VAR">用时</field></block></value></block></value><next>
+<block type="lexical_variable_set" id="S704"><field name="VAR">global 校准打击号</field><value name="VALUE">
+<block type="procedures_callreturn" id="S705"><mutation name="校准发声"><arg name="声音" /><arg name="序号" /><arg name="偏移" /><arg name="用时" /></mutation><field name="PROCNAME">校准发声</field><value name="ARG0">
+<block type="component_component_block" id="S706"><mutation component_type="Sound" instance_name="校准打击" /><field name="COMPONENT_SELECTOR">校准打击</field></block></value><value name="ARG1">
+<block type="lexical_variable_get" id="S707"><field name="VAR">global 校准打击号</field></block></value><value name="ARG2">
+<block type="lexical_variable_get" id="S708"><field name="VAR">global 试听延迟</field></block></value><value name="ARG3">
+<block type="lexical_variable_get" id="S709"><field name="VAR">用时</field></block></value></block></value><next>
+<block type="component_method" id="S710"><mutation component_type="Canvas" method_name="Clear" is_generic="false" instance_name="校准画布" /><field name="COMPONENT_SELECTOR">校准画布</field><next>
+<block type="component_set_get" id="S711"><mutation component_type="Canvas" set_or_get="set" property_name="PaintColor" is_generic="false" instance_name="校准画布" /><field name="COMPONENT_SELECTOR">校准画布</field><field name="PROP">PaintColor</field><value name="VALUE">
+<block type="math_number" id="S712"><field name="NUM">-1</field></block></value><next>
+<block type="component_set_get" id="S713"><mutation component_type="Canvas" set_or_get="set" property_name="LineWidth" is_generic="false" instance_name="校准画布" /><field name="COMPONENT_SELECTOR">校准画布</field><field name="PROP">LineWidth</field><value name="VALUE">
+<block type="math_number" id="S714"><field name="NUM">2</field></block></value><next>
+<block type="component_method" id="S715"><mutation component_type="Canvas" method_name="DrawLine" is_generic="false" instance_name="校准画布" /><field name="COMPONENT_SELECTOR">校准画布</field><value name="ARG0">
+<block type="math_number" id="S716"><field name="NUM">15</field></block></value><value name="ARG1">
+<block type="math_number" id="S717"><field name="NUM">140</field></block></value><value name="ARG2">
+<block type="math_subtract" id="S718"><value name="A">
+<block type="component_set_get" id="S719"><mutation component_type="Canvas" set_or_get="get" property_name="Width" is_generic="false" instance_name="校准画布" /><field name="COMPONENT_SELECTOR">校准画布</field><field name="PROP">Width</field></block></value><value name="B">
+<block type="math_number" id="S720"><field name="NUM">15</field></block></value></block></value><value name="ARG3">
+<block type="math_number" id="S721"><field name="NUM">140</field></block></value><next>
+<block type="component_set_get" id="S722"><mutation component_type="Canvas" set_or_get="set" property_name="PaintColor" is_generic="false" instance_name="校准画布" /><field name="COMPONENT_SELECTOR">校准画布</field><field name="PROP">PaintColor</field><value name="VALUE">
+<block type="math_number" id="S723"><field name="NUM">-11084049</field></block></value><next>
+<block type="component_set_get" id="S724"><mutation component_type="Canvas" set_or_get="set" property_name="LineWidth" is_generic="false" instance_name="校准画布" /><field name="COMPONENT_SELECTOR">校准画布</field><field name="PROP">LineWidth</field><value name="VALUE">
+<block type="math_number" id="S725"><field name="NUM">12</field></block></value><next>
+<block type="local_declaration_statement" id="S726"><mutation><localname name="纵" /></mutation><field name="VAR0">纵</field><value name="DECL0">
+<block type="math_subtract" id="S727"><value name="A">
+<block type="math_number" id="S728"><field name="NUM">140</field></block></value><value name="B">
+<block type="math_multiply" id="S729"><mutation items="2" /><value name="NUM0">
+<block type="math_subtract" id="S730"><value name="A">
+<block type="math_add" id="S731"><mutation items="3" /><value name="NUM0">
+<block type="math_number" id="S732"><field name="NUM">500</field></block></value><value name="NUM1">
+<block type="math_multiply" id="S733"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="S734"><field name="VAR">global 校准打击号</field></block></value><value name="NUM1">
+<block type="math_number" id="S735"><field name="NUM">1000</field></block></value></block></value><value name="NUM2">
+<block type="lexical_variable_get" id="S736"><field name="VAR">global 试听延迟</field></block></value></block></value><value name="B">
+<block type="lexical_variable_get" id="S737"><field name="VAR">用时</field></block></value></block></value><value name="NUM1">
+<block type="math_number" id="S738"><field name="NUM">0.14</field></block></value></block></value></block></value><statement name="STACK">
+<block type="component_method" id="S739"><mutation component_type="Canvas" method_name="DrawLine" is_generic="false" instance_name="校准画布" /><field name="COMPONENT_SELECTOR">校准画布</field><value name="ARG0">
+<block type="math_subtract" id="S740"><value name="A">
+<block type="math_division" id="S741"><value name="A">
+<block type="component_set_get" id="S742"><mutation component_type="Canvas" set_or_get="get" property_name="Width" is_generic="false" instance_name="校准画布" /><field name="COMPONENT_SELECTOR">校准画布</field><field name="PROP">Width</field></block></value><value name="B">
+<block type="math_number" id="S743"><field name="NUM">2</field></block></value></block></value><value name="B">
+<block type="math_number" id="S744"><field name="NUM">35</field></block></value></block></value><value name="ARG1">
+<block type="lexical_variable_get" id="S745"><field name="VAR">纵</field></block></value><value name="ARG2">
+<block type="math_add" id="S746"><mutation items="2" /><value name="NUM0">
+<block type="math_division" id="S747"><value name="A">
+<block type="component_set_get" id="S748"><mutation component_type="Canvas" set_or_get="get" property_name="Width" is_generic="false" instance_name="校准画布" /><field name="COMPONENT_SELECTOR">校准画布</field><field name="PROP">Width</field></block></value><value name="B">
+<block type="math_number" id="S749"><field name="NUM">2</field></block></value></block></value><value name="NUM1">
+<block type="math_number" id="S750"><field name="NUM">35</field></block></value></block></value><value name="ARG3">
+<block type="lexical_variable_get" id="S751"><field name="VAR">纵</field></block></value></block></statement></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></statement></block></statement></block></statement></block>
+<block type="procedures_defreturn" x="1480" y="640" collapsed="true" id="S752"><mutation><arg name="声音" /><arg name="序号" /><arg name="偏移" /><arg name="用时" /></mutation><field name="NAME">校准发声</field><field name="VAR0">声音</field><field name="VAR1">序号</field><field name="VAR2">偏移</field><field name="VAR3">用时</field><value name="RETURN">
+<block type="local_declaration_expression" id="S753"><mutation><localname name="迟到" /></mutation><field name="VAR0">迟到</field><value name="DECL0">
+<block type="math_subtract" id="S754"><value name="A">
+<block type="lexical_variable_get" id="S755"><field name="VAR">用时</field></block></value><value name="B">
+<block type="math_add" id="S756"><mutation items="3" /><value name="NUM0">
+<block type="math_number" id="S757"><field name="NUM">500</field></block></value><value name="NUM1">
+<block type="math_multiply" id="S758"><mutation items="2" /><value name="NUM0">
+<block type="lexical_variable_get" id="S759"><field name="VAR">序号</field></block></value><value name="NUM1">
+<block type="math_number" id="S760"><field name="NUM">1000</field></block></value></block></value><value name="NUM2">
+<block type="lexical_variable_get" id="S761"><field name="VAR">偏移</field></block></value></block></value></block></value><value name="RETURN">
+<block type="controls_do_then_return" id="S762"><value name="VALUE">
+<block type="controls_choose" id="S763"><value name="TEST">
+<block type="math_compare" id="S764"><field name="OP">GTE</field><value name="A">
+<block type="lexical_variable_get" id="S765"><field name="VAR">迟到</field></block></value><value name="B">
+<block type="math_number" id="S766"><field name="NUM">0</field></block></value></block></value><value name="THENRETURN">
+<block type="math_add" id="S767"><mutation items="2" /><value name="NUM0">
+<block type="math_single" id="S768"><field name="OP">FLOOR</field><value name="NUM">
+<block type="math_division" id="S769"><value name="A">
+<block type="math_subtract" id="S770"><value name="A">
+<block type="math_subtract" id="S771"><value name="A">
+<block type="lexical_variable_get" id="S772"><field name="VAR">用时</field></block></value><value name="B">
+<block type="lexical_variable_get" id="S773"><field name="VAR">偏移</field></block></value></block></value><value name="B">
+<block type="math_number" id="S774"><field name="NUM">500</field></block></value></block></value><value name="B">
+<block type="math_number" id="S775"><field name="NUM">1000</field></block></value></block></value></block></value><value name="NUM1">
+<block type="math_number" id="S776"><field name="NUM">1</field></block></value></block></value><value name="ELSERETURN">
+<block type="lexical_variable_get" id="S777"><field name="VAR">序号</field></block></value></block></value><statement name="STM">
+<block type="controls_if" id="S778"><value name="IF0">
+<block type="logic_operation" id="S779"><mutation items="2" /><field name="OP">AND</field><value name="A">
+<block type="math_compare" id="S780"><field name="OP">GTE</field><value name="A">
+<block type="lexical_variable_get" id="S781"><field name="VAR">迟到</field></block></value><value name="B">
+<block type="math_number" id="S782"><field name="NUM">0</field></block></value></block></value><value name="B">
+<block type="math_compare" id="S783"><field name="OP">LTE</field><value name="A">
+<block type="lexical_variable_get" id="S784"><field name="VAR">迟到</field></block></value><value name="B">
+<block type="math_number" id="S785"><field name="NUM">120</field></block></value></block></value></block></value><statement name="DO0">
+<block type="component_method" id="S786"><mutation component_type="Sound" method_name="Play" is_generic="true" /><value name="COMPONENT">
+<block type="lexical_variable_get" id="S787"><field name="VAR">声音</field></block></value></block></statement></block></statement></block></value></block></value></block>
+<block type="procedures_defnoreturn" x="1480" y="700" collapsed="true" id="S788"><mutation /><field name="NAME">关闭校准</field><statement name="STACK">
+<block type="component_set_get" id="S789"><mutation component_type="Clock" set_or_get="set" property_name="TimerEnabled" is_generic="false" instance_name="校准时钟" /><field name="COMPONENT_SELECTOR">校准时钟</field><field name="PROP">TimerEnabled</field><value name="VALUE">
+<block type="logic_boolean" id="S790"><field name="BOOL">FALSE</field></block></value><next>
+<block type="component_set_get" id="S791"><mutation component_type="VerticalArrangement" set_or_get="set" property_name="Visible" is_generic="false" instance_name="校准页" /><field name="COMPONENT_SELECTOR">校准页</field><field name="PROP">Visible</field><value name="VALUE">
+<block type="logic_boolean" id="S792"><field name="BOOL">FALSE</field></block></value><next>
+<block type="component_set_get" id="S793"><mutation component_type="VerticalArrangement" set_or_get="set" property_name="Visible" is_generic="false" instance_name="首页" /><field name="COMPONENT_SELECTOR">首页</field><field name="PROP">Visible</field><value name="VALUE">
+<block type="logic_boolean" id="S794"><field name="BOOL">TRUE</field></block></value></block></next></block></next></block></statement></block>
+<block type="component_event" x="1480" y="760" collapsed="true" id="S795"><mutation component_type="Button" is_generic="false" instance_name="校准应用" event_name="Click" /><field name="COMPONENT_SELECTOR">校准应用</field><statement name="DO">
+<block type="controls_if" id="S796"><mutation else="1" /><value name="IF0">
+<block type="procedures_callreturn" id="S797"><mutation name="合法延迟"><arg name="值" /></mutation><field name="PROCNAME">合法延迟</field><value name="ARG0">
+<block type="component_set_get" id="S798"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="校准数值" /><field name="COMPONENT_SELECTOR">校准数值</field><field name="PROP">Text</field></block></value></block></value><statement name="DO0">
+<block type="component_set_get" id="S799"><mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="延迟输入" /><field name="COMPONENT_SELECTOR">延迟输入</field><field name="PROP">Text</field><value name="VALUE">
+<block type="component_set_get" id="S800"><mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="校准数值" /><field name="COMPONENT_SELECTOR">校准数值</field><field name="PROP">Text</field></block></value><next>
+<block type="procedures_callnoreturn" id="S801"><mutation name="保存延迟" /><field name="PROCNAME">保存延迟</field><next>
+<block type="procedures_callnoreturn" id="S802"><mutation name="关闭校准" /><field name="PROCNAME">关闭校准</field></block></next></block></next></block></statement><statement name="ELSE">
+<block type="component_set_get" id="S803"><mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="校准提示" /><field name="COMPONENT_SELECTOR">校准提示</field><field name="PROP">Text</field><value name="VALUE">
+<block type="text" id="S804"><field name="TEXT">请输入 -400～400 的数值</field></block></value></block></statement></block></statement></block>
+<block type="component_event" x="1480" y="820" collapsed="true" id="S805"><mutation component_type="Button" is_generic="false" instance_name="校准返回" event_name="Click" /><field name="COMPONENT_SELECTOR">校准返回</field><statement name="DO">
+<block type="procedures_callnoreturn" id="S806"><mutation name="关闭校准" /><field name="PROCNAME">关闭校准</field></block></statement></block><yacodeblocks ya-version="224" language-version="34" /></xml>

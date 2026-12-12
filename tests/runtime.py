@@ -44,6 +44,7 @@ class Runtime:
             c=self.components[n]
             for k,v in list(c.items()):
                 if v in('True','False'):c[k]=v=='True'
+            if t=='Form':c.update(Width=800,Height=432)
             if t=='Canvas':c.update(Width=90,Height=430,PaintColor=0,LineWidth=1)
             if n=='游玩区':c.update(Width=800,Height=360)
             if t=='ListPicker':c.update(Elements=[],SelectionIndex=0)

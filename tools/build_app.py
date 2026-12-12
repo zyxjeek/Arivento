@@ -159,9 +159,24 @@ def write(screen,path,design,tops):
     (SRC/(screen+'.bky')).write_bytes(xml.replace(b'<block ',b'\n<block '))
     path.write_bytes(('#|\n$JSON\n'+json.dumps(design,ensure_ascii=False,separators=(',',':'))+'\n|#\n').encode())
 
+def orientation_button(design,anchor,home=False):
+    design['Properties']['ScreenOrientation']='user'
+    insert(design,anchor,[ui('切换方向','Button',7,Width=-2,Height=44 if home else -2,FontSize=15,
+        Text='切换横竖屏（长按跟随系统）' if home else '切换方向',BackgroundColor='&HFF151E32',TextColor='&HFFEAF2FF')])
+
+def landscape(screen):
+    return cmp('GT',get(screen,'Width'),get(screen,'Height'))
+
+def orientation_blocks(screen):
+    return [
+        proc('读取方向',[put(screen,'ScreenOrientation',meth('本地记录','GetValue','屏幕方向','user'))]),
+        proc('设置方向',['方向'],[meth('本地记录','StoreValue','屏幕方向',L('方向')),put(screen,'ScreenOrientation',L('方向'))]),
+        on('切换方向','Click',[call('设置方向',choose(landscape(screen),'portrait','landscape'))]),
+        on('切换方向','LongClick',[call('设置方向','user'),alert('已恢复跟随系统')])]
+
 def screen1():
     path,design=load('Screen1')
-    design['Properties']['ScreenOrientation']='landscape'
+    orientation_button(design,'当前谱名',home=True)
     remove(design,{'打击音量标题','打击音量滑条','底部入口','校准音乐'})
     look=dict(BackgroundColor='&HFF151E32',TextColor='&HFFEAF2FF',FontSize=16,Height=40,MultiLine='False',NumbersOnly='True',Width=-1050)
     insert(design,'开始',[ui('练习设置','CheckBox',3,Text='练习模式',TextColor='&HFFEAF2FF',Width=-2,FontSize=15),
@@ -174,11 +189,12 @@ def screen1():
     c['校准打击']['Source']='arivento_hit.wav';c['打击音设置']['Text']='打击音效'
     tops=[*[glob(n,v) for n,v in [('当前谱',mklist()),('读取中',False),('音乐就绪',False),('保存列表',mklist()),('谱面地址',''),('待用音乐',''),('检查音乐地址',''),
         ('音乐错误',0),('校准起点',0),('校准上次',0),('校准节拍号',0),('校准打击号',0),('试听延迟',0)]],
+    *orientation_blocks('Screen1'),
     on('Screen1','Initialize',[
-        call('刷新保存列表'),
+        call('读取方向'),call('刷新保存列表'),
         LET([('原延迟',meth('本地记录','GetValue','谱面延迟',0))],[put('延迟输入','Text',choose(callr('合法延迟',L('原延迟')),L('原延迟'),0))]),
         put('打击音设置','Checked',meth('本地记录','GetValue','打击音效',True))]),
-    on('Screen1','OtherScreenClosed',[call('刷新保存列表')],['屏幕','结果']),
+    on('Screen1','OtherScreenClosed',[call('读取方向'),call('刷新保存列表')],['屏幕','结果']),
     procr('合法延迟',['值'],AND(isnum(L('值')),cmp('LTE',single('ABS',L('值')),400))),
     on('开始','Click',[LET([('范围',callr('练习范围'))],[IF(AND(callr('合法延迟',get('延迟输入','Text')),isnum(get('游玩过屏输入','Text')),cmp('GT',get('游玩过屏输入','Text'),0),islist(L('范围'))),[
         call('保存延迟'),LET([('值',copy(G('当前谱')))],[append(L('值'),get('延迟输入','Text'),get('游玩过屏输入','Text'),get('打击音设置','Checked')),
@@ -270,7 +286,7 @@ def screen1():
 
 def play():
     path,design=load('Play')
-    design['Properties']['ScreenOrientation']='landscape'
+    orientation_button(design,'重开')
     remove(design,{'打击音二','打击音三','打击音四','本地设置'})
     insert(design,'返回',[ui('练习音乐','VideoPlayer',6,Width=1,Height=1,Volume=100)])
     insert(design,'时钟',[ui('练习文件','File',4)])
@@ -282,9 +298,9 @@ def play():
         c['游戏']['$Components'].remove(c['轨道区'])
         c['游玩区']['$Components']=[c['轨道区']]
     c['信息'].update(Height='-1',Text='准确率 100.00%   连击 0   最高 0')
-    c['轨道区'].update(Width='160',Height='160')
+    c['轨道区'].update(Width='160',Height='120')
     for lane in c['轨道区']['$Components']:
-        lane.update(Width='40',Height='160')
+        lane.update(Width='40',Height='120')
     c['操作']['Height']='48'
     c['重开']['Width']=c['返回']['Width']='-2'
     hit=c.get('打击音一') or c['打击音'];hit['$Name']='打击音';hit['Source']='arivento_hit.wav'
@@ -299,7 +315,8 @@ def play():
         ('判定',1),('提示截止',-3000),('轨宽',0),('画高',0),('判定线',0),('物量',0),('过屏时间',500),('音乐名',''),('结束时间',0),('谱面延迟',0),('打击音开启',True),
         ('已播放',False),('播放起始',-1),('音符表',note_table()),('轨道画布',mklist()),
         ('按住轨道',mklist()),('显示长条',mklist()),('起始',0),('跳转',False),('自动',False),('谱面地址','')]],
-    on('Play','Initialize',[setg('轨道画布',mklist(*[comp(n) for n in lanes])),setg('当前谱',el('controls_getStartValue')),
+    *orientation_blocks('Play'),
+    on('Play','Initialize',[call('读取方向'),setg('轨道画布',mklist(*[comp(n) for n in lanes])),setg('当前谱',el('controls_getStartValue')),
         IF(cmp('GTE',length(G('当前谱')),15),[setg('谱面地址',item(G('当前谱'),15))]),call('开局')]),
     on('重开','Click',[call('开局')]),
     proc('开局',[setg('按住轨道',zeros()),setg('显示长条',zeros()),setg('音乐名',item(G('当前谱'),2)),setg('谱面延迟',item(G('当前谱'),9)),
@@ -336,9 +353,11 @@ def play():
                     OR(cmp('GT',G('用时'),add(key(2),160)),AND(cmp('GT',key(4),key(2)),cmp('GTE',G('用时'),key(4)))),[call('记录判定',L('键'),1)])],
                 eq(key(1),L('轨道')),[call('击中',L('键'),choose(cmp('LTE',single('ABS',sub(G('用时'),key(2))),80),3,2)),el('controls_break')])]),
             IF(AND(eq(L('序号'),G('下一键')),ne(key(3),0)),[setg('下一键',add(L('序号'),1))])])])]),
-    proc('绘图',[LET([('宽',single('FLOOR',div(mn(get('游玩区','Width'),get('游玩区','Height')),4)))],[
-        IF(AND(cmp('GT',L('宽'),0),ne(L('宽'),G('轨宽'))),[setg('轨宽',L('宽')),setg('画高',mul(4,L('宽'))),setg('判定线',mul(G('画高'),0.85)),
-            put('轨道区','Width',G('画高')),put('轨道区','Height',G('画高')),
+    proc('绘图',[LET([('宽',single('FLOOR',div(get('游玩区','Width'),4))),('高',get('游玩区','Height'))],[
+        IF(landscape('Play'),[setl('宽',mn(L('宽'),single('FLOOR',div(L('高'),3)))),setl('高',mul(3,L('宽')))]),
+        IF(AND(cmp('GT',L('宽'),0),cmp('GT',L('高'),0),OR(ne(L('宽'),G('轨宽')),ne(L('高'),G('画高')))),[
+            setg('轨宽',L('宽')),setg('画高',L('高')),setg('判定线',mul(G('画高'),0.85)),
+            put('轨道区','Width',mul(4,L('宽'))),put('轨道区','Height',G('画高')),
             EACH('画布',G('轨道画布'),[gput(L('画布'),'Canvas','Width',L('宽')),gput(L('画布'),'Canvas','Height',G('画高'))])])]),
         IF(cmp('GT',G('轨宽'),18),[
         LET([('文字',choose(AND(cmp('GTE',G('播放起始'),0),NOT(G('已播放'))),'正在启动音乐',choose(cmp('LT',G('用时'),G('起始')),join('准备 ',single('CEILING',div(sub(G('用时'),G('起始')),-1000))),

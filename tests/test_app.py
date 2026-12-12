@@ -67,9 +67,24 @@ class Home(unittest.TestCase):
             r=self.ready();r.components['练习设置']['Checked']=True;r.components['练习开始']['Text']=start;r.components['练习结束']['Text']=end;r.click('开始')
             self.assertIsNone(r.opened);self.assertIn('练习',r.alerts[-1])
         r=self.ready();r.components['练习开始']['Text']='x';r.click('开始');self.assertEqual(r.opened[1][11:],[0,4000,False,'content://chart'])
-    def test_landscape_and_saved_score_picker(self):
-        self.assertEqual(Runtime().components['Screen1']['ScreenOrientation'],'landscape')
-        self.assertEqual(Runtime('Play').components['Play']['ScreenOrientation'],'landscape')
+    def test_orientation_shared_across_screens_and_relaunch(self):
+        s={};home=self.ready(s)
+        self.assertEqual(home.components['Screen1']['ScreenOrientation'],'user')
+        home.components['Screen1'].update(Width=360,Height=800)
+        home.click('切换方向')
+        self.assertEqual(home.components['Screen1']['ScreenOrientation'],'landscape')
+        home.click('开始')
+        play=Runtime(*home.opened,storage=s).initialize()
+        self.assertEqual(play.components['Play']['ScreenOrientation'],'landscape')
+        play.click('切换方向')
+        self.assertEqual(play.components['Play']['ScreenOrientation'],'portrait')
+        play.click('返回');home.event('Screen1','OtherScreenClosed','Play','')
+        self.assertEqual(home.components['Screen1']['ScreenOrientation'],'portrait')
+        self.assertEqual(self.home(s).components['Screen1']['ScreenOrientation'],'portrait')
+        home.event('切换方向','LongClick')
+        self.assertEqual(self.home(s).components['Screen1']['ScreenOrientation'],'user')
+        self.assertEqual(s['保存的谱面'],[['测试','content://chart','content://music']])
+    def test_saved_score_picker(self):
         s={'保存的谱面':[['测试','content://other','music1',75,2],['测试','content://chart','music2',75,2]]}
         r=self.home(s)
         first,second=r.components['保存谱面']['Elements']
@@ -145,7 +160,7 @@ class Play(unittest.TestCase):
         self.assertEqual(r.globals['准确率'],80)
     def test_hold_release_or_slide_out_is_unrecoverable_miss(self):
         r=self.play([[1,1000,2000]]);self.down(r,1,1000);self.up(r,1,1500);self.down(r,1,1600);self.at(r,2100);r.tick(0);self.assertEqual(self.states(r),[1])
-        for x,y in [(0,100),(90,100),(45,0),(45,430)]:
+        for x,y in [(0,100),(120,100),(45,0),(45,360)]:
             r=self.play([[1,1000,2000]]);self.down(r,1,1000);r.event('轨道一','Dragged',45,100,45,100,x,y,False);self.assertEqual(self.states(r),[1])
         r=self.play([[1,1000,2000]]);self.down(r,1,1000);self.up(r,1,2000.5);self.assertEqual(self.states(r),[3])
     def test_unhit_hold_and_late_head_miss(self):
@@ -177,16 +192,39 @@ class Play(unittest.TestCase):
         self.assertFalse(r.components['时钟']['TimerEnabled']);self.assertIn('游玩完成',r.components['信息']['Text']);self.assertFalse(r.components['游玩区']['Visible'])
         r.click('重开');self.assertTrue(r.components['时钟']['TimerEnabled']);self.assertEqual(self.states(r),[0]);self.assertEqual(r.globals['完美'],0);self.assertTrue(r.components['游玩区']['Visible'])
         r.click('返回');self.assertTrue(r.closed);self.assertFalse(r.components['时钟']['TimerEnabled'])
-    def test_centered_square_lanes_follow_available_width_and_height(self):
+    def test_centered_four_three_landscape_and_full_height_portrait(self):
         r=self.play([[1,1000]])
         area=r.components['游玩区']
         self.assertEqual((area['AlignHorizontal'],area['AlignVertical']),('3','2'))
         self.assertEqual(r.components['轨道区']['$Name'],area['$Components'][0]['$Name'])
-        for width,height,side in [(1024,557,556),(451,637,448)]:
+        for width,height,w,h in [(1024,557,740,555),(803,700,800,600),(451,637,448,637),
+                                 (451,689,448,689),(600,540,600,540),(800,360,480,360)]:
+            r.components['Play'].update(Width=width,Height=height+72)
             area.update(Width=width,Height=height)
             r.tick(0)
-            self.assertEqual((r.components['轨道区']['Width'],r.components['轨道区']['Height']),(side,side))
-            self.assertEqual([(r.components[n]['Width'],r.components[n]['Height']) for n in LANES],[(side//4,side)]*4)
+            self.assertEqual((r.components['轨道区']['Width'],r.components['轨道区']['Height']),(w,h))
+            self.assertEqual([(r.components[n]['Width'],r.components[n]['Height']) for n in LANES],[(w//4,h)]*4)
+            self.assertAlmostEqual(r.globals['判定线'],h*.85)
+    def test_rotate_during_hold_preserves_clock_score_and_touch_bounds(self):
+        r=self.play([[1,900],[2,1000,1600],[4,1800]])
+        self.down(r,1,900);self.up(r,1);self.down(r,2,1000)
+        start=r.globals['起点'],r.music_started
+        r.click('切换方向')
+        r.components['游玩区'].update(Width=0,Height=0);r.tick()
+        self.assertEqual((r.globals['轨宽'],r.globals['画高']),(120,360))
+        r.components['Play'].update(Width=360,Height=800)
+        r.components['游玩区'].update(Width=360,Height=728);r.tick()
+        r.event('轨道二','Dragged',45,100,45,100,89,720,False)
+        self.assertEqual(self.states(r),[3,5,0])
+        self.assertEqual(r.globals['连击'],1)
+        r.event('切换方向','LongClick')
+        self.assertEqual(r.components['Play']['ScreenOrientation'],'user')
+        r.components['Play'].update(Width=800,Height=432)
+        r.components['游玩区'].update(Width=800,Height=360);r.tick()
+        r.event('轨道二','Dragged',45,100,45,100,119,350,False)
+        self.up(r,2,1600);self.down(r,4,1800)
+        self.assertEqual((r.globals['起点'],r.music_started),start)
+        self.assertEqual((r.globals['连击'],r.globals['准确率']),(3,100))
     def test_personal_bests_merge_independently_and_refresh_on_return(self):
         notes=[[1,1000],[2,1000],[3,1000],[4,1000,2000]]
         records=[['测试','content://chart','music'],['测试','content://other','other-music',90,2]]
@@ -234,7 +272,9 @@ class Play(unittest.TestCase):
         self.assertFalse(r.components['时钟']['TimerEnabled']);self.assertIn('无法播放',r.alerts[-1])
     def test_countdown_text_and_judgement_text(self):
         r=Runtime('Play',chart([[1,1000]])+[0,500,True,0,4000,False]).initialize();r.tick(0)
-        self.assertEqual(r.texts['轨道一'][0][0],'准备 3');self.assertEqual(r.texts['轨道一'][0][1],180)
+        self.assertEqual(r.texts['轨道一'][0][0],'准备 3')
+        for i,lane in enumerate(LANES):
+            self.assertEqual(r.texts[lane][0][1]+i*r.components[lane]['Width'],r.components['轨道区']['Width']/2)
         r.advance(3000);self.down(r,1,1000);self.at(r,1100);r.tick(0);self.assertEqual(r.texts['轨道二'][0][0],'PERFECT')
     def test_practice_segment_seeks_music_and_keeps_only_its_notes(self):
         notes=[[1,1000],[2,3000],[3,5000,6000],[4,8000]]
