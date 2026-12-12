@@ -29,10 +29,16 @@ def check():
     assert {Path(n).stem for n in files if n.startswith(folder) and n.endswith('.scm')}==SCREENS,'屏幕缺失或路径不一致'
     assert {n[:-4] for n in files if n.endswith('.scm')}=={n[:-4] for n in files if n.endswith('.bky')},'屏幕与积木文件不配对'
     assets={Path(n).name for n in files if n.startswith('assets/')}
+    icon=props.get('icon')
+    assert icon and 'assets/'+icon in files,'应用图标缺失'
+    png=files['assets/'+icon]
+    assert png.startswith(b'\x89PNG\r\n\x1a\n') and png[12:16]==b'IHDR','应用图标不是 PNG'
+    assert 0<int.from_bytes(png[16:20],'big')==int.from_bytes(png[20:24],'big')<=1024,'图标尺寸无效'
     refs=blocks=0
     for n,data in files.items():
         if not n.endswith('.scm'):continue
         d=json.loads(data.decode().split('$JSON')[1].rsplit('|#',1)[0]);components={};versions={}
+        if n==folder+'Screen1.scm':assert d['Properties'].get('Icon')==icon,'Screen1 与项目图标不一致'
         assert d['Properties']['$Name']==Path(n).stem,f'屏幕内部名称与文件名不一致：{n}'
         def visit(c):
             kind=c['$Type'];version=int(c['$Version'])

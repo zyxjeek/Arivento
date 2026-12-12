@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'native'/json.loads((ROOT/'tools/current_release.json').read_text(encoding='utf-8'))['name']
 SRC=next(SOURCE.rglob('Screen1.scm')).parent
 TYPES={}
+ICON='arivento_gale.png'
 RATINGS=('Clear','FC','AP')
 MUSIC_ERROR='音乐源文件找不到、无访问权限或无法播放，请重新选择本地音乐'
 
@@ -176,6 +177,7 @@ def orientation_blocks(screen):
 
 def screen1():
     path,design=load('Screen1')
+    design['Properties']['Icon']=ICON
     orientation_button(design,'当前谱名',home=True)
     remove(design,{'打击音量标题','打击音量滑条','底部入口','校准音乐'})
     look=dict(BackgroundColor='&HFF151E32',TextColor='&HFFEAF2FF',FontSize=16,Height=40,MultiLine='False',NumbersOnly='True',Width=-1050)
@@ -418,10 +420,14 @@ def play():
 
 def assets():
     folder=SOURCE/'assets'
+    if not (folder/ICON).is_file():raise FileNotFoundError(folder/ICON)
+    props=SOURCE/'youngandroidproject/project.properties'
+    lines=[line for line in props.read_text(encoding='utf-8').splitlines() if not line.startswith('icon=')]
+    props.write_bytes(('\n'.join([*lines,'icon='+ICON])+'\n').encode())
     loud=folder/'arivento_hit_100.wav'
     if loud.exists():(folder/'arivento_hit.wav').write_bytes(loud.read_bytes())
     for p in folder.iterdir():
-        if p.name not in ('arivento_hit.wav','arivento_metronome.wav'):p.unlink()
+        if p.name not in (ICON,'arivento_hit.wav','arivento_metronome.wav'):p.unlink()
     for screen in ('EditorSettings','Recorder'):
         for suffix in ('.scm','.bky'):(SRC/(screen+suffix)).unlink(missing_ok=True)
 
